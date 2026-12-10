@@ -1,0 +1,173 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  branches,
+  branchById,
+  branchSegments,
+  branchPath,
+  commits,
+  GRAPH_WIDTH,
+  GRAPH_HEIGHT,
+  GRAPH_END,
+  INTRO_DURATION,
+  mergePath,
+  merges,
+  revealAt,
+  years,
+} from "../src/timeline/data.js";
+import {
+  DARK_HANDOFF_DURATION,
+  LAYOUT_DURATION,
+  TERMINAL_COMMAND,
+  TERMINAL_DURATION,
+  TERMINAL_OUTPUT,
+  typedCommand,
+} from "../src/timeline/intro.js";
+
+const commitById = (id) => commits.find((commit) => commit.id === id);
+
+test("timeline begins in 1993 and keeps distinct life, craft, school, work, and athlete branches", () => {
+  assert.equal(commits[0].year, 1993);
+  assert.equal(commits[0].branch, "life");
+  assert.equal(commits[0].title, "git pushed to the life branch");
+  assert.equal(branches.length, 10);
+  assert.equal(new Set(branches.map(({ id }) => id)).size, branches.length);
+  assert.equal(new Set(commits.map(({ id }) => id)).size, commits.length);
+});
+
+test("every commit lies on a real rail, including branches with finite or interrupted periods", () => {
+  for (const commit of commits) {
+    const branch = branchById(commit.branch);
+    assert.ok(branch, commit.id);
+    assert.ok(commit.x >= branch.start && commit.x < GRAPH_WIDTH, commit.id);
+    assert.ok(branch.y > 0 && branch.y < GRAPH_HEIGHT);
+    if (branch.id !== "life")
+      assert.ok(
+        branchSegments(branch).some(
+          ({ join, end }) => commit.x >= join && commit.x <= end,
+        ),
+        commit.id,
+      );
+    assert.ok(revealAt(commit.x) < INTRO_DURATION, commit.id);
+  }
+  assert.deepEqual(
+    years.map(({ x }) => x),
+    years.map(({ x }) => x).sort((a, b) => a - b),
+  );
+});
+
+test("workshop has an actual break during Japan and merges into both moves", () => {
+  const segments = branchSegments(branchById("workshop"));
+  assert.equal(segments.length, 2);
+  assert.ok(segments[0].end < segments[1].start);
+  assert.equal(
+    (branchPath(branchById("workshop")).match(/M /g) ?? []).length,
+    2,
+  );
+  assert.equal(commitById("workshop-open").date, "2010 – February 2020");
+  assert.equal(
+    commitById("own-workshop").date,
+    "September 2021 – October 2022",
+  );
+  assert.ok(commitById("japan").merges.includes("workshop"));
+  assert.ok(commitById("germany").merges.includes("workshop"));
+});
+
+test("corrected qualifications and Japan roles retain the supplied dates, including overlapping jobs", () => {
+  assert.equal(commitById("buildingcarpentry").year, 2012);
+  assert.equal(commitById("cabinetmaking").year, 2013);
+  assert.equal(commitById("high-school").date, "2013–2015");
+  assert.equal(commitById("peace-house").date, "February–April 2020");
+  assert.equal(commitById("downtown-kyoto").date, "March–May 2020");
+  assert.equal(commitById("english-club").date, "June–July 2020");
+  assert.equal(
+    commitById("evergreen-hostel").date,
+    "August 2020 – August 2021",
+  );
+});
+
+test("seven selected races appear in chronological order without inventing exact dates or results", () => {
+  const races = commits.filter(({ branch }) => branch === "athlete");
+  assert.deepEqual(
+    races.map(({ date }) => date),
+    [
+      "May 2025",
+      "September 2025",
+      "October 2025",
+      "March 2026",
+      "July 2026",
+      "August 2026",
+      "November 2026",
+    ],
+  );
+  assert.deepEqual(
+    races.map(({ tag }) => tag),
+    [
+      "marathon",
+      "triathlon",
+      "marathon",
+      "marathon",
+      "triathlon",
+      "triathlon",
+      "ultra",
+    ],
+  );
+  assert.deepEqual(
+    races.map(({ x }) => x),
+    races.map(({ x }) => x).sort((a, b) => a - b),
+  );
+});
+
+test("each merge connects a real source rail to an actual merge commit", () => {
+  for (const merge of merges) {
+    const target = commits.find(
+      (commit) => commit.x === merge.x2 && commit.branch === merge.to,
+    );
+    assert.ok(target, merge.id);
+    assert.ok(target.merges.includes(merge.from), merge.id);
+    assert.ok(
+      branchSegments(branchById(merge.from)).some(
+        ({ join, end }) => merge.x1 >= join && merge.x1 <= end,
+      ),
+      merge.id,
+    );
+    assert.ok(merge.x1 < merge.x2, merge.id);
+    assert.ok(!mergePath(merge).includes("undefined"));
+  }
+  for (const branch of branches)
+    assert.ok(!branchPath(branch).includes("undefined"));
+});
+
+test("terminal holds longer, the graph draws for six seconds, and layout has a separate reveal", () => {
+  assert.equal(typedCommand(0), "");
+  assert.equal(typedCommand(TERMINAL_OUTPUT[0].at), TERMINAL_COMMAND);
+  assert.match(TERMINAL_OUTPUT.at(-1).text, /\[new branch\].*life -> life/);
+  assert.ok(TERMINAL_DURATION >= 5400 && TERMINAL_DURATION <= 6400);
+  assert.ok(TERMINAL_OUTPUT.at(-1).at < TERMINAL_DURATION - 1000);
+  assert.ok(INTRO_DURATION >= 5000);
+  assert.ok(revealAt(GRAPH_END) > 5000);
+  assert.ok(DARK_HANDOFF_DURATION > 0 && LAYOUT_DURATION >= 1000);
+});
+
+test("professional branches stop with the actual roles and workshop is cabinetmaking", () => {
+  assert.equal(commitById("nagy-es-tarsai").branch, "buildingcarpenter");
+  assert.match(commitById("nagy-es-tarsai").summary, /building carpenter/);
+  assert.match(commitById("burjan-butor").summary, /cabinetmaker/);
+  assert.match(commitById("pal-csaba").summary, /cabinetmaker/);
+  assert.match(commitById("workshop-open").summary, /cabinetmaker/);
+  assert.match(commitById("own-workshop").summary, /cabinetmaker/);
+  assert.equal(
+    branchSegments(branchById("buildingcarpenter")).at(-1).end,
+    commitById("buildingcarpentry-end").x,
+  );
+  assert.equal(commitById("buildingcarpentry-end").date, "2018");
+  assert.equal(
+    branchSegments(branchById("cabinetmaker")).at(-1).end,
+    commitById("cabinetmaking-end").x,
+  );
+  assert.equal(commitById("cabinetmaking-end").date, "October 2022");
+  assert.ok(
+    branchSegments(branchById("buildingcarpenter")).at(-1).end < GRAPH_END,
+  );
+  assert.ok(branchSegments(branchById("cabinetmaker")).at(-1).end < GRAPH_END);
+});
