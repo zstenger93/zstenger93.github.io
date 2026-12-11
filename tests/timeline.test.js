@@ -264,6 +264,7 @@ test("travel preserves supplied years, repeat visits and the backpacking route w
       ["Morocco", "2024"],
       ["Portugal", "2024"],
       ["France", "2024"],
+      ["Hungary", "October 2025"],
       ["Vatican City", "2026"],
       ["Switzerland", "2026"],
       ["France", "2026"],
@@ -312,7 +313,10 @@ test("branch names use Git-style slugs and the requested captions and France vis
   assert.equal(branchById("education").name, "high-school");
   assert.equal(commitById("high-school").title, "High School");
   assert.equal(commitById("japan-work-complete").showLabel, false);
-  assert.equal(commitById("still-becoming").title, "HEAD: still becoming");
+  assert.equal(
+    commitById("still-becoming").title,
+    "age++; wisdom still compiling…",
+  );
   assert.ok(
     commitById("travel-france-2026").x > commitById("travel-switzerland").x,
   );

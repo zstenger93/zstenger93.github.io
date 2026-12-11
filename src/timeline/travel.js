@@ -138,6 +138,14 @@ const journeys = [
     summary: "Travelling in France in 2024.",
   },
   {
+    id: "travel-hungary-2025",
+    x: 5320,
+    year: 2025,
+    date: "October 2025",
+    title: "Hungary",
+    summary: "Travelling in Hungary in October 2025.",
+  },
+  {
     id: "travel-vatican",
     x: 5520,
     year: 2026,

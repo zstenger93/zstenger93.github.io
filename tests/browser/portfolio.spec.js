@@ -212,7 +212,7 @@ test("touch layout has no page overflow and commit details fit the viewport", as
   ).toBeGreaterThan(500);
   await page.locator('[data-commit="still-becoming"]').tap();
   await expect(page.locator("#commit-details")).toContainText(
-    "feat: keep becoming",
+    "chore: increment age, compile wisdom",
   );
   await expect(page.locator("#commit-details")).toBeVisible();
   await page.screenshot({
@@ -616,7 +616,7 @@ test("athletics is above photography, travel merges in 2018 and graph tails stop
   await page.getByLabel("Jump to year", { exact: true }).selectOption("2026");
   await page.locator('[data-commit="still-becoming"]').click();
   await expect(page.locator(".preview-event-name")).toHaveText(
-    "HEAD: still becoming",
+    "age++; wisdom still compiling…",
   );
   for (const name of ["amateur-athlete", "photography", "software-developer"])
     await expect(page.locator(".details-merge")).toContainText(name);
@@ -690,7 +690,7 @@ test("travel destinations and software projects are reachable through graph and 
     .getByLabel("Filter branches", { exact: true })
     .selectOption("travel");
   await expect(page.locator(".quiet-commit:not(.commit-filtered)")).toHaveCount(
-    20,
+    21,
   );
   await page.locator('[data-commit="travel-middle-east"]').click();
   await expect(page.locator(".preview-date")).toHaveText("2019");
@@ -701,7 +701,7 @@ test("travel destinations and software projects are reachable through graph and 
   const input = page.getByLabel("Terminal command");
   await input.fill("git log");
   await input.press("Enter");
-  await expect(page.locator(".shell-events li")).toHaveCount(20);
+  await expect(page.locator(".shell-events li")).toHaveCount(21);
   await input.fill("git checkout software");
   await input.press("Enter");
   await input.fill("git log");

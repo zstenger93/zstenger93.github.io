@@ -723,8 +723,8 @@ export const commits = [
     x: GRAPH_END,
     year: 2026,
     date: "2026",
-    title: "HEAD: still becoming",
-    subject: "feat: keep becoming",
+    title: "age++; wisdom still compiling…",
+    subject: "chore: increment age, compile wisdom",
     summary:
       "Craft, code, photography, and endurance. Different branches of the same ongoing story.",
     tag: "HEAD",

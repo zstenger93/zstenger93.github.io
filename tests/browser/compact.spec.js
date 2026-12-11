@@ -16,7 +16,7 @@ test("phones default to compact history, preserve topology, fold years and remem
   await expect(page.locator(".graph-scroll")).toBeHidden();
   await expect(page.locator(".timeline-navigation")).toBeHidden();
   await expect(log.locator(".log-row").first()).toContainText(
-    "HEAD: still becoming",
+    "age++; wisdom still compiling…",
   );
   expect(await log.locator(".log-rail").count()).toBeGreaterThan(70);
   await log.getByRole("button", { name: "Collapse 2026 commits" }).click();
