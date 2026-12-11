@@ -649,3 +649,28 @@ test("the life manual and coffee command complete, render safely and stay in she
   expect(terminal.x + terminal.width).toBeLessThanOrEqual(390);
   expect(terminal.y + terminal.height).toBeLessThanOrEqual(844);
 });
+
+test("every labelled commit shows its own date beneath the title, including birth, merges and HEAD", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const commit of commits.filter((commit) => commit.showLabel !== false)) {
+    const caption = page.locator(
+      `[data-commit="${commit.id}"] .commit-caption`,
+    );
+    await expect(caption.locator(".commit-date")).toHaveText(commit.date);
+    expect(
+      await caption
+        .locator(".commit-date")
+        .evaluate((node) => getComputedStyle(node).display),
+    ).toBe("block");
+    const bounds = await caption.evaluate((node) => {
+      const title = node.querySelector(".commit-title").getBoundingClientRect();
+      const date = node.querySelector(".commit-date").getBoundingClientRect();
+      return { titleBottom: title.bottom, dateTop: date.top };
+    });
+    expect(bounds.dateTop).toBeGreaterThanOrEqual(bounds.titleBottom - 1);
+  }
+  await expect(page.locator(".quiet-commit .commit-date")).toHaveCount(0);
+});

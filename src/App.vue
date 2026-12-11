@@ -1138,9 +1138,7 @@ onBeforeUnmount(() => {
                   <span class="commit-dot" aria-hidden="true"><span v-if="commit.merges" class="merge-center"></span></span>
                   <span v-if="commit.showLabel !== false" class="commit-caption" :style="captionStyle(commit)"><span v-if="commit.id === 'hello-world'" class="birth-year">1993</span><span class="commit-title">{{
                     commit.label || commit.title
-                  }}</span><span v-if="commit.tag === 'HEAD'" class="head-tag">HEAD</span><span v-else-if="commit.merges" class="merge-label">merge commit</span><span v-else class="commit-date">{{
-                    commit.date
-                  }}</span></span>
+                  }}</span><span class="commit-date">{{ commit.date }}</span><span v-if="commit.tag === 'HEAD'" class="head-tag">HEAD</span><span v-else-if="commit.merges" class="merge-label">merge commit</span></span>
                 </button>
               </div>
               <div

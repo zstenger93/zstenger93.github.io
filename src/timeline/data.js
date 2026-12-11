@@ -632,7 +632,7 @@ export const commits = [
     year: 2026,
     date: "July 2026",
     title: "Ironman\nThun",
-    subject: "race: Ironman Thun",
+    subject: "feat: Thun and dusted",
     summary: "Completed Ironman Thun, Switzerland, in July 2026.",
     tag: "triathlon",
   },
@@ -679,7 +679,7 @@ export const commits = [
     year: 2026,
     date: "November 2026",
     title: "Heartbeat Ultra",
-    subject: "race: Heartbeat Ultra",
+    subject: "feat: keep-alive, keep-running",
     summary:
       "Completed Heartbeat Ultra in November 2026. One of the main events among 16+ races completed since May 2025.",
     tag: "ultra",
