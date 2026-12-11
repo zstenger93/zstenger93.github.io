@@ -82,3 +82,25 @@ test("life manual and coffee are discoverable simulated commands with no graph a
     "error",
   );
 });
+
+test("canonical hyphenated branches work in checkout, completion and branch listings", () => {
+  for (const [name, id] of [
+    ["english-teacher", "teaching"],
+    ["high-school", "education"],
+    ["own-workshop", "workshop"],
+    ["amateur-athlete", "athlete"],
+    ["software-developer", "software"],
+    ["building-carpenter", "buildingcarpenter"],
+  ]) {
+    assert.equal(executeCommand(`git checkout ${name}`).action.branch, id);
+    assert.ok(
+      executeCommand("git branch").lines.some((line) =>
+        line.text.includes(name),
+      ),
+    );
+  }
+  assert.equal(
+    completeCommand("git checkout english-t").value,
+    "git checkout english-teacher",
+  );
+});

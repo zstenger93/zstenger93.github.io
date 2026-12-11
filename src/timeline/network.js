@@ -51,7 +51,7 @@ export function createNetwork() {
       });
     return id;
   }
-  function edge(from, to, path, color, kind) {
+  function edge(from, to, path, color, kind, paused = false) {
     const source = nodes.get(from),
       target = nodes.get(to);
     const id = `${kind}:${from}>${to}`;
@@ -66,6 +66,7 @@ export function createNetwork() {
       branch: target.branch,
       color,
       kind,
+      paused,
       path,
     };
     if (item.x2 <= item.x1) throw new Error(`Non-chronological edge ${id}`);
@@ -95,6 +96,7 @@ export function createNetwork() {
         `M ${positions[i - 1]} ${branch.y} H ${positions[i]}`,
         branch.color,
         `rail-${index}`,
+        Boolean(segment.paused),
       );
     }
     if (segment.parent) {

@@ -42,20 +42,9 @@ const aliases = {
   "amateur athlete": "athlete",
   all: "all",
 };
-export const CHECKOUT_NAMES = [
-  "life",
-  "photography",
-  "travel",
-  "cabinetmaker",
-  "buildingcarpenter",
-  "workshop",
-  "school",
-  "hospitality",
-  "teaching",
-  "software",
-  "athlete",
-  "all",
-];
+// Keep old command aliases, while presenting real Git-style branch names.
+for (const branch of branches) aliases[branch.name] = branch.id;
+export const CHECKOUT_NAMES = [...branches.map((branch) => branch.name), "all"];
 const line = (text, tone = "normal") => ({ text, tone });
 
 export function uptime(now = new Date()) {
@@ -163,7 +152,7 @@ export function executeCommand(input, context = {}) {
     return {
       lines: branches.map((branch) =>
         line(
-          `${branch.id === context.branch ? "* " : "  "}${branch.name}  [${branch.id}]`,
+          `${branch.id === context.branch ? "* " : "  "}${branch.name}`,
           branch.id === context.branch ? "accent" : "normal",
         ),
       ),

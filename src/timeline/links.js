@@ -9,6 +9,11 @@ export function commitURL(id, href) {
 }
 
 export function linkedCommit(href) {
-  const id = new URL(href).searchParams.get("commit");
+  const requested = new URL(href).searchParams.get("commit");
+  const aliases = {
+    "cabinetmaking-pause": "workshop-pause",
+    "workshop-germany": "cabinetmaking-end",
+  };
+  const id = Object.hasOwn(aliases, requested) ? aliases[requested] : requested;
   return commits.find((commit) => commit.id === id) ?? null;
 }

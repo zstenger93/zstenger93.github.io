@@ -153,6 +153,14 @@ const journeys = [
     title: "Switzerland",
     summary: "Travelling in Switzerland in 2026.",
   },
+  {
+    id: "travel-france-2026",
+    x: 5900,
+    year: 2026,
+    date: "2026",
+    title: "France",
+    summary: "Travelling in France in 2026, after Switzerland.",
+  },
 ];
 
 export const travelCommits = journeys.map((journey) => ({

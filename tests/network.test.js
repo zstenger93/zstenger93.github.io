@@ -88,3 +88,31 @@ test("the athlete fork is an inspectable life commit with two chronological chil
   );
   assert.ok(ancestorsOf(network, "trollinger-marathon").nodeIds.has(node.id));
 });
+
+test("cabinetmaking stays connected through a paused structural rail into reopening the workshop", () => {
+  const pause = network.nodes.get("cabinetmaker:2300");
+  assert.deepEqual(pause.commits, []);
+  const paused = network.edges.filter((edge) => edge.paused);
+  assert.ok(
+    paused.some(
+      (edge) =>
+        edge.from === "cabinetmaker:2300" && edge.to === "cabinetmaker:3440",
+    ),
+  );
+  const reopening = network.nodes.get(network.commitNodes.get("own-workshop"));
+  assert.equal(reopening.incoming.length, 2);
+  const parents = reopening.incoming.map((id) =>
+    network.nodes.get(network.byEdge.get(id).from),
+  );
+  assert.ok(parents.some((node) => node.id === "cabinetmaker:3440"));
+  assert.ok(parents.some((node) => node.id === "life:3470"));
+  assert.equal(
+    network.edges.filter(
+      (edge) => edge.kind === "fork" && edge.branch === "cabinetmaker",
+    ).length,
+    1,
+  );
+  const history = ancestorsOf(network, "own-workshop");
+  assert.ok(history.nodeIds.has(network.commitNodes.get("pal-csaba")));
+  assert.ok(history.nodeIds.has(network.commitNodes.get("return-from-japan")));
+});

@@ -204,6 +204,7 @@ defineExpose({ locate, focusCommit, jumpToYear, anchorId, reset });
             :d="edge.path"
             :stroke="edge.color"
             class="log-rail"
+            :stroke-dasharray="edge.paused ? '3 5' : undefined"
             :class="{ 'log-ancestor': ancestryIds.has(edge.id) }"
           />
           <g

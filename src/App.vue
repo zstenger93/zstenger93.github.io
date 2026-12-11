@@ -15,6 +15,8 @@ import {
   branches,
   branchById,
   branchPath,
+  branchSegments,
+  segmentPath,
   branchQuips,
   commits,
   GRAPH_HEIGHT,
@@ -37,6 +39,14 @@ import {
   typedCommand,
 } from "./timeline/intro.js";
 
+const renderedRails = branches.flatMap((branch) =>
+  branchSegments(branch).map((segment, index) => ({
+    key: `${branch.id}-${index}`,
+    branch,
+    path: segmentPath(branch, segment),
+    paused: Boolean(segment.paused),
+  })),
+);
 const terminalDialog = ref(null);
 const terminalVisible = ref(false);
 const terminalElapsed = ref(0);
@@ -861,7 +871,6 @@ onBeforeUnmount(() => {
             COMMIT HISTORY
           </div>
           <h1 id="page-title">A life in <span>branches.</span></h1>
-          <p>Different paths. Unexpected connections. One ongoing story.</p>
         </div>
         <div class="intro-note">
           <span class="note-line" aria-hidden="true"></span>
@@ -1106,12 +1115,13 @@ onBeforeUnmount(() => {
                 />
                 <g clip-path="url(#timeline-reveal)">
                   <path
-                    v-for="branch in branches"
-                    :key="branch.id"
-                    :d="branchPath(branch)"
-                    :stroke="branch.color"
+                    v-for="rail in renderedRails"
+                    :key="rail.key"
+                    :d="rail.path"
+                    :stroke="rail.branch.color"
+                    :stroke-dasharray="rail.paused ? '5 7' : undefined"
                     class="branch-path"
-                    :class="{ 'branch-dimmed': !branchVisible(branch.id) }"
+                    :class="{ 'branch-dimmed': !branchVisible(rail.branch.id) }"
                     vector-effect="non-scaling-stroke"
                   />
                   <g
@@ -1147,6 +1157,7 @@ onBeforeUnmount(() => {
                     :d="edge.path"
                     :stroke="edge.color"
                     class="ancestry-path"
+                    :stroke-dasharray="edge.paused ? '5 7' : undefined"
                     vector-effect="non-scaling-stroke"
                   />
                 </g>

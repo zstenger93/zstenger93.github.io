@@ -212,7 +212,7 @@ test("touch layout has no page overflow and commit details fit the viewport", as
   ).toBeGreaterThan(500);
   await page.locator('[data-commit="still-becoming"]').tap();
   await expect(page.locator("#commit-details")).toContainText(
-    "life: still developing",
+    "feat: keep becoming",
   );
   await expect(page.locator("#commit-details")).toBeVisible();
   await page.screenshot({
@@ -606,21 +606,19 @@ test("athletics is above photography, travel merges in 2018 and graph tails stop
   ).toHaveCount(0);
   await page
     .getByLabel("Filter branches", { exact: true })
-    .selectOption("cabinetmaker");
-  await page.locator('[data-commit="cabinetmaking-pause"]').click();
+    .selectOption("workshop");
+  await page.locator('[data-commit="own-workshop"]').click();
   await expect(page.locator(".preview-event-name")).toHaveText(
-    "Cabinetmaking pause",
+    "Reopen the workshop",
   );
-  await expect(
-    page.locator('[data-commit="cabinetmaking-pause"] .commit-caption'),
-  ).toHaveCount(0);
+  await expect(page.locator(".details-merge")).toContainText("cabinetmaker");
   await page.getByLabel("Filter branches", { exact: true }).selectOption("all");
   await page.getByLabel("Jump to year", { exact: true }).selectOption("2026");
   await page.locator('[data-commit="still-becoming"]').click();
   await expect(page.locator(".preview-event-name")).toHaveText(
-    "Still developing.",
+    "HEAD: still becoming",
   );
-  for (const name of ["amateur athlete", "photography", "software developer"])
+  for (const name of ["amateur-athlete", "photography", "software-developer"])
     await expect(page.locator(".details-merge")).toContainText(name);
   await page.getByRole("button", { name: "Close commit details" }).click();
   await page.screenshot({ path: "/private/tmp/portfolio-closed-network.png" });
@@ -692,7 +690,7 @@ test("travel destinations and software projects are reachable through graph and 
     .getByLabel("Filter branches", { exact: true })
     .selectOption("travel");
   await expect(page.locator(".quiet-commit:not(.commit-filtered)")).toHaveCount(
-    19,
+    20,
   );
   await page.locator('[data-commit="travel-middle-east"]').click();
   await expect(page.locator(".preview-date")).toHaveText("2019");
@@ -703,7 +701,7 @@ test("travel destinations and software projects are reachable through graph and 
   const input = page.getByLabel("Terminal command");
   await input.fill("git log");
   await input.press("Enter");
-  await expect(page.locator(".shell-events li")).toHaveCount(19);
+  await expect(page.locator(".shell-events li")).toHaveCount(20);
   await input.fill("git checkout software");
   await input.press("Enter");
   await input.fill("git log");
@@ -1141,7 +1139,7 @@ test("the athlete branch leaves life at a visible, inspectable junction", async 
     "BRANCHES FROM HERE",
   );
   await expect(page.locator("#commit-details .details-merge")).toContainText(
-    "amateur athlete",
+    "amateur-athlete",
   );
   await page.getByRole("button", { name: "Close commit details" }).click();
   await page.screenshot({
@@ -1179,4 +1177,50 @@ test("About shows confirmed human languages and documented stacks also appear on
   );
   for (const name of ["C++", "Vulkan", "SDL", "ImGui", "Assimp"])
     await expect(badges).toContainText(name);
+});
+
+test("cabinetmaking rejoins the reopened workshop without duplicate pause stories or unwanted captions", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/?commit=own-workshop");
+  await expect(page.locator("#commit-details .preview-event-name")).toHaveText(
+    "Reopen the workshop",
+  );
+  await expect(page.locator("#commit-details .details-merge")).toContainText(
+    "cabinetmaker",
+  );
+  await expect(
+    page.locator('.graph-lines .branch-path[stroke-dasharray="5 7"]'),
+  ).toHaveCount(1);
+  await expect(page.locator('[data-commit="cabinetmaking-pause"]')).toHaveCount(
+    0,
+  );
+  await expect(page.locator('[data-commit="workshop-germany"]')).toHaveCount(0);
+  await expect(
+    page.locator('[data-commit="japan-work-complete"] .commit-caption'),
+  ).toHaveCount(0);
+  await expect(
+    page.locator('[data-commit="high-school"] .commit-title'),
+  ).toHaveText("High School");
+  await expect(
+    page.getByText(
+      "Different paths. Unexpected connections. One ongoing story.",
+      { exact: true },
+    ),
+  ).toHaveCount(0);
+  await page.getByRole("button", { name: "Close commit details" }).click();
+  await page.screenshot({
+    path: "/private/tmp/portfolio-cabinetmaker-rejoin.png",
+  });
+  await page.getByRole("button", { name: "Log", exact: true }).click();
+  await expect(
+    page.locator('[data-log-commit="cabinetmaking-pause"]'),
+  ).toHaveCount(0);
+  await expect(page.locator('.log-rail[stroke-dasharray="3 5"]')).toHaveCount(
+    1,
+  );
+  await page.goto("/?commit=travel-france-2026");
+  await expect(page.locator(".preview-event-name")).toHaveText("France");
+  await expect(page.locator(".preview-date")).toHaveText("2026");
 });

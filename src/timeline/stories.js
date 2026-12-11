@@ -269,7 +269,7 @@ export const stories = {
   ],
   "high-school": [
     {
-      title: "Back to school",
+      title: "High School",
       points: [
         "Learning English to a conversational level at high school. The school was high, but I definitely wasn’t.",
       ],

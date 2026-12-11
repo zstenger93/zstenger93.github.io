@@ -21,3 +21,14 @@ test("unknown and malformed commit ids do not open a made-up entry", () => {
   ])
     assert.equal(linkedCommit(href), null);
 });
+
+test("links to consolidated pause entries resolve to the retained event", () => {
+  assert.equal(
+    linkedCommit("https://portfolio.example/?commit=cabinetmaking-pause").id,
+    "workshop-pause",
+  );
+  assert.equal(
+    linkedCommit("https://portfolio.example/?commit=workshop-germany").id,
+    "cabinetmaking-end",
+  );
+});

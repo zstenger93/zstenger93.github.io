@@ -12,7 +12,7 @@ export const branches = [
   { id: "life", name: "life", color: "#e5e9f0", y: 675, start: 100 },
   {
     id: "buildingcarpenter",
-    name: "buildingcarpenter",
+    name: "building-carpenter",
     color: "#e68e70",
     y: 100,
     start: 260,
@@ -26,23 +26,23 @@ export const branches = [
     start: 450,
     segments: [
       { start: 450, join: 570, end: 2300, parent: "buildingcarpenter" },
-      { start: 3440, join: 3560, end: 3700, parent: "life" },
+      { start: 2300, join: 2300, end: 3440, parent: null, paused: true },
     ],
   },
   {
     id: "workshop",
-    name: "own workshop",
+    name: "own-workshop",
     color: "#c4ce79",
     y: 330,
     start: 580,
     segments: [
       { start: 580, join: 690, end: 2300, parent: "cabinetmaker" },
-      { start: 3440, join: 3560, end: 3700, parent: "life" },
+      { start: 3470, join: 3560, end: 3700, parent: "life" },
     ],
   },
   {
     id: "education",
-    name: "high school",
+    name: "high-school",
     color: "#dd9eba",
     y: 445,
     start: 1010,
@@ -50,7 +50,7 @@ export const branches = [
   },
   {
     id: "athlete",
-    name: "amateur athlete",
+    name: "amateur-athlete",
     color: "#85d6b3",
     y: 445,
     start: 4650,
@@ -89,7 +89,7 @@ export const branches = [
   },
   {
     id: "teaching",
-    name: "English teaching",
+    name: "english-teacher",
     color: "#d5a4ec",
     y: 1020,
     start: 2890,
@@ -97,7 +97,7 @@ export const branches = [
   },
   {
     id: "software",
-    name: "software developer",
+    name: "software-developer",
     color: "#7faafa",
     y: 1135,
     start: 3800,
@@ -203,7 +203,7 @@ export const commits = [
     x: 1110,
     year: 2013,
     date: "2013–2015",
-    title: "Back to school",
+    title: "High School",
     subject: "learn: begin high school",
     summary: "Continuing my education at high school from 2013 to 2015.",
   },
@@ -287,7 +287,7 @@ export const commits = [
     x: 2100,
     year: 2018,
     date: "2018",
-    title: "Tools down",
+    title: "Break",
     subject: "work: finish building carpentry",
     summary:
       "My final building-carpentry role, at Nagy és Társai, ends in 2018.",
@@ -295,25 +295,12 @@ export const commits = [
     below: true,
   },
   {
-    id: "cabinetmaking-pause",
-    branch: "cabinetmaker",
-    x: 2300,
-    year: 2020,
-    date: "February 2020",
-    title: "Cabinetmaking pause",
-    subject: "craft: take a break for Japan",
-    summary:
-      "Cabinetmaking pauses while I live in Japan. I return to my own workshop in September 2021.",
-    tag: "break",
-    showLabel: false,
-  },
-  {
     id: "workshop-pause",
     branch: "workshop",
     x: 2300,
     year: 2020,
     date: "February 2020",
-    title: "Pause for Japan",
+    title: "Break",
     subject: "craft: close this workshop chapter",
     summary:
       "The first workshop period ends in February 2020 when I move to Japan. It will reopen in September 2021.",
@@ -409,6 +396,7 @@ export const commits = [
     year: 2021,
     date: "August 2021",
     title: "A chapter complete",
+    showLabel: false,
     subject: "work: finish my hospitality chapter in Japan",
     summary:
       "Finishing work at The Evergreen Hostel in August 2021, before returning to my workshop in September.",
@@ -433,33 +421,24 @@ export const commits = [
     year: 2021,
     date: "September 2021 – October 2022",
     title: "Reopen the workshop",
+    tag: "merge",
+    merges: ["cabinetmaker"],
     subject: "git status: working tree contains sawdust",
     summary:
-      "Working as a cabinetmaker in my own workshop again, from September 2021 until moving to Germany in October 2022.",
+      "Working as a cabinetmaker in my own workshop again, from September 2021 until moving to Germany in October 2022. The paused cabinetmaking branch rejoins here.",
     below: true,
   },
   {
-    id: "workshop-germany",
+    id: "cabinetmaking-end",
     branch: "workshop",
     x: 3700,
     year: 2022,
     date: "October 2022",
-    title: "Next stop: Germany",
-    subject: "craft: finish the second workshop chapter",
-    summary:
-      "Closing the second workshop period in October 2022 before moving to Germany.",
-  },
-  {
-    id: "cabinetmaking-end",
-    branch: "cabinetmaker",
-    x: 3700,
-    year: 2022,
-    date: "October 2022",
-    title: "Final cabinetmaking commit",
-    label: "Tools down.\nCode next.",
+    title: "Pause the workshop",
+    label: "Break.\nCode next.",
     subject: "craft: finish my cabinetmaking chapter",
     summary:
-      "My cabinetmaking work ends with the workshop in October 2022, before moving to Germany.",
+      "Taking a break from woodworking in October 2022, before moving to Germany.",
     tag: "chapter complete",
   },
   {
@@ -519,7 +498,7 @@ export const commits = [
     title: "Disenginerate",
     subject: "build: Disenginerate, a Vulkan engine",
     summary:
-      "Continuously developing Disenginerate since December 2024: a custom game engine in C++ and Vulkan, with support for macOS and Windows.",
+      "Continuously developing Disenginerate since December 2024: a custom 3D game engine in C++ and Vulkan, with support for Windows, macOS and Linux. The projects current state is: almost ready to start creating smaller games, a few smaller demo projects were already built.",
   },
   {
     id: "athlete-start",
@@ -544,7 +523,7 @@ export const commits = [
     title: "Trollinger\nMarathon",
     subject: "npm run marathon",
     summary:
-      "Completed the Trollinger Marathon in May 2025. One of the main events in a chapter of 16+ races since May 2025.",
+      "Trollinger was my first Marathon that I have completed in 4:28:34 after a mostly unsuccessfull and nonexistent training period. :I",
     tag: "marathon",
   },
   {
@@ -698,32 +677,33 @@ export const commits = [
     date: "2025",
     title: "wanderlustontheroad",
     subject: "build: a home for photography",
-    summary:
-      "My photography portfolio, wanderlustontheroad. A personal project from 2025 that connects software with photography.",
-    tag: "personal project",
-  },
-  {
-    id: "mapit",
-    branch: "software",
-    x: 5520,
-    year: 2026,
-    date: "2026",
-    title: "MapIT",
-    subject: "build: MapIT",
-    summary: "MapIT, one of my personal software projects from 2026.",
+    summary: "My photography portfolio, wanderlustontheroad.",
     tag: "personal project",
   },
   {
     id: "paincave",
     branch: "software",
-    x: 5810,
+    x: 5520,
     year: 2026,
     date: "2026",
     title: "PainCave",
     subject: "build: PainCave",
-    summary: "PainCave, one of my personal software projects from 2026.",
+    summary:
+      "PainCave, a more broad and detailed display of my training progress & data in general and for swimming, cycling and running using the personal Garmin API.",
     tag: "personal project",
     below: true,
+  },
+  {
+    id: "mapit",
+    branch: "software",
+    x: 5810,
+    year: 2026,
+    date: "2026",
+    title: "MapIT",
+    subject: "build: MapIT",
+    summary:
+      "MapIT, an overlay of my gps data from training activites on open street maps to visualize the percentage of roads I have covered in a city by running, cycling, hiking, walking or combined.",
+    tag: "personal project",
   },
   {
     id: "vulkan-from-scratch",
@@ -734,7 +714,7 @@ export const commits = [
     title: "vulkan-from-scratch",
     subject: "learn: Vulkan from scratch",
     summary:
-      "A Vulkan tutorial project from 2026, alongside the ongoing development of Disenginerate.",
+      "A C++ & Vulkan project showing and explaining the setup of a basics of a rendering engine with loading a textured object at the end that can be rotated around. The project was inspired by the lack of material I could find the time I have started the project, to help fellow adventureous souls to explore how Vulkan works and makes your hardware to draw something seeable onto the screen.",
     tag: "tutorial",
   },
   {
@@ -743,8 +723,8 @@ export const commits = [
     x: GRAPH_END,
     year: 2026,
     date: "2026",
-    title: "Still developing.",
-    subject: "life: still developing",
+    title: "HEAD: still becoming",
+    subject: "feat: keep becoming",
     summary:
       "Craft, code, photography, and endurance. Different branches of the same ongoing story.",
     tag: "HEAD",
@@ -771,6 +751,7 @@ export function branchSegments(branch) {
 }
 export function segmentPath(branch, segment) {
   if (branch.id === "life") return `M 100 ${branch.y} H ${GRAPH_END}`;
+  if (!segment.parent) return `M ${segment.join} ${branch.y} H ${segment.end}`;
   const parent = branchById(segment.parent);
   const middle = (segment.start + segment.join) / 2;
   return `M ${segment.start} ${parent.y} C ${middle} ${parent.y}, ${middle} ${branch.y}, ${segment.join} ${branch.y} H ${segment.end}`;
@@ -824,6 +805,13 @@ export const merges = [
     x1: 3390,
     x2: 3470,
   },
+  {
+    id: "cabinetmaker-workshop",
+    from: "cabinetmaker",
+    to: "workshop",
+    x1: 3440,
+    x2: 3560,
+  },
   { id: "workshop-germany", from: "workshop", to: "life", x1: 3700, x2: 3800 },
   { id: "athlete-life", from: "athlete", to: "life", x1: 6340, x2: GRAPH_END },
   {
@@ -834,7 +822,13 @@ export const merges = [
     x2: GRAPH_END,
   },
   { id: "travel-head", from: "travel", to: "life", x1: 6340, x2: GRAPH_END },
-  { id: "software-head", from: "software", to: "life", x1: 6340, x2: GRAPH_END },
+  {
+    id: "software-head",
+    from: "software",
+    to: "life",
+    x1: 6340,
+    x2: GRAPH_END,
+  },
 ];
 export function mergePath(merge) {
   const from = branchById(merge.from).y;

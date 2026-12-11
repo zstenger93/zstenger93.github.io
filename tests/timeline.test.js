@@ -166,7 +166,7 @@ test("professional branches stop with the actual roles and workshop is cabinetma
   assert.equal(commitById("buildingcarpentry-end").date, "2018");
   assert.equal(
     branchSegments(branchById("cabinetmaker")).at(-1).end,
-    commitById("cabinetmaking-end").x,
+    merges.find((merge) => merge.id === "cabinetmaker-workshop").x1,
   );
   assert.equal(commitById("cabinetmaking-end").date, "October 2022");
   assert.ok(
@@ -231,12 +231,15 @@ test("travel starts around 2013, closes into the 2018 camera merge, and cabinetm
   assert.equal(travel.branch, "travel");
   assert.ok(commitById("photography").merges.includes("travel"));
   assert.equal(branchSegments(branchById("travel"))[0].end, 1730);
-  assert.ok(commitById("cabinetmaking-pause").x > commitById("pal-csaba").x);
-  assert.equal(commitById("cabinetmaking-pause").showLabel, false);
-  assert.equal(
-    commitById("cabinetmaking-pause").x,
-    branchSegments(branchById("cabinetmaker"))[0].end,
+  assert.equal(commitById("cabinetmaking-pause"), undefined);
+  const paused = branchSegments(branchById("cabinetmaker")).find(
+    (segment) => segment.paused,
   );
+  assert.equal(paused.start, 2300);
+  assert.equal(paused.end, 3440);
+  assert.equal(paused.parent, null);
+  assert.equal(commitById("cabinetmaking-end").branch, "workshop");
+  assert.equal(commitById("workshop-germany"), undefined);
 });
 
 test("travel preserves supplied years, repeat visits and the backpacking route without graph captions", () => {
@@ -263,6 +266,7 @@ test("travel preserves supplied years, repeat visits and the backpacking route w
       ["France", "2024"],
       ["Vatican City", "2026"],
       ["Switzerland", "2026"],
+      ["France", "2026"],
     ],
   );
   assert.ok(trips.every((trip) => trip.showLabel === false));
@@ -298,4 +302,18 @@ test("the final merge has enough horizontal room for distinct curves", () => {
   assert.equal(finalMerges.length, 4);
   assert.ok(finalMerges.every((merge) => head.x - merge.x1 >= 300));
   assert.ok(GRAPH_WIDTH - head.x >= 200);
+});
+
+test("branch names use Git-style slugs and the requested captions and France visit are retained", () => {
+  assert.ok(
+    branches.every((branch) => /^[a-z]+(?:-[a-z]+)*$/.test(branch.name)),
+  );
+  assert.equal(branchById("teaching").name, "english-teacher");
+  assert.equal(branchById("education").name, "high-school");
+  assert.equal(commitById("high-school").title, "High School");
+  assert.equal(commitById("japan-work-complete").showLabel, false);
+  assert.equal(commitById("still-becoming").title, "HEAD: still becoming");
+  assert.ok(
+    commitById("travel-france-2026").x > commitById("travel-switzerland").x,
+  );
 });
