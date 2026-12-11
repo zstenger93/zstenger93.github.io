@@ -88,7 +88,9 @@ test("corrected qualifications and Japan roles retain the supplied dates, includ
 });
 
 test("seven selected races appear in chronological order without inventing exact dates or results", () => {
-  const races = commits.filter(({ branch }) => branch === "athlete");
+  const races = commits.filter(
+    (commit) => commit.branch === "athlete" && commit.showLabel !== false,
+  );
   assert.deepEqual(
     races.map(({ date }) => date),
     [
@@ -171,4 +173,24 @@ test("professional branches stop with the actual roles and workshop is cabinetma
     branchSegments(branchById("buildingcarpenter")).at(-1).end < GRAPH_END,
   );
   assert.ok(branchSegments(branchById("cabinetmaker")).at(-1).end < GRAPH_END);
+});
+
+test("athletics sits above the other three lower tracks and the six minor races are unlabelled", () => {
+  const athlete = branchById("athlete");
+  for (const id of ["hospitality", "teaching", "software"])
+    assert.ok(athlete.y < branchById(id).y);
+  assert.ok(athlete.y > branchById("life").y);
+  const quiet = commits.filter(
+    (commit) => commit.branch === "athlete" && commit.showLabel === false,
+  );
+  assert.equal(quiet.length, 6);
+  assert.equal(
+    quiet.find((commit) => commit.id === "kraichgau-5150").date,
+    "May 2026",
+  );
+  const races = commits.filter((commit) => commit.branch === "athlete");
+  assert.deepEqual(
+    races.map((commit) => commit.x),
+    races.map((commit) => commit.x).sort((a, b) => a - b),
+  );
 });

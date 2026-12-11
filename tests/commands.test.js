@@ -47,7 +47,7 @@ test("uptime uses calendar birthdays and handles the day before and after the bi
 });
 test("logs contain real events and hidden commands return the agreed responses", () => {
   const log = executeCommand("git log", { branch: "athlete" });
-  assert.equal(log.events.length, 7);
+  assert.equal(log.events.length, 13);
   assert.ok(log.events.every((event) => event.branch === "athlete"));
   assert.equal(executeCommand("clear").clear, true);
   assert.equal(executeCommand("git blame").lines[0].text, "Probably me.");

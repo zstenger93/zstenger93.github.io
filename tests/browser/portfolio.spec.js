@@ -247,9 +247,11 @@ test("workshop filters expose both periods; selected Japan roles and all seven r
   await page.locator('[data-commit="peace-house"]').click();
   await expect(page.locator(".preview-date")).toHaveText("February–April 2020");
   await filter.selectOption("athlete");
-  await expect(page.locator(".commit:not(.commit-filtered)")).toHaveCount(7);
+  await expect(page.locator(".commit:not(.commit-filtered)")).toHaveCount(13);
   await expect(page.locator(".race-commit .commit-date")).toHaveCount(7);
-  for (const race of commits.filter(({ branch }) => branch === "athlete")) {
+  for (const race of commits.filter(
+    (commit) => commit.branch === "athlete" && commit.showLabel !== false,
+  )) {
     await expect(
       page.locator(`[data-commit="${race.id}"] .commit-date`),
     ).toHaveText(race.date);
@@ -472,4 +474,92 @@ test("terminal fits a phone viewport and reduced motion keeps ancestry static", 
         document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+});
+
+test("minor races are accessible dots with previews, but no graph captions", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page
+    .getByLabel("Filter branches", { exact: true })
+    .selectOption("athlete");
+  await expect(page.locator(".quiet-commit")).toHaveCount(6);
+  await expect(page.locator(".quiet-commit .commit-caption")).toHaveCount(0);
+  for (const race of commits.filter((commit) => commit.showLabel === false)) {
+    await page.locator(`[data-commit="${race.id}"]`).click();
+    await expect(page.locator(".preview-event-name")).toHaveText(race.title);
+    await expect(page.locator(".preview-date")).toHaveText(race.date);
+    await page.getByRole("button", { name: "Close commit preview" }).click();
+  }
+  await page.screenshot({ path: "/private/tmp/portfolio-athlete-quiet.png" });
+});
+
+test("captions avoid actual branch and merge strokes across desktop, mobile and zoom", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const size of [
+    { width: 1440, height: 1000 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const zoom of ["100%", "125%", "75%"]) {
+      await page.getByRole("button", { name: "Reset timeline view" }).click();
+      if (zoom === "125%")
+        await page
+          .getByRole("button", { name: "Zoom in", exact: true })
+          .click();
+      if (zoom === "75%")
+        await page
+          .getByRole("button", { name: "Zoom out", exact: true })
+          .click();
+      await expect(
+        page.getByRole("button", { name: "Reset timeline view" }),
+      ).toHaveText(zoom);
+      await expect
+        .poll(
+          async () =>
+            page.evaluate(() => {
+              const captions = [
+                ...document.querySelectorAll(".commit-caption"),
+              ].map((node) => ({
+                text: node.textContent,
+                rect: node.getBoundingClientRect(),
+              }));
+              const paths = [
+                ...document.querySelectorAll(
+                  ".graph-lines .branch-path, .graph-lines .merge-path",
+                ),
+              ];
+              const conflicts = [];
+              for (const path of paths) {
+                const length = path.getTotalLength(),
+                  matrix = path.getScreenCTM();
+                for (let distance = 0; distance <= length; distance += 5) {
+                  const p = path
+                    .getPointAtLength(distance)
+                    .matrixTransform(matrix);
+                  for (const caption of captions) {
+                    const r = caption.rect;
+                    if (
+                      p.x > r.left - 2 &&
+                      p.x < r.right + 2 &&
+                      p.y > r.top - 2 &&
+                      p.y < r.bottom + 2
+                    ) {
+                      conflicts.push(caption.text);
+                      break;
+                    }
+                  }
+                }
+              }
+              return [...new Set(conflicts)];
+            }),
+          { timeout: 8000 },
+        )
+        .toEqual([]);
+    }
+  }
 });

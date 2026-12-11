@@ -2,6 +2,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { OnyxButton } from "sit-onyx";
 import PortfolioTerminal from "./components/PortfolioTerminal.vue";
+import { placeLabels, sampleRails } from './timeline/layout.js';
+import { watch } from 'vue';
 import { useHeartbeat } from "./timeline/useHeartbeat.js";
 import {
   branches,
@@ -59,6 +61,8 @@ const viewHeight = ref(400);
 const hovered = ref(null);
 const pinned = ref(null);
 const previewPosition = ref({ left: 20, top: 20 });
+const captionLayouts = ref({});
+let labelFrame;
 const progress = ref(0);
 const playing = ref(false);
 const introPhase = ref("terminal");
@@ -105,6 +109,7 @@ const heartbeatEnabled = computed(
     !reducedMotion.value,
 );
 const {
+  network: heartbeatNetwork,
   pulses: heartPulses,
   ancestryEdges,
   direction: heartDirection,
@@ -217,6 +222,30 @@ function eventStyle(commit) {
     "--branch-color": branchById(commit.branch).color,
   };
 }
+function captionStyle(commit) {
+  const layout = captionLayouts.value[commit.id];
+  if (!layout) return {};
+  return {
+    left: `${layout.left - commit.x / GRAPH_WIDTH * graphWidth.value + 17}px`,
+    top: `${layout.top - branchById(commit.branch).y / GRAPH_HEIGHT * graphHeight.value + 17}px`,
+    bottom: 'auto', right: 'auto', textAlign: 'left',
+  };
+}
+function scheduleLabels() {
+  cancelAnimationFrame(labelFrame);
+  labelFrame = requestAnimationFrame(() => {
+    if (!stage.value) return;
+    const scaleX = graphWidth.value / GRAPH_WIDTH, scaleY = graphHeight.value / GRAPH_HEIGHT;
+    const items = commits.filter(commit => commit.showLabel !== false).map(commit => {
+      const caption = stage.value.querySelector(`[data-commit="${commit.id}"] .commit-caption`);
+      if (!caption) return null;
+      return { id: commit.id, anchor: { x: commit.x * scaleX, y: branchById(commit.branch).y * scaleY }, width: caption.offsetWidth, height: caption.offsetHeight, below: commit.below || commit.branch === 'athlete', priority: commit.tag === 'origin' ? 10 : commit.branch === 'life' ? 8 : 5 };
+    }).filter(Boolean);
+    const nodes = commits.map(commit => ({ x: commit.x * scaleX, y: branchById(commit.branch).y * scaleY }));
+    captionLayouts.value = placeLabels(items, sampleRails(heartbeatNetwork.edges, scaleX, scaleY), nodes, graphWidth.value, graphHeight.value);
+  });
+}
+watch([graphWidth, graphHeight], () => nextTick(scheduleLabels));
 function closeTerminal() {
   terminalDialog.value?.close();
   terminalVisible.value = false;
@@ -526,6 +555,7 @@ onMounted(() => {
     viewWidth.value = viewport.value?.clientWidth ?? 1200;
     viewHeight.value = viewport.value?.clientHeight ?? 400;
     measurePanel();
+    scheduleLabels();
     if (!initialPositionSet) {
       initialPositionSet = true;
       nextTick(() => {
@@ -539,6 +569,8 @@ onMounted(() => {
   });
   resizeObserver.observe(viewport.value);
   resizeObserver.observe(panel.value);
+  document.fonts?.ready.then(scheduleLabels);
+  document.fonts?.addEventListener('loadingdone', scheduleLabels);
   let seen = false;
   try {
     seen = sessionStorage.getItem(INTRO_STORAGE_KEY) === "seen";
@@ -552,6 +584,8 @@ onBeforeUnmount(() => {
   document.removeEventListener("keydown", terminalShortcut);
   clearTimeout(personalityTimer);
   clearTimeout(mergeTimer);
+  cancelAnimationFrame(labelFrame);
+  document.fonts?.removeEventListener('loadingdone', scheduleLabels);
   cancelAnimationFrame(animationFrame);
   cancelAnimationFrame(previewFrame);
   clearTimeout(hoverTimer);
@@ -989,6 +1023,9 @@ onBeforeUnmount(() => {
                   </g>
                 </g>
               </svg>
+              <svg class="caption-leaders" :viewBox="`0 0 ${graphWidth} ${graphHeight}`" preserveAspectRatio="none" aria-hidden="true">
+                <path v-for="commit in commits.filter(commit => commit.showLabel !== false && branchVisible(commit.branch) && commitVisible(commit))" :key="commit.id" :d="captionLayouts[commit.id]?.leader ?? ''" :stroke="branchById(commit.branch).color" />
+              </svg>
               <div
                 v-for="commit in commits"
                 :key="commit.id"
@@ -1001,6 +1038,7 @@ onBeforeUnmount(() => {
                   'merge-commit': commit.merges,
                   'birth-commit': commit.id === 'hello-world',
                   'race-commit': commit.branch === 'athlete',
+                  'quiet-commit': commit.showLabel === false,
                   'beat-hit': heartLit.has(commit.id),
                   'living-head': commit.tag === 'HEAD' && heartbeatEnabled,
                 }"
@@ -1099,7 +1137,7 @@ onBeforeUnmount(() => {
                     </svg>
                   </span>
                   <span class="commit-dot" aria-hidden="true"><span v-if="commit.merges" class="merge-center"></span></span>
-                  <span class="commit-caption"><span v-if="commit.id === 'hello-world'" class="birth-year">1993</span><span class="commit-title">{{
+                  <span v-if="commit.showLabel !== false" class="commit-caption" :style="captionStyle(commit)"><span v-if="commit.id === 'hello-world'" class="birth-year">1993</span><span class="commit-title">{{
                     commit.label || commit.title
                   }}</span><span v-if="commit.tag === 'HEAD'" class="head-tag">HEAD</span><span v-else-if="commit.merges" class="merge-label">merge commit</span><span v-else class="commit-date">{{
                     commit.date
