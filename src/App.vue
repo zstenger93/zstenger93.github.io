@@ -473,10 +473,6 @@ function leavePreview() {
 function tracePreview(commit) {
   openCommit(commit);
 }
-function replayHistory(commit) {
-  traceHistory(commit);
-  reactToCommit(commit, true);
-}
 function toggleCommit(commit) {
   if (pinned.value === commit.id) closePreview();
   else openCommit(commit);
@@ -1124,11 +1120,6 @@ onBeforeUnmount(() => {
                   >
                     <path
                       :d="mergePath(merge)"
-                      class="merge-underlay"
-                      vector-effect="non-scaling-stroke"
-                    />
-                    <path
-                      :d="mergePath(merge)"
                       :stroke="branchById(merge.from).color"
                       class="merge-path"
                       vector-effect="non-scaling-stroke"
@@ -1423,13 +1414,10 @@ onBeforeUnmount(() => {
           <CommitDetails
             v-if="selectedCommit"
             :commit="selectedCommit"
-            :compact="timelineView === 'log'"
             :permalink="permalink"
-            :tracing="heartTracing"
             :language-installing="mergeReaction?.id === 'japan'"
             @close="closePreview"
-            @trace="replayHistory(selectedCommit)"
-            @locate="scrollToCommit(selectedCommit)"
+            @navigate="openCommit"
           />
           <div
             class="reveal-progress"

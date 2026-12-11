@@ -42,7 +42,10 @@ test("terminal holds, graph draws on a bare background, then surrounding layout 
     timeout: 6000,
   });
   await expect(page.locator(".frame-stroke")).toHaveCount(0);
-  await expect(page.locator(".graph-panel")).toHaveCSS("border-top-width", "0px");
+  await expect(page.locator(".graph-panel")).toHaveCSS(
+    "border-top-width",
+    "0px",
+  );
   await expect(page.locator(".graph-panel")).toHaveCSS(
     "background-color",
     "rgba(0, 0, 0, 0)",
@@ -762,7 +765,6 @@ test("race photos load on selection, the reading panel stays put and Escape rest
   expect(await panel.boundingBox()).toEqual(panelBefore);
   const graph = await page.locator(".graph-scroll").boundingBox();
   expect(graph.x + graph.width).toBeLessThanOrEqual(panelBefore.x + 1);
-  await panel.getByRole("button", { name: "Locate on graph" }).click();
   await page.screenshot({ path: "/private/tmp/portfolio-thun-details.png" });
   await page.keyboard.press("Escape");
   await expect(panel).toHaveCount(0);
@@ -891,7 +893,7 @@ test("a shared commit skips the intro, selects a quiet dot and can be copied on 
   await expect(
     page.locator('[data-commit="travel-middle-east"]'),
   ).toBeInViewport();
-  await page.getByRole("button", { name: "Copy link", exact: true }).click();
+  await page.getByRole("button", { name: "Share commit", exact: true }).click();
   await expect(page.getByText("Link copied.", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => window.copiedCommitLink)).toBe(page.url());
   await page.evaluate(() => {
@@ -900,7 +902,7 @@ test("a shared commit skips the intro, selects a quiet dot and can be copied on 
       value: undefined,
     });
   });
-  await page.getByRole("button", { name: "Copy link", exact: true }).click();
+  await page.getByRole("button", { name: "Share commit", exact: true }).click();
   await expect(page.getByLabel("Commit link", { exact: true })).toHaveValue(
     page.url(),
   );
@@ -916,42 +918,34 @@ test("a shared commit skips the intro, selects a quiet dot and can be copied on 
   ).toBeInViewport();
 });
 
-test("Locate moves the view while Trace replays ancestors without moving it", async ({
+test("commit navigation stays on the branch, updates links and stops at both ends", async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/?commit=ironman-thun");
-  await expect(page.locator("#commit-details")).toBeVisible();
-  await expect(page.locator(".heartbeat-layer")).toHaveAttribute(
-    "data-direction",
-    "forward",
-    { timeout: 10000 },
-  );
-  await page
-    .locator(".graph-scroll")
-    .evaluate((node) => (node.scrollLeft -= 300));
-  const before = await page
-    .locator(".graph-scroll")
-    .evaluate((node) => ({ x: node.scrollLeft, y: node.scrollTop }));
-  await page
-    .getByRole("button", { name: "Trace history", exact: true })
-    .click();
-  await expect(page.locator(".heartbeat-layer")).toHaveAttribute(
-    "data-direction",
-    "reverse",
-  );
-  expect(
-    await page
-      .locator(".graph-scroll")
-      .evaluate((node) => ({ x: node.scrollLeft, y: node.scrollTop })),
-  ).toEqual(before);
-  await page
-    .getByRole("button", { name: "Locate on graph", exact: true })
-    .click();
-  await expect
-    .poll(() =>
-      page.locator(".graph-scroll").evaluate((node) => node.scrollLeft),
-    )
-    .toBeGreaterThan(before.x + 100);
+  const panel = page.locator("#commit-details");
+  await panel.getByRole("button", { name: "Next commit" }).click();
+  await expect(page).toHaveURL(/commit=ironman-leipzig/);
+  await expect(panel.locator(".details-branch")).toHaveText("amateur-athlete");
+  await panel.getByRole("button", { name: "Previous commit" }).click();
+  await expect(page).toHaveURL(/commit=ironman-thun/);
+  await page.goBack();
+  await expect(page).toHaveURL(/commit=ironman-leipzig/);
+  await page.setViewportSize({ width: 320, height: 620 });
+  await page.goto("/?commit=heartbeat-ultra");
+  await expect(
+    panel.getByRole("button", { name: "Next commit" }),
+  ).toBeDisabled();
+  await expect(
+    panel.getByRole("button", { name: "Share commit" }),
+  ).toBeInViewport();
+  await panel.getByRole("button", { name: "Previous commit" }).click();
+  await expect(page).toHaveURL(/commit=gaffenberglauf/);
+  await page.goto("/?commit=learn-the-craft");
+  await expect(
+    panel.getByRole("button", { name: "Previous commit" }),
+  ).toBeDisabled();
+  await expect(page.locator(".merge-underlay")).toHaveCount(0);
 });
 
 test("matching commits expose the old project and work descriptions in readable sections", async ({

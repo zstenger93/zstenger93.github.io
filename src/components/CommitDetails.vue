@@ -7,7 +7,7 @@ import {
   ref,
   watch,
 } from "vue";
-import { branchById, branchQuips } from "../timeline/data.js";
+import { commits, branchById, branchQuips } from "../timeline/data.js";
 import TechnologyBadges from "./TechnologyBadges.vue";
 import {
   technologiesFor,
@@ -18,11 +18,9 @@ import { detailsFor } from "../timeline/details.js";
 const props = defineProps({
   commit: { type: Object, required: true },
   permalink: { type: String, required: true },
-  compact: Boolean,
-  tracing: Boolean,
   languageInstalling: Boolean,
 });
-const emit = defineEmits(["close", "trace", "locate"]);
+const emit = defineEmits(["close", "navigate"]);
 const root = ref(null);
 const copyNotice = ref("");
 const manualCopy = ref(false);
@@ -60,6 +58,17 @@ onBeforeUnmount(() =>
 const content = ref(null);
 const branch = computed(() => branchById(props.commit.branch));
 const details = computed(() => detailsFor(props.commit));
+const branchHistory = computed(() =>
+  commits
+    .filter((commit) => commit.branch === props.commit.branch)
+    .toSorted((a, b) => a.x - b.x),
+);
+const position = computed(() =>
+  branchHistory.value.findIndex((commit) => commit.id === props.commit.id),
+);
+const previous = computed(() => branchHistory.value[position.value - 1]);
+const next = computed(() => branchHistory.value[position.value + 1]);
+
 function resetContent() {
   copyNotice.value = "";
   manualCopy.value = false;
@@ -85,6 +94,14 @@ watch(() => props.commit.id, resetContent);
         <span class="details-branch"><span aria-hidden="true"></span>{{ branch.name }}</span>
         <button
           type="button"
+          class="details-share-button"
+          title="Copy a direct link to this commit"
+          @click="copyLink"
+        >
+          Share commit
+        </button>
+        <button
+          type="button"
           class="details-close"
           aria-label="Close commit details"
           @click="emit('close')"
@@ -105,10 +122,9 @@ watch(() => props.commit.id, resetContent);
           <p class="details-subject">{{ commit.subject }}</p>
           <p class="preview-date">{{ commit.date }}</p>
           <TechnologyBadges :items="technologiesFor(commit)" />
-          <div class="details-share">
-            <button type="button" @click="copyLink">Copy link</button>
-            <span role="status">{{ copyNotice }}</span>
-          </div>
+          <p v-if="copyNotice" class="details-share-notice" role="status">
+            {{ copyNotice }}
+          </p>
           <input
             v-if="manualCopy"
             ref="linkField"
@@ -202,24 +218,30 @@ watch(() => props.commit.id, resetContent);
           <p class="details-quip">// {{ branchQuips[commit.branch] }}</p>
         </div>
       </div>
-      <footer class="details-actions">
+      <footer class="details-actions" aria-label="Commits on this branch">
         <button
           type="button"
+          :disabled="!previous"
           :title="
-            compact
-              ? 'Centre this commit in the log'
-              : 'Centre this commit in the graph'
+            previous
+              ? previous.title.replaceAll('\n', ' ')
+              : 'First commit on this branch'
           "
-          @click="emit('locate')"
+          @click="emit('navigate', previous)"
         >
-          {{ compact ? "Locate in log" : "Locate on graph" }}
+          ← Previous commit
         </button>
         <button
           type="button"
-          title="Trace this commit’s ancestors without moving the view"
-          @click="emit('trace')"
+          :disabled="!next"
+          :title="
+            next
+              ? next.title.replaceAll('\n', ' ')
+              : 'Latest commit on this branch'
+          "
+          @click="emit('navigate', next)"
         >
-          {{ tracing ? "Tracing parents…" : "Trace history" }}
+          Next commit →
         </button>
       </footer>
     </aside>
@@ -266,6 +288,8 @@ watch(() => props.commit.id, resetContent);
   gap: 8px;
   color: var(--branch-color);
   font: 12px var(--mono);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .details-branch > span {
   width: 13px;
@@ -327,23 +351,21 @@ watch(() => props.commit.id, resetContent);
   margin: 0;
   color: #a7b0be;
 }
-.details-share {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 14px;
-}
-.details-share button {
-  border: 0;
+.details-share-button {
+  margin-left: auto;
+  flex-shrink: 0;
+  border: 1px solid #ffffff17;
+  border-radius: 5px;
   background: transparent;
-  padding: 3px 0;
-  font-size: 13px;
+  padding: 7px 10px;
   color: var(--branch-color);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-size: 12px;
 }
-.details-share span {
+.details-share-button:hover {
+  background: #ffffff0a;
+}
+.details-share-notice {
+  margin: 14px 0 0;
   font-size: 12px;
   color: #a7b0be;
 }
@@ -494,7 +516,11 @@ watch(() => props.commit.id, resetContent);
   background: #1b2129;
   font-size: 13px;
 }
-.details-actions button:hover {
+.details-actions button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.details-actions button:not(:disabled):hover {
   border-color: var(--branch-color);
   color: var(--branch-color);
 }
