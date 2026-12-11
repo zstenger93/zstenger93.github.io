@@ -411,15 +411,13 @@ h1 > span {
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #3a434f transparent;
+  /* The overview is the visible navigator; retain native scrolling and keyboard access. */
+  scrollbar-width: none;
 }
 .graph-scroll::-webkit-scrollbar {
-  height: 4px;
-}
-.graph-scroll::-webkit-scrollbar-thumb {
-  background: #3a434f;
-  border-radius: 10px;
+  display: none;
+  width: 0;
+  height: 0;
 }
 .graph-canvas {
   position: relative;
@@ -1622,10 +1620,7 @@ h1 {
   overflow: auto;
   overscroll-behavior: contain;
 }
-.graph-scroll::-webkit-scrollbar {
-  height: 5px;
-  width: 5px;
-}
+
 .graph-canvas {
   min-height: 0;
 }

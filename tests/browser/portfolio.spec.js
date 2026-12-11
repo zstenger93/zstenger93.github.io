@@ -978,3 +978,65 @@ test("matching commits expose the old project and work descriptions in readable 
     path: "/private/tmp/portfolio-legacy-project-details.png",
   });
 });
+
+test("graph scrollbars are hidden while wheel scrolling and the explorer still navigate", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const graph = page.locator(".graph-scroll");
+  await expect(graph).toHaveCSS("scrollbar-width", "none");
+  await expect(graph).toHaveCSS("overflow-x", "auto");
+  await expect(graph).toHaveCSS("overflow-y", "auto");
+  await graph.evaluate((node) => node.scrollTo({ left: 600, top: 100 }));
+  // Wheel over empty graph space: a hovered caption opens its own scrollable card.
+  const point = await graph.evaluate((node) => {
+    const box = node.getBoundingClientRect();
+    for (const fraction of [0.85, 0.65, 0.45]) {
+      const x = box.left + box.width * fraction,
+        y = box.top + box.height * 0.8;
+      const target = document.elementFromPoint(x, y);
+      if (
+        target?.closest(".graph-scroll") === node &&
+        !target.closest(".commit-button")
+      )
+        return { x, y };
+    }
+    return null;
+  });
+  expect(point).not.toBeNull();
+  await page.mouse.move(point.x, point.y);
+  await expect(page.locator("#commit-preview")).toHaveCount(0);
+  await page.mouse.wheel(220, 120);
+  await expect
+    .poll(() => graph.evaluate((node) => node.scrollLeft))
+    .toBeGreaterThan(700);
+  await expect
+    .poll(() => graph.evaluate((node) => node.scrollTop))
+    .toBeGreaterThan(150);
+  const before = await graph.evaluate((node) => node.scrollLeft);
+  const overview = await page.locator(".overview").boundingBox();
+  await page.mouse.move(
+    overview.x + overview.width * 0.8,
+    overview.y + overview.height / 2,
+  );
+  await page.mouse.down();
+  await page.mouse.move(
+    overview.x + overview.width * 0.9,
+    overview.y + overview.height / 2,
+    { steps: 5 },
+  );
+  await page.mouse.up();
+  await expect
+    .poll(() => graph.evaluate((node) => node.scrollLeft))
+    .toBeGreaterThan(before);
+  await page.goto("/?commit=42-heilbronn");
+  await expect(page.locator(".details-content")).toHaveCSS(
+    "overflow-y",
+    "auto",
+  );
+  await expect(page.locator(".details-content")).not.toHaveCSS(
+    "scrollbar-width",
+    "none",
+  );
+});
