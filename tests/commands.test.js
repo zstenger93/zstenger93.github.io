@@ -16,6 +16,7 @@ test("checkout accepts aliases and quoted names while unknown input has no actio
     "software",
   );
   assert.equal(executeCommand("git checkout master").action.branch, "life");
+  assert.equal(executeCommand("git checkout travel").action.branch, "travel");
   assert.equal(executeCommand("git checkout all").action.branch, "all");
   for (const input of [
     "git checkout missing",

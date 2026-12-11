@@ -86,7 +86,7 @@ export function useHeartbeat(enabled, onArrive) {
           ? from - ((from - 100) * elapsed) / reverseDuration
           : within <= HEARTBEAT_TRAVEL
             ? 100 + ((GRAPH_END - 100) * within) / HEARTBEAT_TRAVEL
-            : null;
+            : GRAPH_END;
         position.value = x;
         const illuminated = new Set();
         if (x !== null) {

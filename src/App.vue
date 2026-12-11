@@ -9,7 +9,6 @@ import {
   branches,
   branchById,
   branchPath,
-  branchSegments,
   branchQuips,
   commits,
   GRAPH_HEIGHT,
@@ -1143,28 +1142,6 @@ onBeforeUnmount(() => {
                     commit.date
                   }}</span></span>
                 </button>
-              </div>
-              <div
-                v-for="endpoint in branches.flatMap((branch) =>
-                  branchSegments(branch).map((segment) => ({
-                    branch,
-                    x: segment.end,
-                  })),
-                )"
-                :key="`end-${endpoint.branch.id}-${endpoint.x}`"
-                class="branch-end"
-                :class="{
-                  revealed: progress * INTRO_DURATION >= revealAt(endpoint.x),
-                  'branch-dimmed': !branchVisible(endpoint.branch.id),
-                }"
-                :style="{
-                  left: `${(endpoint.x / GRAPH_WIDTH) * 100}%`,
-                  top: `${(endpoint.branch.y / GRAPH_HEIGHT) * 100}%`,
-                  '--branch-color': endpoint.branch.color,
-                }"
-                aria-hidden="true"
-              >
-                <span></span>
               </div>
               <div
                 v-for="year in years"

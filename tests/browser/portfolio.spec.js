@@ -204,7 +204,7 @@ test("touch layout has no page overflow and tap previews remain inside the graph
   ).toBeGreaterThan(500);
   await page.locator('[data-commit="still-becoming"]').tap();
   await expect(page.locator("#commit-preview")).toContainText(
-    "life: the story continues",
+    "life: still developing",
   );
   await expect(page.getByText("Preview pinned", { exact: true })).toBeVisible();
   await page.screenshot({
@@ -300,7 +300,10 @@ test("the page fits the viewport while graph panning and overview work in both d
     .poll(() =>
       page.locator(".graph-scroll").evaluate((node) => node.scrollTop),
     )
-    .toBeGreaterThan(200);
+    .toBeGreaterThan(0);
+  await expect(
+    page.locator('[data-commit="trollinger-marathon"]'),
+  ).toBeInViewport();
   await page
     .getByLabel("Filter branches", { exact: true })
     .selectOption("buildingcarpenter");
@@ -484,9 +487,13 @@ test("minor races are accessible dots with previews, but no graph captions", asy
   await page
     .getByLabel("Filter branches", { exact: true })
     .selectOption("athlete");
-  await expect(page.locator(".quiet-commit")).toHaveCount(6);
+  await expect(page.locator(".quiet-commit:not(.commit-filtered)")).toHaveCount(
+    6,
+  );
   await expect(page.locator(".quiet-commit .commit-caption")).toHaveCount(0);
-  for (const race of commits.filter((commit) => commit.showLabel === false)) {
+  for (const race of commits.filter(
+    (commit) => commit.showLabel === false && commit.branch === "athlete",
+  )) {
     await page.locator(`[data-commit="${race.id}"]`).click();
     await expect(page.locator(".preview-event-name")).toHaveText(race.title);
     await expect(page.locator(".preview-date")).toHaveText(race.date);
@@ -562,4 +569,51 @@ test("captions avoid actual branch and merge strokes across desktop, mobile and 
         .toEqual([]);
     }
   }
+});
+
+test("athletics is above photography, travel merges in 2018 and graph tails stop at HEAD", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto("/");
+  const athleteY = await page
+    .locator('[data-commit="trollinger-marathon"]')
+    .evaluate((node) => parseFloat(node.parentElement.style.top));
+  const photoY = await page
+    .locator('[data-commit="photography"]')
+    .evaluate((node) => parseFloat(node.parentElement.style.top));
+  const lifeY = await page
+    .locator('[data-commit="japan"]')
+    .evaluate((node) => parseFloat(node.parentElement.style.top));
+  expect(athleteY).toBeLessThan(photoY);
+  expect(athleteY).toBeLessThan(lifeY);
+  await page
+    .getByLabel("Filter branches", { exact: true })
+    .selectOption("travel");
+  await page.locator('[data-commit="first-travels"]').click();
+  await expect(page.locator(".preview-date")).toHaveText("Around 2013");
+  await expect(
+    page.locator('[data-commit="first-travels"] .commit-caption'),
+  ).toHaveCount(0);
+  await page
+    .getByLabel("Filter branches", { exact: true })
+    .selectOption("cabinetmaker");
+  await page.locator('[data-commit="cabinetmaking-pause"]').click();
+  await expect(page.locator(".preview-event-name")).toHaveText(
+    "Cabinetmaking pause",
+  );
+  await expect(
+    page.locator('[data-commit="cabinetmaking-pause"] .commit-caption'),
+  ).toHaveCount(0);
+  await page.getByLabel("Filter branches", { exact: true }).selectOption("all");
+  await page.getByLabel("Jump to year", { exact: true }).selectOption("2026");
+  await page.locator('[data-commit="still-becoming"]').click();
+  await expect(page.locator(".preview-event-name")).toHaveText(
+    "Still developing.",
+  );
+  for (const name of ["amateur athlete", "photography", "software developer"])
+    await expect(page.locator(".preview-merge")).toContainText(name);
+  await page.getByRole("button", { name: "Close commit preview" }).click();
+  await page.screenshot({ path: "/private/tmp/portfolio-closed-network.png" });
 });

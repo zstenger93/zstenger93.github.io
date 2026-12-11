@@ -1,7 +1,7 @@
 // Biography dates come from Zsolt's corrections and the original portfolio.
 // This is a chapter-spaced chronology: the busy months in Japan have more room.
 export const GRAPH_WIDTH = 6600;
-export const GRAPH_END = 6500;
+export const GRAPH_END = 6400;
 export const GRAPH_HEIGHT = 1360;
 export const INTRO_DURATION = 6400;
 export const NATURAL_GRAPH_WIDTH = 4200;
@@ -47,20 +47,32 @@ export const branches = [
     segments: [{ start: 1010, join: 1110, end: 1270, parent: "life" }],
   },
   {
+    id: "athlete",
+    name: "amateur athlete",
+    color: "#85d6b3",
+    y: 445,
+    start: 4650,
+    segments: [{ start: 4650, join: 4760, end: 6340, parent: "life" }],
+  },
+  {
     id: "photography",
     name: "photography",
     color: "#be9bf3",
     y: 560,
     start: 1730,
-    join: 1840,
+    segments: [
+      { start: 1730, join: 1840, end: 2220, parent: "life" },
+      { start: 2360, join: 2480, end: 6340, parent: "life" },
+    ],
   },
+
   {
-    id: "athlete",
-    name: "amateur athlete",
-    color: "#85d6b3",
+    id: "travel",
+    name: "travel",
+    color: "#d8bd8c",
     y: 790,
-    start: 4650,
-    join: 4760,
+    start: 1010,
+    segments: [{ start: 1010, join: 1110, end: 1730, parent: "life" }],
   },
   {
     id: "hospitality",
@@ -84,7 +96,7 @@ export const branches = [
     color: "#7faafa",
     y: 1135,
     start: 3800,
-    join: 3900,
+    segments: [{ start: 3800, join: 3900, end: 6340, parent: "life" }],
   },
 ];
 
@@ -191,6 +203,19 @@ export const commits = [
     summary: "Continuing my education at high school from 2013 to 2015.",
   },
   {
+    id: "first-travels",
+    branch: "travel",
+    x: 1110,
+    year: 2013,
+    date: "Around 2013",
+    title: "Start travelling",
+    subject: "feat: take the scenic route",
+    summary:
+      "Travelling begins around 2013, before I buy my first camera in 2018.",
+    tag: "chapter start",
+    showLabel: false,
+  },
+  {
     id: "high-school-graduation",
     branch: "education",
     x: 1270,
@@ -247,6 +272,8 @@ export const commits = [
     date: "February 2018",
     title: "Pick up a camera",
     subject: "fix: exposure. introduce: perspective",
+    tag: "merge",
+    merges: ["travel"],
     summary:
       "Photography becomes a favorite hobby. Street, cityscape, abstract, and nature photography teach me composition, patience, and creativity.",
   },
@@ -274,6 +301,19 @@ export const commits = [
       "My final building-carpentry role, at Nagy és Társai, ends in 2018.",
     tag: "chapter complete",
     below: true,
+  },
+  {
+    id: "cabinetmaking-pause",
+    branch: "cabinetmaker",
+    x: 2300,
+    year: 2020,
+    date: "February 2020",
+    title: "Cabinetmaking pause",
+    subject: "craft: take a break for Japan",
+    summary:
+      "Cabinetmaking pauses while I live in Japan. I return to my own workshop in September 2021.",
+    tag: "break",
+    showLabel: false,
   },
   {
     id: "workshop-pause",
@@ -650,12 +690,12 @@ export const commits = [
     x: 6400,
     year: 2026,
     date: "2026",
-    title: "Still becoming.",
-    subject: "life: the story continues",
+    title: "Still developing.",
+    subject: "life: still developing",
     summary:
       "Craft, code, photography, and endurance. Different branches of the same ongoing story.",
     tag: "HEAD",
-    merges: ["athlete"],
+    merges: ["athlete", "photography", "software"],
   },
 ];
 
@@ -688,6 +728,7 @@ export const branchQuips = {
   workshop: "Local builds. Real sawdust.",
   education: "Dependencies installed. Updates ongoing.",
   photography: "Developed before I was a developer.",
+  travel: "Taking the scenic code path.",
   hospitality: "Handling requests before I handled HTTP.",
   teaching: "My first language server supported English.",
   software: "Turning coffee into merge requests.",
@@ -701,9 +742,16 @@ export function branchPath(branch) {
     .join(" ");
 }
 
-// A merge is a real transition or an intersection between chapters. The source
-// can continue afterward; the workshop deliberately has a gap while in Japan.
+// A merged rail ends at x1 and its merge curve joins the target at x2.
+// Continuing pursuits rebranch from a later merge, as photography does in Japan.
 export const merges = [
+  {
+    id: "travel-photography",
+    from: "travel",
+    to: "photography",
+    x1: 1730,
+    x2: 1840,
+  },
   { id: "school-life", from: "education", to: "life", x1: 1270, x2: 1350 },
   { id: "photo-life", from: "photography", to: "life", x1: 2220, x2: 2360 },
   { id: "workshop-japan", from: "workshop", to: "life", x1: 2300, x2: 2360 },
@@ -723,6 +771,14 @@ export const merges = [
   },
   { id: "workshop-germany", from: "workshop", to: "life", x1: 3700, x2: 3800 },
   { id: "athlete-life", from: "athlete", to: "life", x1: 6340, x2: 6400 },
+  {
+    id: "photography-head",
+    from: "photography",
+    to: "life",
+    x1: 6340,
+    x2: 6400,
+  },
+  { id: "software-head", from: "software", to: "life", x1: 6340, x2: 6400 },
 ];
 export function mergePath(merge) {
   const from = branchById(merge.from).y;

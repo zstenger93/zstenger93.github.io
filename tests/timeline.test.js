@@ -31,7 +31,7 @@ test("timeline begins in 1993 and keeps distinct life, craft, school, work, and 
   assert.equal(commits[0].branch, "life");
   assert.equal(commits[0].title, "git pushed to the life branch");
   assert.equal(commits[0].subject, "git pushed to the life branch");
-  assert.equal(branches.length, 10);
+  assert.equal(branches.length, 11);
   assert.equal(new Set(branches.map(({ id }) => id)).size, branches.length);
   assert.equal(new Set(commits.map(({ id }) => id)).size, commits.length);
 });
@@ -179,7 +179,8 @@ test("athletics sits above the other three lower tracks and the six minor races 
   const athlete = branchById("athlete");
   for (const id of ["hospitality", "teaching", "software"])
     assert.ok(athlete.y < branchById(id).y);
-  assert.ok(athlete.y > branchById("life").y);
+  assert.ok(athlete.y < branchById("life").y);
+  assert.ok(athlete.y < branchById("photography").y);
   const quiet = commits.filter(
     (commit) => commit.branch === "athlete" && commit.showLabel === false,
   );
@@ -192,5 +193,48 @@ test("athletics sits above the other three lower tracks and the six minor races 
   assert.deepEqual(
     races.map((commit) => commit.x),
     races.map((commit) => commit.x).sort((a, b) => a - b),
+  );
+});
+
+test("all merged rails stop where their merge curves begin and life ends at HEAD", () => {
+  const head = commitById("still-becoming");
+  assert.equal(GRAPH_END, head.x);
+  assert.deepEqual(
+    new Set(head.merges),
+    new Set(["athlete", "photography", "software"]),
+  );
+  for (const merge of merges) {
+    const segments = branchSegments(branchById(merge.from));
+    assert.ok(
+      segments.some((segment) => segment.end === merge.x1),
+      merge.id,
+    );
+    assert.ok(
+      !segments.some(
+        (segment) => segment.join <= merge.x1 && segment.end > merge.x1,
+      ),
+      merge.id,
+    );
+  }
+  for (const id of head.merges)
+    assert.ok(
+      merges.some(
+        (merge) =>
+          merge.from === id && merge.to === "life" && merge.x2 === head.x,
+      ),
+    );
+});
+test("travel starts around 2013, closes into the 2018 camera merge, and cabinetmaking has a quiet break", () => {
+  const travel = commitById("first-travels");
+  assert.equal(travel.date, "Around 2013");
+  assert.equal(travel.showLabel, false);
+  assert.equal(travel.branch, "travel");
+  assert.ok(commitById("photography").merges.includes("travel"));
+  assert.equal(branchSegments(branchById("travel")).at(-1).end, 1730);
+  assert.ok(commitById("cabinetmaking-pause").x > commitById("pal-csaba").x);
+  assert.equal(commitById("cabinetmaking-pause").showLabel, false);
+  assert.equal(
+    commitById("cabinetmaking-pause").x,
+    branchSegments(branchById("cabinetmaker"))[0].end,
   );
 });

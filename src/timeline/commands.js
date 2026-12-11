@@ -16,6 +16,8 @@ const aliases = {
   master: "life",
   photography: "photography",
   photo: "photography",
+  travel: "travel",
+  trips: "travel",
   cabinetmaker: "cabinetmaker",
   craft: "cabinetmaker",
   buildingcarpenter: "buildingcarpenter",
@@ -41,6 +43,7 @@ const aliases = {
 export const CHECKOUT_NAMES = [
   "life",
   "photography",
+  "travel",
   "cabinetmaker",
   "buildingcarpenter",
   "workshop",
