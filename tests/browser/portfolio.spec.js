@@ -35,8 +35,14 @@ test("terminal holds, graph draws on a bare background, then surrounding layout 
   await expect(shell).toHaveAttribute("data-intro-phase", "layout", {
     timeout: 6000,
   });
-  await expect(page.locator('.frame-stroke')).toHaveCSS('animation-name', 'draw-panel');
-  await expect(page.locator('.divider-stroke').first()).toHaveCSS('animation-name', 'draw-panel');
+  await expect(page.locator(".frame-stroke")).toHaveCSS(
+    "animation-name",
+    "draw-panel",
+  );
+  await expect(page.locator(".divider-stroke").first()).toHaveCSS(
+    "animation-name",
+    "draw-panel",
+  );
   await expect(shell).toHaveAttribute("data-intro-phase", "ready", {
     timeout: 3500,
   });
@@ -258,43 +264,212 @@ test("workshop filters expose both periods; selected Japan roles and all seven r
   });
 });
 
-test('the page fits the viewport while graph panning and overview work in both directions', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  for (const size of [{ width: 1440, height: 900 }, { width: 1024, height: 768 }, { width: 390, height: 844 }, { width: 390, height: 620 }]) {
+test("the page fits the viewport while graph panning and overview work in both directions", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const size of [
+    { width: 1440, height: 900 },
+    { width: 1024, height: 768 },
+    { width: 390, height: 844 },
+    { width: 390, height: 620 },
+  ]) {
     await page.setViewportSize(size);
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight <= innerHeight && document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    const footer = await page.locator('.site-footer').boundingBox();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            document.documentElement.scrollHeight <= innerHeight &&
+            document.documentElement.scrollWidth <= innerWidth,
+        ),
+      )
+      .toBe(true);
+    const footer = await page.locator(".site-footer").boundingBox();
     expect(footer.y + footer.height).toBeLessThanOrEqual(size.height + 1);
-    expect(await page.locator('.graph-scroll').evaluate(node => node.clientHeight)).toBeGreaterThan(120);
+    expect(
+      await page.locator(".graph-scroll").evaluate((node) => node.clientHeight),
+    ).toBeGreaterThan(120);
   }
-  await page.getByLabel('Filter branches', { exact: true }).selectOption('athlete');
-  await expect.poll(() => page.locator('.graph-scroll').evaluate(node => node.scrollTop)).toBeGreaterThan(200);
-  await page.getByLabel('Filter branches', { exact: true }).selectOption('buildingcarpenter');
-  await expect.poll(() => page.locator('.graph-scroll').evaluate(node => node.scrollTop)).toBeLessThan(80);
-  await page.locator('.graph-scroll').focus();
-  await page.keyboard.press('ArrowDown');
-  await expect.poll(() => page.locator('.graph-scroll').evaluate(node => node.scrollTop)).toBeGreaterThan(80);
+  await page
+    .getByLabel("Filter branches", { exact: true })
+    .selectOption("athlete");
+  await expect
+    .poll(() =>
+      page.locator(".graph-scroll").evaluate((node) => node.scrollTop),
+    )
+    .toBeGreaterThan(200);
+  await page
+    .getByLabel("Filter branches", { exact: true })
+    .selectOption("buildingcarpenter");
+  await expect
+    .poll(() =>
+      page.locator(".graph-scroll").evaluate((node) => node.scrollTop),
+    )
+    .toBeLessThan(80);
+  await page.locator(".graph-scroll").focus();
+  await page.keyboard.press("ArrowDown");
+  await expect
+    .poll(() =>
+      page.locator(".graph-scroll").evaluate((node) => node.scrollTop),
+    )
+    .toBeGreaterThan(80);
 });
 
-test('frame is traced during assembly and live signals can be paused', async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('zsolt-life-intro-v3', 'seen'));
-  await page.goto('/');
-  await expect(page.locator('.signal-layer')).toHaveCount(1);
-  await expect(page.locator('.signal-packet').first()).toHaveCSS('animation-name', 'signal-flow');
-  const packet = page.locator('.signal-packet').first();
-  const initialOffset = await packet.evaluate(node => getComputedStyle(node).strokeDashoffset);
+test("a connected heartbeat replaces independent signals; clicks trace ancestors and reactions match branches", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    sessionStorage.setItem("zsolt-life-intro-v3", "seen"),
+  );
+  await page.goto("/");
+  await expect(page.locator(".heartbeat-layer")).toHaveCount(1);
+  await expect(page.locator(".heart-core").first()).toHaveCount(1);
+  const start = await page.locator(".heart-core").first().getAttribute("cx");
   await page.waitForTimeout(120);
-  expect(await packet.evaluate(node => getComputedStyle(node).strokeDashoffset)).not.toBe(initialOffset);
-  await page.getByRole('button', { name: 'Pause branch signals' }).click();
-  await expect(page.locator('.signal-layer')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Resume branch signals' }).click();
-  await expect(page.locator('.signal-layer')).toHaveCount(1);
-  await page.getByLabel('Filter branches', { exact: true }).selectOption('cabinetmaker');
-  await expect(page.locator('.merge-signal.branch-dimmed').first()).toHaveCSS('opacity', '0.06');
-  await expect.poll(() => page.locator('.graph-scroll').evaluate(node => node.scrollTop)).toBe(0);
+  expect(await page.locator(".heart-core").first().getAttribute("cx")).not.toBe(
+    start,
+  );
+  await expect(page.locator(".signal-packet")).toHaveCount(0);
+  await page.getByRole("button", { name: "Pause heartbeat" }).click();
+  await expect(page.locator(".heartbeat-layer")).toHaveCount(0);
+  await page.getByRole("button", { name: "Resume heartbeat" }).click();
+  await expect(page.locator(".heartbeat-layer")).toHaveCount(1);
+  const filter = page.getByLabel("Filter branches", { exact: true });
+  await filter.selectOption("photography");
+  await page.locator('[data-commit="photography"]').click();
+  await expect(page.locator(".shutter-icon")).toHaveCount(1);
+  await expect(page.locator(".heartbeat-layer")).toHaveAttribute(
+    "data-direction",
+    "reverse",
+  );
+  expect(await page.locator(".ancestry-path").count()).toBeGreaterThan(0);
+  await expect(page.locator(".preview-event-name")).toHaveText(
+    "Pick up a camera",
+  );
+  await expect(page.locator("#commit-preview h2")).toHaveText(
+    "fix: exposure. introduce: perspective",
+  );
+  await filter.selectOption("cabinetmaker");
   await page.locator('[data-commit="cabinetmaking"]').click();
-  await expect(page.locator('.commit-quip')).toContainText('Measure twice. Commit once.');
-  await expect(page.locator('.commit-preview')).toHaveCSS('opacity', '1');
-  await page.screenshot({path:'/private/tmp/portfolio-viewport.png'});
+  await expect(page.locator(".toolpath-icon")).toHaveCount(1);
+  await filter.selectOption("software");
+  await page.locator('[data-commit="42-heilbronn"]').click();
+  await expect(page.locator(".compile-icon")).toHaveCount(1);
+  await filter.selectOption("athlete");
+  await page.locator('[data-commit="heartbeat-ultra"]').click();
+  await expect(page.locator(".ecg-icon")).toHaveCount(1);
+  await filter.selectOption("life");
+  await page.locator('[data-commit="japan"]').click();
+  await expect(page.locator(".language-pack")).toContainText(
+    "Installing language pack: 日本語",
+  );
+  await expect(page.locator(".merge-bloom")).toHaveCount(1);
+  await expect(page.locator(".commit-preview")).toHaveCSS("opacity", "1");
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: "/private/tmp/portfolio-merge-reaction.png" });
+});
+
+test("terminal navigation, completion, history, uptime and hidden commands work", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    sessionStorage.setItem("zsolt-life-intro-v3", "seen"),
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open terminal" }).click();
+  const input = page.getByLabel("Terminal command");
+  const output = page.getByRole("log", { name: "Terminal output" });
+  await expect(input).toBeFocused();
+  await input.fill("help");
+  await input.press("Enter");
+  await expect(output).toContainText("Available commands");
+  await input.fill("git checkout pho");
+  await input.press("Tab");
+  await expect(input).toHaveValue("git checkout photography");
+  await input.press("Enter");
+  await expect(page.getByLabel("Filter branches", { exact: true })).toHaveValue(
+    "photography",
+  );
+  await expect(output).toContainText("Switched to branch 'photography'");
+  await input.fill("unsent draft");
+  await input.press("ArrowUp");
+  await expect(input).toHaveValue("git checkout photography");
+  await input.press("ArrowDown");
+  await expect(input).toHaveValue("unsent draft");
+  for (const [command, response] of [
+    ["git blame", "Probably me."],
+    ["git push --force", "Life does not support this operation."],
+    ["git reset --hard", "Nice try."],
+    ["uptime", "years,"],
+  ]) {
+    await input.fill(command);
+    await input.press("Enter");
+    await expect(output).toContainText(response);
+  }
+  await input.fill("git log");
+  await input.press("Enter");
+  await expect(page.locator(".shell-events li")).toHaveCount(2);
+  await page
+    .locator(".shell-events button")
+    .filter({ hasText: "Japan through a lens" })
+    .click();
+  await expect(page.getByRole("dialog", { name: "life shell" })).toHaveCount(0);
+  await expect(page.locator(".preview-event-name")).toHaveText(
+    "Japan through a lens",
+  );
+  await page.locator('[data-commit="photography"]').focus();
+  await page.keyboard.press("Control+k");
+  await expect(input).toBeFocused();
+  await expect(output).toContainText("Probably me.");
+  await input.fill("clear");
+  await input.press("Enter");
+  await expect(output).toHaveText("");
+  await input.fill("<b>literal</b>");
+  await input.press("Enter");
+  await expect(output).toContainText("<b>literal</b>");
+  await expect(output.locator("b")).toHaveCount(0);
+  await input.press("Escape");
+  await expect(page.getByRole("dialog", { name: "life shell" })).toHaveCount(0);
+  await expect(page.locator('[data-commit="photography"]')).toBeFocused();
+});
+
+test("terminal fits a phone viewport and reduced motion keeps ancestry static", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".heartbeat-layer")).toHaveCount(0);
+  await page
+    .getByLabel("Filter branches", { exact: true })
+    .selectOption("photography");
+  await page.locator('[data-commit="photography"]').click();
+  expect(await page.locator(".ancestry-path").count()).toBeGreaterThan(0);
+  await expect(page.locator(".personality-effect")).toHaveCount(0);
+  await page.getByRole("button", { name: "Open terminal" }).click();
+  const box = await page.locator(".command-terminal").boundingBox();
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(390);
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.y + box.height).toBeLessThanOrEqual(844);
+  await page.getByLabel("Terminal command").fill("git checkout athlete");
+  await page.getByLabel("Terminal command").press("Enter");
+  await expect(page.getByLabel("Filter branches", { exact: true })).toHaveValue(
+    "athlete",
+  );
+  await expect(
+    page.getByRole("log", { name: "Terminal output" }),
+  ).toContainText("Switched to");
+  await page.screenshot({
+    path: "/private/tmp/portfolio-command-terminal.png",
+  });
+  expect(
+    await page.evaluate(
+      () =>
+        document.documentElement.scrollHeight <= innerHeight &&
+        document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
 });

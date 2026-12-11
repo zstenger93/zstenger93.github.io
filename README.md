@@ -22,4 +22,9 @@ Browser checks use Playwright with the locally installed Google Chrome:
 npm run test:browser
 ```
 
-The layout assembles with traced SVG borders and dividers, followed by staggered controls. Moving neon signals follow individual rail segments and merge paths, so they respect workshop gaps. Signals can be switched off and are automatically omitted for reduced-motion preferences. Commit previews include a small branch-specific programming joke.
+The layout assembles with traced SVG borders and dividers, followed by staggered controls. A single chronological heartbeat splits at real forks, illuminates commits, and synchronises at merge nodes. Clicking a commit sends the pulse backwards through its actual parents; a static ancestry highlight remains afterward. The heartbeat can be paused and is omitted for reduced-motion preferences. Hover and focus trigger local shutter, toolpath, compilation, and ECG reactions. Merge nodes briefly mix their incoming colours; Japan displays a playful Japanese language-pack status. Commit previews include a small branch-specific programming joke.
+
+
+Open the interactive life shell with the `>_` button or Ctrl/Cmd+K. It is a non-modal browser-only command palette: commands are parsed against a small allowlist and never execute system commands or access GitHub. Supported commands include `help`, `git branch`, `git checkout <branch>`, `git log [--oneline|--all]`, `git status`, `uptime`, `git blame`, and `clear`. Tab completes commands and branch names; Up/Down recalls history and preserves an unsent draft; Escape closes it. Logs contain clickable real events. The shell retains its transcript when closed and reopened. Hidden `git push --force` and `git reset --hard` commands return the agreed jokes.
+
+`src/timeline/network.js` models the directed graph and ancestor traversal; `useHeartbeat.js` animates it with one shared clock, preserving inactive gaps. `commands.js` handles terminal parsing and uptime independently of the UI. Event names and dates remain factual while selected commit subjects carry the coding jokes.

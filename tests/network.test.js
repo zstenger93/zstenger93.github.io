@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  activeEdges,
+  ancestorsOf,
+  createNetwork,
+  pointOnEdge,
+} from "../src/timeline/network.js";
+import { commits } from "../src/timeline/data.js";
+const network = createNetwork();
+
+test("all commits are connected to the life origin through a chronological DAG", () => {
+  for (const commit of commits) {
+    const ancestry = ancestorsOf(network, commit.id);
+    assert.ok(ancestry.nodeIds.has("life:100"), commit.id);
+  }
+  for (const edge of network.edges) {
+    assert.ok(edge.x2 > edge.x1);
+    assert.deepEqual(pointOnEdge(edge, 0), { x: edge.x1, y: edge.y1 });
+    assert.deepEqual(pointOnEdge(edge, 1), { x: edge.x2, y: edge.y2 });
+  }
+});
+test("one clock splits at forks and all incoming paths meet at the merge boundary", () => {
+  const fork = network.nodes.get("buildingcarpenter:450");
+  assert.equal(fork.outgoing.length, 2);
+  const active = activeEdges(network, 451).map((edge) => edge.id);
+  assert.ok(fork.outgoing.every((id) => active.includes(id)));
+  const japan = network.nodes.get("life:2360");
+  assert.equal(japan.incoming.length, 3);
+  for (const id of japan.incoming) {
+    const edge = network.byEdge.get(id);
+    assert.deepEqual(pointOnEdge(edge, 1), { x: japan.x, y: japan.y });
+    assert.ok(!activeEdges(network, 2360).some((item) => item.id === id));
+  }
+});
+test("reverse traces follow parents and exclude descendants and unrelated future jobs", () => {
+  const japan = ancestorsOf(network, "japan");
+  assert.ok(japan.nodeIds.has(network.commitNodes.get("workshop-open")));
+  assert.ok(japan.nodeIds.has(network.commitNodes.get("photography")));
+  assert.ok(!japan.nodeIds.has(network.commitNodes.get("germany")));
+  assert.ok(!japan.nodeIds.has(network.commitNodes.get("english-club")));
+  assert.ok(
+    activeEdges(network, 2000, japan.edgeIds).every((edge) =>
+      japan.edgeIds.has(edge.id),
+    ),
+  );
+});
+test("the heartbeat never invents a workshop rail across the Japan gap", () => {
+  const workshop = network.edges.filter((edge) => edge.branch === "workshop");
+  assert.ok(workshop.length > 0);
+  assert.ok(workshop.every((edge) => edge.x2 <= 2300 || edge.x1 >= 3440));
+});

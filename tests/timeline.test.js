@@ -30,6 +30,7 @@ test("timeline begins in 1993 and keeps distinct life, craft, school, work, and 
   assert.equal(commits[0].year, 1993);
   assert.equal(commits[0].branch, "life");
   assert.equal(commits[0].title, "git pushed to the life branch");
+  assert.equal(commits[0].subject, "git pushed to the life branch");
   assert.equal(branches.length, 10);
   assert.equal(new Set(branches.map(({ id }) => id)).size, branches.length);
   assert.equal(new Set(commits.map(({ id }) => id)).size, commits.length);

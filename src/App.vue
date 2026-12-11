@@ -1,13 +1,14 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { OnyxButton } from "sit-onyx";
+import PortfolioTerminal from "./components/PortfolioTerminal.vue";
+import { useHeartbeat } from "./timeline/useHeartbeat.js";
 import {
   branches,
   branchById,
   branchPath,
   branchSegments,
   branchQuips,
-  segmentPath,
   commits,
   GRAPH_HEIGHT,
   GRAPH_END,
@@ -20,17 +21,31 @@ import {
   years,
 } from "./timeline/data.js";
 
-import { DARK_HANDOFF_DURATION, INTRO_STORAGE_KEY, LAYOUT_DURATION, TERMINAL_DURATION, TERMINAL_OUTPUT, typedCommand } from './timeline/intro.js';
+import {
+  DARK_HANDOFF_DURATION,
+  INTRO_STORAGE_KEY,
+  LAYOUT_DURATION,
+  TERMINAL_DURATION,
+  TERMINAL_OUTPUT,
+  typedCommand,
+} from "./timeline/intro.js";
 
 const terminalDialog = ref(null);
 const terminalVisible = ref(false);
 const terminalElapsed = ref(0);
 const commandText = computed(() => typedCommand(terminalElapsed.value));
-const outputLines = computed(() => TERMINAL_OUTPUT.filter((line) => terminalElapsed.value >= line.at));
+const outputLines = computed(() =>
+  TERMINAL_OUTPUT.filter((line) => terminalElapsed.value >= line.at),
+);
 const panel = ref(null);
 const panelSize = ref({ width: 1200, height: 600 });
 const panelDividers = ref([]);
 const signalsEnabled = ref(true);
+const commandTerminalOpen = ref(false);
+const personality = ref(null);
+const mergeReaction = ref(null);
+let personalityTimer, mergeTimer, terminalReturnFocus;
+let reactionSequence = 0;
 const viewport = ref(null);
 const stage = ref(null);
 const overview = ref(null);
@@ -47,17 +62,25 @@ const previewPosition = ref({ left: 20, top: 20 });
 const progress = ref(0);
 const playing = ref(false);
 const introPhase = ref("terminal");
-const layoutVisible = computed(() => introPhase.value === "layout" || introPhase.value === "ready");
+const layoutVisible = computed(
+  () => introPhase.value === "layout" || introPhase.value === "ready",
+);
 const reducedMotion = ref(false);
 const aboutOpen = ref(false);
 const activeId = computed(() => hovered.value ?? pinned.value);
 const activeCommit = computed(() =>
   commits.find((commit) => commit.id === activeId.value),
 );
-const graphWidth = computed(() => Math.max(viewWidth.value, NATURAL_GRAPH_WIDTH) * zoom.value);
-const graphHeight = computed(() => Math.max(viewHeight.value, 720) * zoom.value);
-const heightRatio = computed(() => Math.min(1, viewHeight.value / graphHeight.value));
-const overviewTop = computed(() => scrollTop.value / graphHeight.value * 100);
+const graphWidth = computed(
+  () => Math.max(viewWidth.value, NATURAL_GRAPH_WIDTH) * zoom.value,
+);
+const graphHeight = computed(
+  () => Math.max(viewHeight.value, 720) * zoom.value,
+);
+const heightRatio = computed(() =>
+  Math.min(1, viewHeight.value / graphHeight.value),
+);
+const overviewTop = computed(() => (scrollTop.value / graphHeight.value) * 100);
 const viewRatio = computed(() =>
   Math.min(1, viewWidth.value / graphWidth.value),
 );
@@ -75,6 +98,100 @@ const currentYear = computed(() => {
 const currentBranch = computed(() =>
   activeCommit.value ? branchById(activeCommit.value.branch) : null,
 );
+const heartbeatEnabled = computed(
+  () =>
+    introPhase.value === "ready" &&
+    signalsEnabled.value &&
+    !reducedMotion.value,
+);
+const {
+  pulses: heartPulses,
+  ancestryEdges,
+  direction: heartDirection,
+  tracing: heartTracing,
+  lit: heartLit,
+  traceHistory,
+  clearHistory,
+} = useHeartbeat(heartbeatEnabled, onHeartArrive);
+function mergeColors(commit) {
+  return [
+    ...(commit.merges ?? []).map((id) => branchById(id).color),
+    branchById(commit.branch).color,
+  ].join(", ");
+}
+function activateMerge(commit) {
+  clearTimeout(mergeTimer);
+  mergeReaction.value = { id: commit.id, key: ++reactionSequence };
+  mergeTimer = setTimeout(() => {
+    mergeReaction.value = null;
+  }, 1200);
+}
+function reactToCommit(commit, force = false) {
+  if (commit.merges) activateMerge(commit);
+  if (reducedMotion.value || (!force && personality.value?.id === commit.id))
+    return;
+  clearTimeout(personalityTimer);
+  personality.value = {
+    id: commit.id,
+    key: ++reactionSequence,
+    branch: commit.branch,
+  };
+  personalityTimer = setTimeout(() => {
+    personality.value = null;
+  }, 1250);
+}
+function onHeartArrive(node) {
+  const merge = commits.find(
+    (commit) => node.commits.includes(commit.id) && commit.merges,
+  );
+  if (merge) activateMerge(merge);
+}
+function openCommandTerminal() {
+  if (commandTerminalOpen.value) {
+    document.getElementById("shell-command")?.focus();
+    return;
+  }
+  if (playing.value || aboutOpen.value) return;
+  terminalReturnFocus = document.activeElement;
+  commandTerminalOpen.value = true;
+}
+function closeCommandTerminal() {
+  commandTerminalOpen.value = false;
+  nextTick(() => {
+    const target =
+      terminalReturnFocus?.isConnected &&
+      !terminalReturnFocus.closest("[inert]")
+        ? terminalReturnFocus
+        : document.querySelector(".terminal-launch");
+    target?.focus({ preventScroll: true });
+  });
+}
+function terminalShortcut(event) {
+  if (
+    (event.ctrlKey || event.metaKey) &&
+    event.key.toLowerCase() === "k" &&
+    !playing.value &&
+    !aboutOpen.value
+  ) {
+    event.preventDefault();
+    if (commandTerminalOpen.value) closeCommandTerminal();
+    else openCommandTerminal();
+  }
+}
+function navigateFromTerminal(id) {
+  const commit = commits.find((commit) => commit.id === id);
+  if (!commit) return;
+  filter.value = commit.branch;
+  hovered.value = null;
+  pinned.value = commit.id;
+  terminalReturnFocus =
+    stage.value?.querySelector(`[data-commit="${commit.id}"]`) ??
+    terminalReturnFocus;
+  scrollToCommit(commit);
+  traceHistory(commit);
+  reactToCommit(commit, true);
+  nextTick(updatePreview);
+}
 let animationFrame;
 let hoverTimer;
 let previewFrame;
@@ -117,6 +234,8 @@ function completeIntro() {
   }
 }
 function playIntro() {
+  commandTerminalOpen.value = false;
+  clearHistory();
   cancelAnimationFrame(animationFrame);
   pinned.value = null;
   hovered.value = null;
@@ -142,11 +261,18 @@ function playIntro() {
       return;
     }
     if (terminalVisible.value) closeTerminal();
-    const graphElapsed = Math.max(0, elapsed - TERMINAL_DURATION - DARK_HANDOFF_DURATION);
+    const graphElapsed = Math.max(
+      0,
+      elapsed - TERMINAL_DURATION - DARK_HANDOFF_DURATION,
+    );
     progress.value = Math.min(1, graphElapsed / INTRO_DURATION);
     introPhase.value = progress.value < 1 ? "graph" : "layout";
     // Follow the drawn history, then let the surrounding layout settle around it.
-    if (progress.value < 1 && viewport.value && graphWidth.value > viewWidth.value) {
+    if (
+      progress.value < 1 &&
+      viewport.value &&
+      graphWidth.value > viewWidth.value
+    ) {
       const head = progress.value * graphWidth.value;
       viewport.value.scrollLeft = Math.max(0, head - viewWidth.value * 0.8);
     }
@@ -182,16 +308,19 @@ function updatePreview() {
   });
 }
 function pointerIntent(event) {
-  touchInput = event.pointerType === 'touch';
+  touchInput = event.pointerType === "touch";
 }
-function keyboardIntent() { touchInput = false; }
+function keyboardIntent() {
+  touchInput = false;
+}
 function hoverCommit(event, commit) {
-  if (event.pointerType !== 'touch') showPreview(commit);
+  if (event.pointerType !== "touch") showPreview(commit);
 }
 function focusCommit(commit) {
   if (!touchInput) showPreview(commit);
 }
 function showPreview(commit) {
+  reactToCommit(commit);
   clearTimeout(hoverTimer);
   hovered.value = commit.id;
   nextTick(updatePreview);
@@ -205,12 +334,22 @@ function leavePreview() {
     nextTick(updatePreview);
   }, 160);
 }
+function tracePreview(commit) {
+  pinned.value = commit.id;
+  hovered.value = null;
+  traceHistory(commit);
+  reactToCommit(commit, true);
+}
 function toggleCommit(commit) {
+  reactToCommit(commit, true);
+  if (pinned.value === commit.id) clearHistory();
+  else traceHistory(commit);
   pinned.value = pinned.value === commit.id ? null : commit.id;
   hovered.value = pinned.value;
   nextTick(updatePreview);
 }
 function closePreview() {
+  clearHistory();
   clearTimeout(hoverTimer);
   const id = activeId.value;
   pinned.value = null;
@@ -232,7 +371,8 @@ function changeZoom(delta) {
   zoom.value = Math.max(0.75, Math.min(2.5, +(zoom.value + delta).toFixed(2)));
   nextTick(() => {
     viewport.value.scrollLeft = center * graphWidth.value - viewWidth.value / 2;
-    viewport.value.scrollTop = centerY * graphHeight.value - viewHeight.value / 2;
+    viewport.value.scrollTop =
+      centerY * graphHeight.value - viewHeight.value / 2;
     onScroll();
   });
 }
@@ -247,6 +387,7 @@ function resetView() {
 function changeFilter(value) {
   if (playing.value) completeIntro();
   filter.value = value;
+  clearHistory();
   pinned.value = null;
   hovered.value = null;
   if (value !== "all") {
@@ -256,8 +397,10 @@ function changeFilter(value) {
 }
 function scrollToCommit(commit) {
   viewport.value?.scrollTo({
-    left: commit.x / GRAPH_WIDTH * graphWidth.value - viewWidth.value / 2,
-    top: branchById(commit.branch).y / GRAPH_HEIGHT * graphHeight.value - viewHeight.value / 2,
+    left: (commit.x / GRAPH_WIDTH) * graphWidth.value - viewWidth.value / 2,
+    top:
+      (branchById(commit.branch).y / GRAPH_HEIGHT) * graphHeight.value -
+      viewHeight.value / 2,
     behavior: reducedMotion.value ? "instant" : "smooth",
   });
 }
@@ -291,7 +434,10 @@ function onGraphKey(event) {
   if (event.key === "ArrowDown" || event.key === "ArrowUp") {
     event.preventDefault();
     if (playing.value) completeIntro();
-    viewport.value.scrollBy({ top: (event.key === "ArrowDown" ? 1 : -1) * viewHeight.value * 0.6, behavior: reducedMotion.value ? "instant" : "smooth" });
+    viewport.value.scrollBy({
+      top: (event.key === "ArrowDown" ? 1 : -1) * viewHeight.value * 0.6,
+      behavior: reducedMotion.value ? "instant" : "smooth",
+    });
   }
   if (event.key === "Home") {
     event.preventDefault();
@@ -310,7 +456,9 @@ function overviewMove(event) {
   const ratio =
     (event.clientX - bounds.left) / bounds.width - overviewPointerOffset;
   viewport.value.scrollLeft = ratio * graphWidth.value;
-  viewport.value.scrollTop = ((event.clientY - bounds.top) / bounds.height - overviewPointerOffsetY) * graphHeight.value;
+  viewport.value.scrollTop =
+    ((event.clientY - bounds.top) / bounds.height - overviewPointerOffsetY) *
+    graphHeight.value;
 }
 function overviewDown(event) {
   if (event.button !== 0) return;
@@ -324,7 +472,10 @@ function overviewDown(event) {
       : viewRatio.value / 2;
   const ratioY = (event.clientY - bounds.top) / bounds.height;
   const top = scrollTop.value / graphHeight.value;
-  overviewPointerOffsetY = ratioY >= top && ratioY <= top + heightRatio.value ? ratioY - top : heightRatio.value / 2;
+  overviewPointerOffsetY =
+    ratioY >= top && ratioY <= top + heightRatio.value
+      ? ratioY - top
+      : heightRatio.value / 2;
   overviewDragging = true;
   overview.value.setPointerCapture(event.pointerId);
   overviewMove(event);
@@ -356,11 +507,18 @@ function measurePanel() {
   const bounds = panel.value.getBoundingClientRect();
   panelSize.value = { width: bounds.width, height: bounds.height };
   panelDividers.value = [
-    ['.graph-toolbar', 'bottom'], ['.graph-legend', 'bottom'],
-    ['.timeline-navigation', 'top'], ['.graph-status', 'top'],
-  ].map(([selector, edge]) => panel.value.querySelector(selector).getBoundingClientRect()[edge] - bounds.top);
+    [".graph-toolbar", "bottom"],
+    [".graph-legend", "bottom"],
+    [".timeline-navigation", "top"],
+    [".graph-status", "top"],
+  ].map(
+    ([selector, edge]) =>
+      panel.value.querySelector(selector).getBoundingClientRect()[edge] -
+      bounds.top,
+  );
 }
 onMounted(() => {
+  document.addEventListener("keydown", terminalShortcut);
   motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   reducedMotion.value = motionQuery.matches;
   motionQuery.addEventListener("change", motionChanged);
@@ -371,7 +529,9 @@ onMounted(() => {
     if (!initialPositionSet) {
       initialPositionSet = true;
       nextTick(() => {
-        viewport.value.scrollTop = branchById('life').y / GRAPH_HEIGHT * graphHeight.value - viewHeight.value / 2;
+        viewport.value.scrollTop =
+          (branchById("life").y / GRAPH_HEIGHT) * graphHeight.value -
+          viewHeight.value / 2;
         onScroll();
       });
     }
@@ -389,6 +549,9 @@ onMounted(() => {
   else playIntro();
 });
 onBeforeUnmount(() => {
+  document.removeEventListener("keydown", terminalShortcut);
+  clearTimeout(personalityTimer);
+  clearTimeout(mergeTimer);
   cancelAnimationFrame(animationFrame);
   cancelAnimationFrame(previewFrame);
   clearTimeout(hoverTimer);
@@ -398,9 +561,27 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <KeepAlive>
+    <PortfolioTerminal
+      v-if="commandTerminalOpen"
+      :branch="filter"
+      @close="closeCommandTerminal"
+      @checkout="changeFilter"
+      @navigate="navigateFromTerminal"
+    />
+  </KeepAlive>
   <div v-if="playing && !terminalVisible" class="intro-controls">
-    <span role="status">{{ introPhase === 'layout' ? 'Bringing it all together' : 'Drawing a life in branches' }}</span>
-    <OnyxButton label="Skip intro" mode="plain" color="neutral" @click="completeIntro" />
+    <span role="status">{{
+      introPhase === "layout"
+        ? "Bringing it all together"
+        : "Drawing a life in branches"
+    }}</span>
+    <OnyxButton
+      label="Skip intro"
+      mode="plain"
+      color="neutral"
+      @click="completeIntro"
+    />
   </div>
   <dialog
     v-if="terminalVisible"
@@ -419,18 +600,51 @@ onBeforeUnmount(() => {
           <span class="terminal-shell-name" aria-hidden="true">zsh</span>
         </div>
         <div class="terminal-body" aria-hidden="true">
-          <div class="terminal-prompt"><span>zsolt@earth</span><span class="terminal-directory">~/life</span><span class="terminal-branch">(life)</span></div>
-          <div class="terminal-command"><span class="prompt-chevron">❯</span><span class="typed-command">{{ commandText }}</span><span v-if="terminalElapsed < 1850" class="terminal-caret"></span></div>
-          <div class="terminal-output"><div v-for="line in outputLines" :key="line.at" :class="{ 'terminal-success': line.success }">{{ line.text }}</div></div>
-          <div v-if="terminalElapsed >= 3550" class="terminal-finish"><span class="prompt-chevron">❯</span><span class="terminal-caret"></span></div>
+          <div class="terminal-prompt">
+            <span>zsolt@earth</span><span class="terminal-directory">~/life</span><span class="terminal-branch">(life)</span>
+          </div>
+          <div class="terminal-command">
+            <span class="prompt-chevron">❯</span><span class="typed-command">{{ commandText }}</span><span v-if="terminalElapsed < 1850" class="terminal-caret"></span>
+          </div>
+          <div class="terminal-output">
+            <div
+              v-for="line in outputLines"
+              :key="line.at"
+              :class="{ 'terminal-success': line.success }"
+            >
+              {{ line.text }}
+            </div>
+          </div>
+          <div v-if="terminalElapsed >= 3550" class="terminal-finish">
+            <span class="prompt-chevron">❯</span><span class="terminal-caret"></span>
+          </div>
         </div>
-        <p class="sr-only">An animated Git push introduces the life timeline. Skip the introduction to explore immediately.</p>
-        <div class="terminal-progress" :style="{ width: `${terminalElapsed / TERMINAL_DURATION * 100}%` }" aria-hidden="true"></div>
+        <p class="sr-only">
+          An animated Git push introduces the life timeline. Skip the
+          introduction to explore immediately.
+        </p>
+        <div
+          class="terminal-progress"
+          :style="{ width: `${(terminalElapsed / TERMINAL_DURATION) * 100}%` }"
+          aria-hidden="true"
+        ></div>
       </div>
-      <div class="terminal-bottom"><span>1993 <span class="terminal-year-line"></span> the beginning</span><OnyxButton label="Skip introduction" mode="plain" color="neutral" @click="completeIntro" /></div>
+      <div class="terminal-bottom">
+        <span>1993 <span class="terminal-year-line"></span> the beginning</span><OnyxButton
+          label="Skip introduction"
+          mode="plain"
+          color="neutral"
+          @click="completeIntro"
+        />
+      </div>
     </div>
   </dialog>
-  <div class="portfolio-shell" :data-intro-phase="introPhase" @pointerdown.capture="pointerIntent" @keydown.capture="keyboardIntent">
+  <div
+    class="portfolio-shell"
+    :data-intro-phase="introPhase"
+    @pointerdown.capture="pointerIntent"
+    @keydown.capture="keyboardIntent"
+  >
     <a class="skip-link" href="#life-graph">Skip to life graph</a>
     <header class="site-header intro-chrome" style="--reveal-order: 2">
       <a
@@ -459,6 +673,16 @@ onBeforeUnmount(() => {
         <span>Zsolt Stenger<span class="wordmark-period">.</span></span>
       </a>
       <nav aria-label="Main navigation" class="main-navigation">
+        <button
+          type="button"
+          class="terminal-launch"
+          aria-label="Open terminal"
+          title="Open life shell (Ctrl/Cmd+K)"
+          :aria-expanded="commandTerminalOpen"
+          @click="openCommandTerminal"
+        >
+          &gt;_
+        </button>
         <a class="active" href="#life-graph" aria-current="page">Life graph</a>
         <button type="button" @click="openAbout">About me</button>
         <a
@@ -476,7 +700,11 @@ onBeforeUnmount(() => {
     </header>
 
     <main>
-      <section class="introduction intro-chrome" style="--reveal-order: 3" aria-labelledby="page-title">
+      <section
+        class="introduction intro-chrome"
+        style="--reveal-order: 3"
+        aria-labelledby="page-title"
+      >
         <div>
           <div class="eyebrow">
             <span class="tiny-branch" aria-hidden="true">⌘</span> A PERSONAL
@@ -499,10 +727,38 @@ onBeforeUnmount(() => {
         class="graph-panel"
         aria-label="Interactive life timeline"
       >
-        <svg class="panel-drawing" :viewBox="`0 0 ${panelSize.width} ${panelSize.height}`" preserveAspectRatio="none" aria-hidden="true">
-          <rect class="frame-stroke" x="0.5" y="0.5" :width="Math.max(0, panelSize.width - 1)" :height="Math.max(0, panelSize.height - 1)" rx="11" pathLength="1" />
-          <rect class="frame-pencil" x="0.5" y="0.5" :width="Math.max(0, panelSize.width - 1)" :height="Math.max(0, panelSize.height - 1)" rx="11" pathLength="1" />
-          <path v-for="(y, index) in panelDividers" :key="index" class="divider-stroke" :d="`M 1 ${y} H ${panelSize.width - 1}`" pathLength="1" :style="{ '--draw-delay': `${250 + index * 130}ms` }" />
+        <svg
+          class="panel-drawing"
+          :viewBox="`0 0 ${panelSize.width} ${panelSize.height}`"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <rect
+            class="frame-stroke"
+            x="0.5"
+            y="0.5"
+            :width="Math.max(0, panelSize.width - 1)"
+            :height="Math.max(0, panelSize.height - 1)"
+            rx="11"
+            pathLength="1"
+          />
+          <rect
+            class="frame-pencil"
+            x="0.5"
+            y="0.5"
+            :width="Math.max(0, panelSize.width - 1)"
+            :height="Math.max(0, panelSize.height - 1)"
+            rx="11"
+            pathLength="1"
+          />
+          <path
+            v-for="(y, index) in panelDividers"
+            :key="index"
+            class="divider-stroke"
+            :d="`M 1 ${y} H ${panelSize.width - 1}`"
+            pathLength="1"
+            :style="{ '--draw-delay': `${250 + index * 130}ms` }"
+          />
         </svg>
         <div class="graph-toolbar intro-chrome" style="--reveal-order: 0">
           <div class="repository-label">
@@ -571,7 +827,11 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <div class="graph-legend intro-chrome" style="--reveal-order: 1" aria-label="Timeline branches">
+        <div
+          class="graph-legend intro-chrome"
+          style="--reveal-order: 1"
+          aria-label="Timeline branches"
+        >
           <button
             v-for="(branch, index) in branches"
             :key="branch.id"
@@ -613,7 +873,10 @@ onBeforeUnmount(() => {
             @keydown="onGraphKey"
             @pointerdown.self="hovered = null"
           >
-            <div class="graph-canvas" :style="{ width: `${graphWidth}px`, height: `${graphHeight}px` }">
+            <div
+              class="graph-canvas"
+              :style="{ width: `${graphWidth}px`, height: `${graphHeight}px` }"
+            >
               <svg
                 class="graph-lines"
                 :viewBox="`0 0 ${GRAPH_WIDTH} ${GRAPH_HEIGHT}`"
@@ -626,7 +889,9 @@ onBeforeUnmount(() => {
                       x="0"
                       y="0"
                       :width="
-                        progress === 1 ? GRAPH_WIDTH : 100 + progress * (GRAPH_END - 100)
+                        progress === 1
+                          ? GRAPH_WIDTH
+                          : 100 + progress * (GRAPH_END - 100)
                       "
                       :height="GRAPH_HEIGHT"
                     />
@@ -677,11 +942,51 @@ onBeforeUnmount(() => {
                     />
                   </g>
                 </g>
-                <g v-if="!playing && !reducedMotion && signalsEnabled" class="signal-layer" aria-hidden="true">
-                  <g v-for="(branch, index) in branches" :key="branch.id" :class="{ 'branch-dimmed': !branchVisible(branch.id), 'signal-selected': currentBranch?.id === branch.id }" :style="{ color: branch.color, '--signal-delay': `${-index * 1.73}s` }">
-                    <path v-for="(segment, segmentIndex) in branchSegments(branch)" :key="segmentIndex" class="signal-packet" :d="segmentPath(branch, segment)" :stroke="branch.color" pathLength="1000" :style="{ '--signal-duration': `${7 + (segment.end - segment.start) / 420}s` }" vector-effect="non-scaling-stroke" />
+                <g
+                  v-if="ancestryEdges.length"
+                  class="ancestry-layer"
+                  aria-hidden="true"
+                >
+                  <path
+                    v-for="edge in ancestryEdges"
+                    :key="edge.id"
+                    :d="edge.path"
+                    :stroke="edge.color"
+                    class="ancestry-path"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </g>
+                <g
+                  v-if="heartbeatEnabled"
+                  class="heartbeat-layer"
+                  :data-direction="heartDirection"
+                  aria-hidden="true"
+                >
+                  <g
+                    v-for="pulse in heartPulses"
+                    :key="pulse.id"
+                    class="heart-pulse"
+                    :class="{
+                      'branch-dimmed':
+                        !branchVisible(pulse.branch) && !heartTracing,
+                    }"
+                    :style="{ color: pulse.color }"
+                  >
+                    <circle
+                      class="heart-aura"
+                      :cx="pulse.point.x"
+                      :cy="pulse.point.y"
+                      r="10"
+                      :fill="pulse.color"
+                    />
+                    <circle
+                      class="heart-core"
+                      :cx="pulse.point.x"
+                      :cy="pulse.point.y"
+                      r="3.5"
+                      :fill="pulse.color"
+                    />
                   </g>
-                  <path v-for="(merge, index) in merges" :key="merge.id" class="signal-packet merge-signal" :class="{ 'branch-dimmed': !(branchVisible(merge.from) || branchVisible(merge.to)) }" :d="mergePath(merge)" :stroke="branchById(merge.from).color" pathLength="1000" :style="{ color: branchById(merge.from).color, '--signal-duration': '11s', '--signal-delay': `${-index * 2.1}s` }" vector-effect="non-scaling-stroke" />
                 </g>
               </svg>
               <div
@@ -696,6 +1001,8 @@ onBeforeUnmount(() => {
                   'merge-commit': commit.merges,
                   'birth-commit': commit.id === 'hello-world',
                   'race-commit': commit.branch === 'athlete',
+                  'beat-hit': heartLit.has(commit.id),
+                  'living-head': commit.tag === 'HEAD' && heartbeatEnabled,
                 }"
                 :style="eventStyle(commit)"
                 :inert="!commitVisible(commit) || !branchVisible(commit.branch)"
@@ -715,6 +1022,82 @@ onBeforeUnmount(() => {
                   @blur="leavePreview"
                   @click.stop="toggleCommit(commit)"
                 >
+                  <span
+                    v-if="mergeReaction?.id === commit.id && !reducedMotion"
+                    :key="`merge-${mergeReaction.key}`"
+                    class="merge-bloom"
+                    :style="{
+                      background: `conic-gradient(${mergeColors(commit)}, ${branchById(commit.branch).color})`,
+                    }"
+                    aria-hidden="true"
+                  ></span>
+                  <span
+                    v-if="personality?.id === commit.id"
+                    :key="`personality-${personality.key}`"
+                    class="personality-effect"
+                    :data-personality="
+                      commit.id === 'heartbeat-ultra' ? 'ecg' : commit.branch
+                    "
+                    aria-hidden="true"
+                  >
+                    <svg
+                      v-if="commit.branch === 'photography'"
+                      class="shutter-icon"
+                      viewBox="-32 -32 64 64"
+                    >
+                      <circle r="24" />
+                      <g>
+                        <path
+                          v-for="angle in [0, 60, 120, 180, 240, 300]"
+                          :key="angle"
+                          d="M 0 -7 L 7 -23 L 22 -10 L 7 0 Z"
+                          :transform="`rotate(${angle})`"
+                        />
+                      </g>
+                    </svg>
+                    <svg
+                      v-else-if="
+                        [
+                          'cabinetmaker',
+                          'buildingcarpenter',
+                          'workshop',
+                        ].includes(commit.branch)
+                      "
+                      class="toolpath-icon"
+                      viewBox="-32 -32 64 64"
+                    >
+                      <path
+                        d="M -22 8 V -18 H 20 V 20 H -10 V -8 H 7 V 8"
+                        pathLength="1"
+                      />
+                    </svg>
+                    <svg
+                      v-else-if="commit.branch === 'software'"
+                      class="compile-icon"
+                      viewBox="-44 -24 88 48"
+                    >
+                      <path
+                        d="M -26 -12 L -36 0 L -26 12 M 26 -12 L 36 0 L 26 12 M 8 -17 L -8 17"
+                      />
+                      <rect
+                        class="compile-scanner"
+                        x="-42"
+                        y="-21"
+                        width="8"
+                        height="42"
+                      />
+                    </svg>
+                    <svg
+                      v-else-if="commit.id === 'heartbeat-ultra'"
+                      class="ecg-icon"
+                      viewBox="-40 -28 80 56"
+                    >
+                      <path
+                        d="M -37 0 H -19 L -12 -7 L -6 15 L 2 -24 L 10 10 L 17 0 H 37"
+                        pathLength="1"
+                      />
+                    </svg>
+                  </span>
                   <span class="commit-dot" aria-hidden="true"><span v-if="commit.merges" class="merge-center"></span></span>
                   <span class="commit-caption"><span v-if="commit.id === 'hello-world'" class="birth-year">1993</span><span class="commit-title">{{
                     commit.label || commit.title
@@ -724,7 +1107,12 @@ onBeforeUnmount(() => {
                 </button>
               </div>
               <div
-                v-for="endpoint in branches.flatMap((branch) => branchSegments(branch).map((segment) => ({ branch, x: segment.end })))"
+                v-for="endpoint in branches.flatMap((branch) =>
+                  branchSegments(branch).map((segment) => ({
+                    branch,
+                    x: segment.end,
+                  })),
+                )"
                 :key="`end-${endpoint.branch.id}-${endpoint.x}`"
                 class="branch-end"
                 :class="{
@@ -732,7 +1120,7 @@ onBeforeUnmount(() => {
                   'branch-dimmed': !branchVisible(endpoint.branch.id),
                 }"
                 :style="{
-                  left: `${endpoint.x / GRAPH_WIDTH * 100}%`,
+                  left: `${(endpoint.x / GRAPH_WIDTH) * 100}%`,
                   top: `${(endpoint.branch.y / GRAPH_HEIGHT) * 100}%`,
                   '--branch-color': endpoint.branch.color,
                 }"
@@ -775,10 +1163,31 @@ onBeforeUnmount(() => {
                 ×
               </button>
             </div>
+            <p class="preview-event-name">
+              {{ activeCommit.title.replaceAll("\n", " ") }}
+            </p>
             <h2>{{ activeCommit.subject }}</h2>
             <p class="preview-date">{{ activeCommit.date }}</p>
             <p class="preview-summary">{{ activeCommit.summary }}</p>
             <p class="commit-quip">// {{ branchQuips[activeCommit.branch] }}</p>
+            <p
+              v-if="activeCommit.id === 'japan'"
+              class="language-pack"
+              role="status"
+            >
+              {{
+                mergeReaction?.id === "japan"
+                  ? "Installing language pack: 日本語…"
+                  : "Language pack ready: 日本語"
+              }}
+            </p>
+            <button
+              type="button"
+              class="trace-button"
+              @click="tracePreview(activeCommit)"
+            >
+              {{ heartTracing ? "Tracing parents…" : "Trace history" }}
+            </button>
             <div v-if="activeCommit.merges" class="preview-merge">
               <svg
                 width="14"
@@ -900,10 +1309,33 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <div class="graph-status intro-chrome" style="--reveal-order: 5">
-          <button type="button" class="signal-toggle" :disabled="reducedMotion" :aria-pressed="signalsEnabled && !reducedMotion" :aria-label="signalsEnabled ? 'Pause branch signals' : 'Resume branch signals'" @click="signalsEnabled = !signalsEnabled"><span aria-hidden="true">{{ signalsEnabled && !reducedMotion ? '◉' : '○' }}</span><span>{{ reducedMotion ? 'Motion off' : signalsEnabled ? 'Signal on' : 'Signal off' }}</span></button>
+          <button
+            type="button"
+            class="heartbeat-toggle"
+            :disabled="reducedMotion"
+            :aria-pressed="signalsEnabled && !reducedMotion"
+            :aria-label="
+              signalsEnabled ? 'Pause heartbeat' : 'Resume heartbeat'
+            "
+            @click="signalsEnabled = !signalsEnabled"
+          >
+            <span aria-hidden="true">{{
+              signalsEnabled && !reducedMotion ? "◉" : "○"
+            }}</span><span>{{
+              reducedMotion
+                ? "Motion off"
+                : signalsEnabled
+                  ? "Heartbeat on"
+                  : "Heartbeat off"
+            }}</span>
+          </button>
           <span><span class="status-dot"></span>{{ visibleCount }} commits
             <span class="status-divider">/</span>
-            {{ filter === "all" ? `${branches.length} branches` : branchById(filter).name }}
+            {{
+              filter === "all"
+                ? `${branches.length} branches`
+                : branchById(filter).name
+            }}
             <span class="status-divider">/</span> one life</span>
           <div class="pan-controls">
             <button

@@ -140,7 +140,7 @@ export const commits = [
     year: 2010,
     date: "2010 – February 2020",
     title: "A workshop of my own",
-    subject: "craft: open my own workshop",
+    subject: "git status: working tree contains sawdust",
     summary:
       "Working as a cabinetmaker in my own workshop, from 2010 until moving to Japan in February 2020.",
   },
@@ -246,7 +246,7 @@ export const commits = [
     year: 2018,
     date: "February 2018",
     title: "Pick up a camera",
-    subject: "feat: a different way of seeing",
+    subject: "fix: exposure. introduce: perspective",
     summary:
       "Photography becomes a favorite hobby. Street, cityscape, abstract, and nature photography teach me composition, patience, and creativity.",
   },
@@ -401,7 +401,7 @@ export const commits = [
     year: 2021,
     date: "September 2021 – October 2022",
     title: "Reopen the workshop",
-    subject: "craft: return to my own workshop",
+    subject: "git status: working tree contains sawdust",
     summary:
       "Working as a cabinetmaker in my own workshop again, from September 2021 until moving to Germany in October 2022.",
     below: true,
@@ -437,7 +437,7 @@ export const commits = [
     year: 2022,
     date: "October 2022",
     title: "Move to Germany",
-    subject: "life: a new chapter in Germany",
+    subject: "git rebase --onto Germany",
     summary:
       "Moving to Germany in October 2022 and beginning my programming journey at 42 Heilbronn.",
     tag: "merge",
@@ -450,7 +450,7 @@ export const commits = [
     year: 2022,
     date: "October 2022",
     title: "42 Heilbronn",
-    subject: "learn: start building with code",
+    subject: "feat: turn coffee into merge requests",
     summary:
       "Beginning my programming journey at 42 Heilbronn. A different learning environment, with peer learning and hands-on projects.",
     below: true,
@@ -496,7 +496,7 @@ export const commits = [
     year: 2025,
     date: "May 2025",
     title: "Trollinger\nMarathon",
-    subject: "race: Trollinger Marathon",
+    subject: "npm run marathon",
     summary:
       "Completed the Trollinger Marathon in May 2025. One of the main events in a chapter of 16+ races since May 2025.",
     tag: "marathon",
@@ -521,7 +521,7 @@ export const commits = [
     year: 2025,
     date: "October 2025",
     title: "Budapest\nMarathon",
-    subject: "race: Budapest Marathon",
+    subject: "npm run marathon",
     summary: "Completed the Budapest Marathon in October 2025.",
     tag: "marathon",
   },
@@ -532,7 +532,7 @@ export const commits = [
     year: 2026,
     date: "March 2026",
     title: "Rome Marathon",
-    subject: "race: Rome Marathon",
+    subject: "npm run marathon",
     summary: "Completed the Rome Marathon in March 2026.",
     tag: "marathon",
     below: true,
