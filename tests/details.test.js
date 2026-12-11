@@ -5,11 +5,12 @@ import { commits } from "../src/timeline/data.js";
 import { detailsFor } from "../src/timeline/details.js";
 import { commitPhotos } from "../src/timeline/photos.js";
 
-test("all commits have details, while photos belong only to the supplied three races", () => {
+test("all commits have details, while photos belong only to commits with supplied images", () => {
   assert.deepEqual(Object.keys(commitPhotos).sort(), [
     "heartbeat-ultra",
     "ironman-leipzig",
     "ironman-thun",
+    "nature-resort",
   ]);
   for (const commit of commits) {
     const details = detailsFor(commit);
@@ -21,7 +22,7 @@ test("all commits have details, while photos belong only to the supplied three r
   }
 });
 
-test("responsive race photo variants exist and small AVIFs remain within a compact transfer budget", () => {
+test("responsive commit photo variants exist and small AVIFs remain within a compact transfer budget", () => {
   for (const photo of Object.values(commitPhotos)) {
     assert.ok(photo.alt.length > 30);
     assert.ok(photo.width > 0 && photo.height > 0);
