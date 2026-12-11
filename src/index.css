@@ -752,7 +752,7 @@ h1 > span {
   height: 65px;
   padding: 12px 22px;
   border-top: 1px solid #2b323c;
-  background: #15191f;
+  background: transparent;
 }
 .overview-label {
   color: #8e98a8;
@@ -765,7 +765,7 @@ h1 > span {
   height: 36px;
   position: relative;
   flex: 1;
-  background: #101318;
+  background: transparent;
   border-radius: 3px;
   touch-action: none;
   cursor: grab;
