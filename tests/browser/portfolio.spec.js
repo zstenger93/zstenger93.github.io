@@ -1,4 +1,10 @@
 import { expect, test } from "@playwright/test";
+// These checks exercise the horizontal graph explicitly; compact defaults have their own suite.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() =>
+    localStorage.setItem("zsolt-life-view", "graph"),
+  );
+});
 import { branches, commits } from "../../src/timeline/data.js";
 
 test("terminal holds, graph draws on a bare background, then surrounding layout enters", async ({
@@ -183,6 +189,9 @@ test("touch layout has no page overflow and commit details fit the viewport", as
     hasTouch: true,
     reducedMotion: "reduce",
   });
+  await context.addInitScript(() =>
+    localStorage.setItem("zsolt-life-view", "graph"),
+  );
   const page = await context.newPage();
   await page.goto("/");
   expect(
@@ -256,7 +265,7 @@ test("workshop filters expose both periods; selected Japan roles and all seven r
     ).toHaveText(race.date);
     await page.locator(`[data-commit="${race.id}"]`).click();
     await expect(page.locator(".preview-date")).toHaveText(race.date);
-    await expect(page.locator(".preview-summary")).toContainText("Completed");
+    await expect(page.locator(".preview-summary")).toHaveText(race.summary);
     await page.getByRole("button", { name: "Close commit details" }).click();
   }
   await page.screenshot({

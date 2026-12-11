@@ -18,6 +18,7 @@ import { detailsFor } from "../timeline/details.js";
 const props = defineProps({
   commit: { type: Object, required: true },
   permalink: { type: String, required: true },
+  compact: Boolean,
   tracing: Boolean,
   languageInstalling: Boolean,
 });
@@ -204,14 +205,18 @@ watch(() => props.commit.id, resetContent);
       <footer class="details-actions">
         <button
           type="button"
-          title="Centre this commit in the graph"
+          :title="
+            compact
+              ? 'Centre this commit in the log'
+              : 'Centre this commit in the graph'
+          "
           @click="emit('locate')"
         >
-          Locate on graph
+          {{ compact ? "Locate in log" : "Locate on graph" }}
         </button>
         <button
           type="button"
-          title="Trace this commit’s ancestors without moving the graph"
+          title="Trace this commit’s ancestors without moving the view"
           @click="emit('trace')"
         >
           {{ tracing ? "Tracing parents…" : "Trace history" }}

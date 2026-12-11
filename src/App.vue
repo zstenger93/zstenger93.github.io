@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { OnyxButton } from "sit-onyx";
 import PortfolioTerminal from "./components/PortfolioTerminal.vue";
 import CommitDetails from "./components/CommitDetails.vue";
+import CompactLog from "./components/CompactLog.vue";
 import TechnologyBadges from "./components/TechnologyBadges.vue";
 import { technologiesFor } from "./timeline/technologies.js";
 import AboutCommit from "./components/AboutCommit.vue";
@@ -52,6 +53,42 @@ const personality = ref(null);
 const mergeReaction = ref(null);
 let personalityTimer, mergeTimer, terminalReturnFocus;
 let reactionSequence = 0;
+const compactLog = ref(null);
+const screenQuery = window.matchMedia("(max-width: 700px)");
+const smallScreen = ref(screenQuery.matches);
+let savedView = null;
+try {
+  const stored = localStorage.getItem("zsolt-life-view");
+  if (stored === "log" || stored === "graph") savedView = stored;
+} catch {
+  /* Optional storage. */
+}
+const viewPreference = ref(savedView);
+const timelineView = computed(
+  () => viewPreference.value ?? (smallScreen.value ? "log" : "graph"),
+);
+function onScreenChange() {
+  smallScreen.value = screenQuery.matches;
+}
+function setTimelineView(view) {
+  const anchor =
+    pinned.value ??
+    (timelineView.value === "log" ? compactLog.value?.anchorId() : null);
+  if (playing.value) completeIntro();
+  hovered.value = null;
+  viewPreference.value = view;
+  try {
+    localStorage.setItem("zsolt-life-view", view);
+  } catch {
+    /* Optional storage. */
+  }
+  nextTick(() => {
+    scheduleLabels();
+    measurePanel();
+    const commit = commits.find((commit) => commit.id === anchor);
+    if (commit) scrollToCommit(commit);
+  });
+}
 const viewport = ref(null);
 const stage = ref(null);
 const overview = ref(null);
@@ -435,7 +472,8 @@ function closePreview({ updateURL = true } = {}) {
   pinned.value = null;
   hovered.value = null;
   const node = stage.value?.querySelector(`[data-commit="${id}"]`);
-  node?.focus({ preventScroll: true });
+  if (timelineView.value === "log") compactLog.value?.focusCommit(id);
+  else node?.focus({ preventScroll: true });
   // Focus normally previews a node; an explicit dismissal must keep it closed.
   hovered.value = null;
 }
@@ -458,6 +496,10 @@ function changeZoom(delta) {
 }
 function resetView() {
   if (playing.value) completeIntro();
+  if (timelineView.value === "log") {
+    compactLog.value?.reset();
+    return;
+  }
   zoom.value = 1;
   viewport.value?.scrollTo({
     left: 0,
@@ -471,12 +513,17 @@ function changeFilter(value) {
   clearHistory();
   pinned.value = null;
   hovered.value = null;
-  if (value !== "all") {
+  if (value !== "all" && timelineView.value === "graph") {
     const first = commits.find((commit) => commit.branch === value);
     if (first) scrollToCommit(first);
   }
 }
 function scrollToCommit(commit) {
+  if (!commit) return;
+  if (timelineView.value === "log") {
+    compactLog.value?.locate(commit.id);
+    return;
+  }
   viewport.value?.scrollTo({
     left: (commit.x / GRAPH_WIDTH) * graphWidth.value - viewWidth.value / 2,
     top:
@@ -495,7 +542,9 @@ function jumpToYear() {
   if (!jumpYear.value) return;
   if (playing.value) completeIntro();
   const target = years.find((item) => item.year === Number(jumpYear.value));
-  if (target) scrollToX(target.x);
+  if (timelineView.value === "log")
+    compactLog.value?.jumpToYear(Number(jumpYear.value));
+  else if (target) scrollToX(target.x);
   jumpYear.value = "";
 }
 function pan(direction) {
@@ -592,15 +641,17 @@ function measurePanel() {
     [".graph-legend", "bottom"],
     [".timeline-navigation", "top"],
     [".graph-status", "top"],
-  ].map(
-    ([selector, edge]) =>
-      panel.value.querySelector(selector).getBoundingClientRect()[edge] -
-      bounds.top,
-  );
+  ].flatMap(([selector, edge]) => {
+    const node = panel.value.querySelector(selector);
+    return node?.getClientRects().length
+      ? [node.getBoundingClientRect()[edge] - bounds.top]
+      : [];
+  });
 }
 onMounted(() => {
   document.addEventListener("keydown", terminalShortcut);
   window.addEventListener("popstate", restoreSelectionURL);
+  screenQuery.addEventListener("change", onScreenChange);
   motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   reducedMotion.value = motionQuery.matches;
   motionQuery.addEventListener("change", motionChanged);
@@ -646,6 +697,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   document.removeEventListener("keydown", terminalShortcut);
   window.removeEventListener("popstate", restoreSelectionURL);
+  screenQuery.removeEventListener("change", onScreenChange);
   clearTimeout(personalityTimer);
   clearTimeout(mergeTimer);
   cancelAnimationFrame(labelFrame);
@@ -875,6 +927,26 @@ onBeforeUnmount(() => {
               <strong>life</strong></span>
             <span class="master-badge">master</span>
           </div>
+          <div
+            class="timeline-view-switch"
+            role="group"
+            aria-label="Timeline view"
+          >
+            <button
+              type="button"
+              :aria-pressed="timelineView === 'log'"
+              @click="setTimelineView('log')"
+            >
+              Log
+            </button>
+            <button
+              type="button"
+              :aria-pressed="timelineView === 'graph'"
+              @click="setTimelineView('graph')"
+            >
+              Graph
+            </button>
+          </div>
           <div class="toolbar-actions">
             <div class="select-control">
               <label class="sr-only" for="branch-filter">Filter branches</label><select
@@ -950,10 +1022,33 @@ onBeforeUnmount(() => {
         <div
           ref="stage"
           class="graph-stage"
-          :class="{ 'has-details': pinned, 'is-playing': playing }"
+          :class="{
+            'has-details': pinned,
+            'is-playing': playing,
+            'is-log-view': timelineView === 'log',
+          }"
           @keydown.esc="closePreview"
         >
-          <div class="graph-hint intro-chrome" style="--reveal-order: 2">
+          <CompactLog
+            v-if="timelineView === 'log'"
+            ref="compactLog"
+            :network="heartbeatNetwork"
+            :commits="commits"
+            :filter="filter"
+            :selected="pinned"
+            :ancestry="ancestryEdges"
+            :pulses="heartPulses"
+            :progress="progress"
+            :playing="playing"
+            :reduced-motion="reducedMotion"
+            :interactive="layoutVisible"
+            @select="openCommit"
+          />
+          <div
+            v-show="timelineView === 'graph'"
+            class="graph-hint intro-chrome"
+            style="--reveal-order: 2"
+          >
             <span v-if="playing" class="intro-status"><span class="record-dot"></span> Unfolding the story
               <span class="intro-seconds">{{ ((progress * INTRO_DURATION) / 1000).toFixed(1) }} /
                 6.4s</span></span><span v-else><span class="desktop-hint">Scroll to explore <span class="hint-separator">·</span> Click
@@ -961,8 +1056,9 @@ onBeforeUnmount(() => {
           </div>
           <div
             ref="viewport"
-            :inert="!layoutVisible"
+            :inert="!layoutVisible || timelineView !== 'graph'"
             class="graph-scroll"
+            :class="{ 'graph-inactive': timelineView !== 'graph' }"
             role="region"
             tabindex="0"
             aria-label="Life graph, 1993 to 2026. Scroll in either direction or use the arrow keys."
@@ -1327,6 +1423,7 @@ onBeforeUnmount(() => {
           <CommitDetails
             v-if="selectedCommit"
             :commit="selectedCommit"
+            :compact="timelineView === 'log'"
             :permalink="permalink"
             :tracing="heartTracing"
             :language-installing="mergeReaction?.id === 'japan'"
@@ -1342,7 +1439,11 @@ onBeforeUnmount(() => {
           ></div>
         </div>
 
-        <div class="timeline-navigation intro-chrome" style="--reveal-order: 4">
+        <div
+          v-show="timelineView === 'graph'"
+          class="timeline-navigation intro-chrome"
+          style="--reveal-order: 4"
+        >
           <span class="overview-label">THE WHOLE STORY</span>
           <div
             ref="overview"
@@ -1457,7 +1558,7 @@ onBeforeUnmount(() => {
                 : branchById(filter).name
             }}
             <span class="status-divider">/</span> one life</span>
-          <div class="pan-controls">
+          <div v-show="timelineView === 'graph'" class="pan-controls">
             <button
               type="button"
               aria-label="Pan timeline earlier"
@@ -1474,7 +1575,11 @@ onBeforeUnmount(() => {
               ›
             </button>
           </div>
-          <span class="scale-note">Chapter-spaced timeline
+          <span class="scale-note">{{
+                                     timelineView === "log"
+                                       ? "Newest first"
+                                       : "Chapter-spaced timeline"
+                                   }}
             <span class="status-divider">·</span> 1993–2026</span>
         </div>
       </section>

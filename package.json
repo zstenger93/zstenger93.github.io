@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "lint": "eslint src/App.vue src/components/PortfolioTerminal.vue src/components/CommitDetails.vue src/components/AboutCommit.vue src/components/TechnologyBadges.vue src/main.js src/timeline vite.config.js tests --ext .js,.vue --max-warnings 0",
+    "lint": "eslint src/App.vue src/components/PortfolioTerminal.vue src/components/CommitDetails.vue src/components/AboutCommit.vue src/components/TechnologyBadges.vue src/components/CompactLog.vue src/main.js src/timeline vite.config.js tests --ext .js,.vue --max-warnings 0",
     "test": "node --test tests/*.test.js",
     "preview": "vite preview --host 127.0.0.1",
     "test:browser": "playwright test"
