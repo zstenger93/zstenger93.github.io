@@ -1113,6 +1113,7 @@ onBeforeUnmount(() => {
                   'commit-below': commit.below,
                   'commit-active': activeId === commit.id,
                   'merge-commit': commit.merges,
+                  'branch-point': Boolean(commit.forks),
                   'birth-commit': commit.id === 'hello-world',
                   'race-commit': commit.branch === 'athlete',
                   'quiet-commit': commit.showLabel === false,
@@ -1126,7 +1127,7 @@ onBeforeUnmount(() => {
                   type="button"
                   class="commit-button"
                   :data-commit="commit.id"
-                  :aria-label="`${commit.title.replaceAll('\n', ' ')}. ${commit.date}. ${branchById(commit.branch).name}${commit.merges ? ', merge commit' : ''}. Open commit details.`"
+                  :aria-label="`${commit.title.replaceAll('\n', ' ')}. ${commit.date}. ${branchById(commit.branch).name}${commit.merges ? ', merge commit' : commit.forks ? ', branch point' : ''}. Open commit details.`"
                   :aria-expanded="activeId === commit.id"
                   :aria-controls="
                     activeId === commit.id
@@ -1217,7 +1218,10 @@ onBeforeUnmount(() => {
                       />
                     </svg>
                   </span>
-                  <span class="commit-dot" aria-hidden="true"><span v-if="commit.merges" class="merge-center"></span></span>
+                  <span class="commit-dot" aria-hidden="true"><span
+                    v-if="commit.merges || commit.forks"
+                    class="merge-center"
+                  ></span></span>
                   <span
                     v-if="commit.showLabel !== false"
                     class="commit-caption"

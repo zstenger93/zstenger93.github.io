@@ -74,3 +74,17 @@ test("the final developing commit is a terminal five-parent merge with no outgoi
     );
   }
 });
+
+test("the athlete fork is an inspectable life commit with two chronological children", () => {
+  const node = network.nodes.get(network.commitNodes.get("athlete-start"));
+  assert.equal(node.branch, "life");
+  assert.equal(node.x, 4650);
+  assert.equal(node.incoming.length, 1);
+  assert.equal(node.outgoing.length, 2);
+  assert.ok(
+    node.outgoing
+      .map((id) => network.byEdge.get(id))
+      .some((edge) => edge.kind === "fork" && edge.branch === "athlete"),
+  );
+  assert.ok(ancestorsOf(network, "trollinger-marathon").nodeIds.has(node.id));
+});

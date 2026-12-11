@@ -522,6 +522,20 @@ export const commits = [
       "Continuously developing Disenginerate since December 2024: a custom game engine in C++ and Vulkan, with support for macOS and Windows.",
   },
   {
+    id: "athlete-start",
+    branch: "life",
+    x: 4650,
+    year: 2025,
+    date: "May 2025",
+    title: "An athletic chapter begins",
+    subject: "git switch -c amateur-athlete",
+    summary:
+      "The amateur-athlete branch starts here on life, before my first marathon in May 2025.",
+    tag: "branch point",
+    forks: ["athlete"],
+    showLabel: false,
+  },
+  {
     id: "trollinger-marathon",
     branch: "athlete",
     x: 4780,

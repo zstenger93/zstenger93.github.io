@@ -150,7 +150,9 @@ watch(() => props.commit.id, resetContent);
               :open="index === 0"
             >
               <summary>
-                <span>{{ section.title }}</span><small v-if="section.date">{{ section.date }}</small>
+                <span>{{ section.title }}</span><small v-if="section.date">{{
+                  section.date
+                }}</small>
               </summary>
               <p v-if="section.tools" class="story-tools">
                 {{ section.tools }}
@@ -168,10 +170,12 @@ watch(() => props.commit.id, resetContent);
               <dd>{{ fact.value }}</dd>
             </div>
           </dl>
-          <div v-if="commit.merges" class="details-merge">
-            <span class="details-section-label">CONNECTED BRANCHES</span>
+          <div v-if="commit.merges || commit.forks" class="details-merge">
+            <span class="details-section-label">{{
+              commit.forks ? "BRANCHES FROM HERE" : "CONNECTED BRANCHES"
+            }}</span>
             <span
-              v-for="id in commit.merges"
+              v-for="id in commit.merges || commit.forks"
               :key="id"
               class="details-branch-chip"
               :style="{ '--chip-color': branchById(id).color }"

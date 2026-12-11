@@ -2143,3 +2143,14 @@ h1 {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* A fork junction is a real commit on life, with the same ring treatment as merges. */
+.quiet-commit.branch-point .commit-dot {
+  width: 15px;
+  height: 15px;
+  opacity: 1;
+  background: var(--panel);
+}
+.branch-point .merge-center {
+  background: var(--mint);
+}

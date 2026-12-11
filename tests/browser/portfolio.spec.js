@@ -1114,3 +1114,28 @@ test("About is an expanded commit with an on-demand portrait and working dismiss
     await expect(launcher).toBeFocused();
   }
 });
+
+test("the athlete branch leaves life at a visible, inspectable junction", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/?commit=athlete-start");
+  const node = page.locator('[data-commit="athlete-start"]');
+  await expect(node).toBeInViewport();
+  await expect(node.locator(".commit-dot")).toHaveCSS("width", "15px");
+  await expect(node.locator(".merge-center")).toHaveCount(1);
+  await expect(node.locator(".commit-caption")).toHaveCount(0);
+  await expect(page.locator("#commit-details .details-subject")).toHaveText(
+    "git switch -c amateur-athlete",
+  );
+  await expect(page.locator("#commit-details .details-merge")).toContainText(
+    "BRANCHES FROM HERE",
+  );
+  await expect(page.locator("#commit-details .details-merge")).toContainText(
+    "amateur athlete",
+  );
+  await page.getByRole("button", { name: "Close commit details" }).click();
+  await page.screenshot({
+    path: "/private/tmp/portfolio-athlete-start-junction.png",
+  });
+});
