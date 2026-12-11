@@ -29,12 +29,14 @@ Open the interactive life shell with the `>_` button or Ctrl/Cmd+K. It is a non-
 
 `src/timeline/network.js` models the directed graph and ancestor traversal; `useHeartbeat.js` animates it with one shared clock, preserving inactive gaps. `commands.js` handles terminal parsing and uptime independently of the UI. Event names and dates remain factual while selected commit subjects carry the coding jokes.
 
-Graph captions are measured after font loading and placed by `src/timeline/layout.js`. It samples the real rail and merge curves, avoids other captions and commit dots, and recalculates on resize and zoom. Displaced captions receive short dotted leaders.
+Graph captions are measured after font loading and placed by `src/timeline/layout.js`. It samples the real rail and merge curves, avoids other captions and commit dots, and recalculates on resize and zoom. Displaced captions receive short dotted leaders. Every visible caption includes its date beneath the title, including birth, merges, and HEAD; quiet dots keep their dates in previews.
 
 
-The graph ends at the "Still developing" commit. Athletics, photography, and software merge into that same terminal node; life has no outgoing tail. Every source rail stops at the beginning of its merge curve. Photography resumes from the Japan merge as a new segment so its continued history does not leave a horizontal tail behind the merge. The cabinetmaking pause after Pál Csaba Asztalos is an unlabelled, accessible break commit.
+The graph ends at the "Still developing" commit. Athletics, photography, travel, and software merge into that same terminal node; life has no outgoing tail. Every source rail stops at the beginning of its merge curve. Photography resumes from the Japan merge as a new segment so its continued history does not leave a horizontal tail behind the merge. The cabinetmaking pause after Pál Csaba Asztalos is an unlabelled, accessible break commit.
 
-Travel begins around 2013 with an unlabelled start commit and merges into the first-camera photography commit in 2018. Destinations have not been added yet. `git checkout travel` and its `trips` alias navigate to it.
+Travel begins with Greece in 2013 and merges into the first-camera photography commit in 2018. It then resumes from photography for later journeys and joins HEAD. The 19 unlabelled travel commits preserve supplied years, repeat visits, the Jordan–Israel–Egypt backpacking route, and Japan in 2020–2021. Hover, focus, click, and terminal logs reveal their details. `git checkout travel` and its `trips` alias navigate to it.
 
 
 `man life` prints a playful manual with coffee, undo, and planning options. Its SEE ALSO section points to `sudo make coffee`, which draws an ASCII cup with brief steam animation and reports a satisfied caffeine dependency. Both commands support Tab completion and stay in shell history; they only generate browser-local text. ASCII art is hidden from assistive technology while the meaningful result is announced.
+
+Software includes wanderlustontheroad (2025), MapIT, PainCave, and the vulkan-from-scratch tutorial (2026). Disenginerate retains its original engine commit and records continuous development from December 2024 to the present. Year-only project and travel dates do not imply an exact month or completion status.

@@ -592,7 +592,7 @@ test("athletics is above photography, travel merges in 2018 and graph tails stop
     .getByLabel("Filter branches", { exact: true })
     .selectOption("travel");
   await page.locator('[data-commit="first-travels"]').click();
-  await expect(page.locator(".preview-date")).toHaveText("Around 2013");
+  await expect(page.locator(".preview-date")).toHaveText("2013");
   await expect(
     page.locator('[data-commit="first-travels"] .commit-caption'),
   ).toHaveCount(0);
@@ -673,4 +673,45 @@ test("every labelled commit shows its own date beneath the title, including birt
     expect(bounds.dateTop).toBeGreaterThanOrEqual(bounds.titleBottom - 1);
   }
   await expect(page.locator(".quiet-commit .commit-date")).toHaveCount(0);
+});
+
+test("travel destinations and software projects are reachable through graph and terminal", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page
+    .getByLabel("Filter branches", { exact: true })
+    .selectOption("travel");
+  await expect(page.locator(".quiet-commit:not(.commit-filtered)")).toHaveCount(
+    19,
+  );
+  await page.locator('[data-commit="travel-middle-east"]').click();
+  await expect(page.locator(".preview-date")).toHaveText("2019");
+  await expect(page.locator(".preview-summary")).toContainText(
+    "Jordan, Israel and Egypt",
+  );
+  await page.getByRole("button", { name: "Open terminal" }).click();
+  const input = page.getByLabel("Terminal command");
+  await input.fill("git log");
+  await input.press("Enter");
+  await expect(page.locator(".shell-events li")).toHaveCount(19);
+  await input.fill("git checkout software");
+  await input.press("Enter");
+  await input.fill("git log");
+  await input.press("Enter");
+  await expect(page.locator(".shell-events").last().locator("li")).toHaveCount(
+    8,
+  );
+  await page
+    .locator(".shell-events button")
+    .filter({ hasText: "Disenginerate" })
+    .click();
+  await expect(page.locator(".preview-event-name")).toHaveText("Disenginerate");
+  await expect(page.locator(".preview-date")).toHaveText(
+    "December 2024 – present",
+  );
+  await page.getByRole("button", { name: "Close commit preview" }).click();
+  await page.getByLabel("Jump to year", { exact: true }).selectOption("2026");
+  await page.screenshot({ path: "/private/tmp/portfolio-projects-dates.png" });
 });

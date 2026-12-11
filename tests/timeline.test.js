@@ -201,7 +201,7 @@ test("all merged rails stop where their merge curves begin and life ends at HEAD
   assert.equal(GRAPH_END, head.x);
   assert.deepEqual(
     new Set(head.merges),
-    new Set(["athlete", "photography", "software"]),
+    new Set(["athlete", "photography", "travel", "software"]),
   );
   for (const merge of merges) {
     const segments = branchSegments(branchById(merge.from));
@@ -226,15 +226,68 @@ test("all merged rails stop where their merge curves begin and life ends at HEAD
 });
 test("travel starts around 2013, closes into the 2018 camera merge, and cabinetmaking has a quiet break", () => {
   const travel = commitById("first-travels");
-  assert.equal(travel.date, "Around 2013");
+  assert.equal(travel.date, "2013");
   assert.equal(travel.showLabel, false);
   assert.equal(travel.branch, "travel");
   assert.ok(commitById("photography").merges.includes("travel"));
-  assert.equal(branchSegments(branchById("travel")).at(-1).end, 1730);
+  assert.equal(branchSegments(branchById("travel"))[0].end, 1730);
   assert.ok(commitById("cabinetmaking-pause").x > commitById("pal-csaba").x);
   assert.equal(commitById("cabinetmaking-pause").showLabel, false);
   assert.equal(
     commitById("cabinetmaking-pause").x,
     branchSegments(branchById("cabinetmaker"))[0].end,
   );
+});
+
+test("travel preserves supplied years, repeat visits and the backpacking route without graph captions", () => {
+  const trips = commits.filter((commit) => commit.branch === "travel");
+  assert.deepEqual(
+    trips.map(({ title, date }) => [title, date]),
+    [
+      ["Greece", "2013"],
+      ["Spain", "2014"],
+      ["Andorra", "2014"],
+      ["Monaco", "2014"],
+      ["Austria", "2015"],
+      ["Germany", "2016"],
+      ["Italy", "2017"],
+      ["Croatia", "2018"],
+      ["Slovenia", "2018"],
+      ["Norway", "2018"],
+      ["Morocco", "2019"],
+      ["Slovakia", "2019"],
+      ["Middle East backpacking", "2019"],
+      ["Japan", "2020–2021"],
+      ["Morocco", "2024"],
+      ["Portugal", "2024"],
+      ["France", "2024"],
+      ["Vatican City", "2026"],
+      ["Switzerland", "2026"],
+    ],
+  );
+  assert.ok(trips.every((trip) => trip.showLabel === false));
+  assert.match(
+    commitById("travel-middle-east").summary,
+    /Jordan, Israel and Egypt/,
+  );
+  const resumed = branchSegments(branchById("travel"))[1];
+  assert.equal(resumed.parent, "photography");
+  assert.equal(resumed.start, commitById("photography").x);
+});
+
+test("software projects distinguish ongoing engine development, photography portfolio and tutorial", () => {
+  const engine = commitById("vulkan-engine");
+  assert.equal(engine.title, "Disenginerate");
+  assert.equal(engine.date, "December 2024 – present");
+  assert.equal(commits.filter((c) => c.title === "Disenginerate").length, 1);
+  assert.equal(commitById("wanderlustontheroad").date, "2025");
+  assert.match(
+    commitById("wanderlustontheroad").summary,
+    /photography portfolio/,
+  );
+  for (const id of ["mapit", "paincave", "vulkan-from-scratch"]) {
+    assert.equal(commitById(id).date, "2026");
+    assert.equal(commitById(id).branch, "software");
+  }
+  assert.equal(commitById("vulkan-from-scratch").tag, "tutorial");
 });

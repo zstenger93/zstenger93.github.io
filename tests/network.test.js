@@ -51,14 +51,14 @@ test("the heartbeat never invents a workshop rail across the Japan gap", () => {
   assert.ok(workshop.every((edge) => edge.x2 <= 2300 || edge.x1 >= 3440));
 });
 
-test("the final developing commit is a terminal four-parent merge with no outgoing tail", () => {
+test("the final developing commit is a terminal five-parent merge with no outgoing tail", () => {
   const head = network.nodes.get(network.commitNodes.get("still-becoming"));
   assert.equal(head.x, GRAPH_END);
-  assert.equal(head.incoming.length, 4);
+  assert.equal(head.incoming.length, 5);
   assert.equal(head.outgoing.length, 0);
   assert.deepEqual(activeEdges(network, GRAPH_END), []);
   assert.ok(network.edges.every((edge) => edge.x2 <= GRAPH_END));
-  for (const branch of ["athlete", "photography", "software"]) {
+  for (const branch of ["athlete", "photography", "travel", "software"]) {
     const incoming = head.incoming
       .map((id) => network.byEdge.get(id))
       .find(

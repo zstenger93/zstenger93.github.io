@@ -1,3 +1,5 @@
+import { travelCommits } from "./travel.js";
+
 // Biography dates come from Zsolt's corrections and the original portfolio.
 // This is a chapter-spaced chronology: the busy months in Japan have more room.
 export const GRAPH_WIDTH = 6600;
@@ -72,7 +74,10 @@ export const branches = [
     color: "#d8bd8c",
     y: 790,
     start: 1010,
-    segments: [{ start: 1010, join: 1110, end: 1730, parent: "life" }],
+    segments: [
+      { start: 1010, join: 1110, end: 1730, parent: "life" },
+      { start: 1840, join: 1960, end: 6340, parent: "photography" },
+    ],
   },
   {
     id: "hospitality",
@@ -201,19 +206,6 @@ export const commits = [
     title: "Back to school",
     subject: "learn: begin high school",
     summary: "Continuing my education at high school from 2013 to 2015.",
-  },
-  {
-    id: "first-travels",
-    branch: "travel",
-    x: 1110,
-    year: 2013,
-    date: "Around 2013",
-    title: "Start travelling",
-    subject: "feat: take the scenic route",
-    summary:
-      "Travelling begins around 2013, before I buy my first camera in 2018.",
-    tag: "chapter start",
-    showLabel: false,
   },
   {
     id: "high-school-graduation",
@@ -523,11 +515,11 @@ export const commits = [
     branch: "software",
     x: 4540,
     year: 2024,
-    date: "Started December 2024",
-    title: "A world of my own",
-    subject: "build: a Vulkan game engine",
+    date: "December 2024 – present",
+    title: "Disenginerate",
+    subject: "build: Disenginerate, a Vulkan engine",
     summary:
-      "Developing a custom game engine in C++ and Vulkan, with support for macOS and Windows.",
+      "Continuously developing Disenginerate since December 2024: a custom game engine in C++ and Vulkan, with support for macOS and Windows.",
   },
   {
     id: "trollinger-marathon",
@@ -685,6 +677,53 @@ export const commits = [
     tag: "ultra",
   },
   {
+    id: "wanderlustontheroad",
+    branch: "software",
+    x: 5100,
+    year: 2025,
+    date: "2025",
+    title: "wanderlustontheroad",
+    subject: "build: a home for photography",
+    summary:
+      "My photography portfolio, wanderlustontheroad. A personal project from 2025 that connects software with photography.",
+    tag: "personal project",
+  },
+  {
+    id: "mapit",
+    branch: "software",
+    x: 5520,
+    year: 2026,
+    date: "2026",
+    title: "MapIT",
+    subject: "build: MapIT",
+    summary: "MapIT, one of my personal software projects from 2026.",
+    tag: "personal project",
+  },
+  {
+    id: "paincave",
+    branch: "software",
+    x: 5810,
+    year: 2026,
+    date: "2026",
+    title: "PainCave",
+    subject: "build: PainCave",
+    summary: "PainCave, one of my personal software projects from 2026.",
+    tag: "personal project",
+    below: true,
+  },
+  {
+    id: "vulkan-from-scratch",
+    branch: "software",
+    x: 6100,
+    year: 2026,
+    date: "2026",
+    title: "vulkan-from-scratch",
+    subject: "learn: Vulkan from scratch",
+    summary:
+      "A Vulkan tutorial project from 2026, alongside the ongoing development of Disenginerate.",
+    tag: "tutorial",
+  },
+  {
     id: "still-becoming",
     branch: "life",
     x: 6400,
@@ -695,9 +734,11 @@ export const commits = [
     summary:
       "Craft, code, photography, and endurance. Different branches of the same ongoing story.",
     tag: "HEAD",
-    merges: ["athlete", "photography", "software"],
+    merges: ["athlete", "photography", "travel", "software"],
   },
-];
+]
+  .concat(travelCommits)
+  .sort((a, b) => a.x - b.x);
 
 export function branchById(id) {
   return branches.find((branch) => branch.id === id);
@@ -778,6 +819,7 @@ export const merges = [
     x1: 6340,
     x2: 6400,
   },
+  { id: "travel-head", from: "travel", to: "life", x1: 6340, x2: 6400 },
   { id: "software-head", from: "software", to: "life", x1: 6340, x2: 6400 },
 ];
 export function mergePath(merge) {
