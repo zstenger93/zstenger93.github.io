@@ -89,6 +89,7 @@ export function executeCommand(input, context = {}) {
         line("uptime                  Time since the first commit in 1993."),
         line("git blame               A brief accountability report."),
         line("clear                   Clear this terminal."),
+        line("Some commands are .gitignored. Curiosity is a valid flag.", "accent"),
         line(
           "↑ / ↓ history · Tab completion · Escape closes · Ctrl/Cmd+K toggles",
           "muted",
