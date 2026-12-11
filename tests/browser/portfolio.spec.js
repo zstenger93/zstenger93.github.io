@@ -802,7 +802,7 @@ test("phone detail sheet scrolls independently and keeps the photo uncropped", a
     .evaluate((node) => node.scrollTop);
   await sheet
     .locator(".details-content")
-    .evaluate((node) => (node.scrollTop = 1000));
+    .evaluate((node) => (node.scrollTop = node.scrollHeight));
   expect(
     await sheet.locator(".details-content").evaluate((node) => node.scrollTop),
   ).toBeGreaterThan(0);
@@ -951,8 +951,8 @@ test("matching commits expose the old project and work descriptions in readable 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/?commit=vulkan-engine");
   const panel = page.locator("#commit-details");
-  await expect(panel.locator(".story-tools")).toContainText(
-    "SDL · ImGui · Assimp",
+  await expect(panel.locator(".technology-badges").first()).toContainText(
+    "SDLImGuiAssimp",
   );
   await expect(panel.locator(".story-section")).toContainText(
     "macOS and Windows",
@@ -1099,7 +1099,7 @@ test("About is an expanded commit with an on-demand portrait and working dismiss
     ).toBe(true);
     await dialog
       .locator(".about-commit-scroll")
-      .evaluate((node) => (node.scrollTop = 1000));
+      .evaluate((node) => (node.scrollTop = node.scrollHeight));
     await expect(
       dialog.getByRole("link", { name: /^Connect on LinkedIn/ }),
     ).toBeInViewport();
@@ -1138,4 +1138,36 @@ test("the athlete branch leaves life at a visible, inspectable junction", async 
   await page.screenshot({
     path: "/private/tmp/portfolio-athlete-start-junction.png",
   });
+});
+
+test("About shows confirmed human languages and documented stacks also appear on project commits", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "About me", exact: true }).click();
+  const languages = page.getByRole("region", {
+    name: "Human languages",
+    exact: true,
+  });
+  await expect(languages).toContainText("HungarianNative");
+  await expect(languages).toContainText("EnglishNear-native");
+  await expect(languages).toContainText("GermanB1");
+  await expect(
+    page.getByRole("region", { name: "Languages and tools from my projects" }),
+  ).toContainText("Vulkan");
+  await page.getByRole("button", { name: "Close about me" }).click();
+  await page
+    .getByLabel("Filter branches", { exact: true })
+    .selectOption("software");
+  await page.locator('[data-commit="vulkan-engine"]').hover();
+  await expect(
+    page.locator("#commit-preview .technology-badges"),
+  ).toContainText("+2");
+  await page.locator('[data-commit="vulkan-engine"]').click();
+  const badges = page.locator(
+    "#commit-details .details-intro .technology-badges",
+  );
+  for (const name of ["C++", "Vulkan", "SDL", "ImGui", "Assimp"])
+    await expect(badges).toContainText(name);
 });

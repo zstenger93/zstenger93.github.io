@@ -3,6 +3,8 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { OnyxButton } from "sit-onyx";
 import PortfolioTerminal from "./components/PortfolioTerminal.vue";
 import CommitDetails from "./components/CommitDetails.vue";
+import TechnologyBadges from "./components/TechnologyBadges.vue";
+import { technologiesFor } from "./timeline/technologies.js";
 import AboutCommit from "./components/AboutCommit.vue";
 import { commitURL, linkedCommit } from "./timeline/links.js";
 import { placeLabels, sampleRails } from "./timeline/layout.js";
@@ -1270,6 +1272,10 @@ onBeforeUnmount(() => {
             </p>
             <h2>{{ activeCommit.subject }}</h2>
             <p class="preview-date">{{ activeCommit.date }}</p>
+            <TechnologyBadges
+              :items="technologiesFor(activeCommit)"
+              :limit="3"
+            />
             <p class="preview-summary">{{ activeCommit.summary }}</p>
             <p class="commit-quip">// {{ branchQuips[activeCommit.branch] }}</p>
             <p

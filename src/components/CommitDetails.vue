@@ -8,6 +8,11 @@ import {
   watch,
 } from "vue";
 import { branchById, branchQuips } from "../timeline/data.js";
+import TechnologyBadges from "./TechnologyBadges.vue";
+import {
+  technologiesFor,
+  sectionTechnologies,
+} from "../timeline/technologies.js";
 import { detailsFor } from "../timeline/details.js";
 
 const props = defineProps({
@@ -98,6 +103,7 @@ watch(() => props.commit.id, resetContent);
           </h2>
           <p class="details-subject">{{ commit.subject }}</p>
           <p class="preview-date">{{ commit.date }}</p>
+          <TechnologyBadges :items="technologiesFor(commit)" />
           <div class="details-share">
             <button type="button" @click="copyLink">Copy link</button>
             <span role="status">{{ copyNotice }}</span>
@@ -154,7 +160,11 @@ watch(() => props.commit.id, resetContent);
                   section.date
                 }}</small>
               </summary>
-              <p v-if="section.tools" class="story-tools">
+              <TechnologyBadges
+                v-if="commit.branch === 'software'"
+                :items="sectionTechnologies(section)"
+              />
+              <p v-else-if="section.tools" class="story-tools">
                 {{ section.tools }}
               </p>
               <ul>

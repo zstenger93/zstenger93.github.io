@@ -1,4 +1,8 @@
 <script setup>
+import { commits } from "../timeline/data.js";
+import { spokenLanguages, technologyGroups } from "../timeline/technologies.js";
+import TechnologyBadges from "./TechnologyBadges.vue";
+const stackGroups = technologyGroups(commits);
 import { OnyxButton } from "sit-onyx";
 const emit = defineEmits(["close"]);
 const portrait = {
@@ -84,6 +88,28 @@ const portrait = {
               </p>
             </div>
           </div>
+          <section class="about-languages" aria-label="Human languages">
+            <h3>Human languages</h3>
+            <dl>
+              <div v-for="language in spokenLanguages" :key="language.name">
+                <dt>{{ language.name }}</dt>
+                <dd>{{ language.level }}</dd>
+              </div>
+            </dl>
+          </section>
+          <section
+            class="about-stack"
+            aria-label="Languages and tools from my projects"
+          >
+            <h3>Languages &amp; tools</h3>
+            <div v-for="group in stackGroups" :key="group.label">
+              <h4>{{ group.label }}</h4>
+              <TechnologyBadges :items="group.items" />
+            </div>
+            <p class="about-stack-note">
+              From the projects and work in this history.
+            </p>
+          </section>
           <div class="about-commit-links">
             <OnyxButton
               label="GitHub"
@@ -275,6 +301,47 @@ const portrait = {
   font-size: 16px;
   line-height: 1.85;
 }
+.about-languages,
+.about-stack {
+  margin: 28px 0 0 24px;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff12;
+}
+.about-languages h3,
+.about-stack h3 {
+  margin: 0 0 14px;
+  color: #d5dfe9;
+  font: 13px var(--mono);
+}
+.about-languages dl {
+  margin: 0;
+  display: grid;
+  gap: 9px;
+}
+.about-languages dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}
+.about-languages dt {
+  color: #b9c3cf;
+}
+.about-languages dd {
+  margin: 0;
+  color: #85d6b3;
+}
+.about-stack h4 {
+  margin: 17px 0 0;
+  color: #8999a9;
+  font: 11px var(--mono);
+}
+.about-stack-note {
+  color: #8999a9;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 14px 0 0;
+}
 .about-commit-links {
   display: flex;
   flex-wrap: wrap;
@@ -283,7 +350,9 @@ const portrait = {
 }
 .about-portrait {
   margin: 0;
-  align-self: stretch;
+  align-self: start;
+  position: sticky;
+  top: 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -346,6 +415,7 @@ const portrait = {
   }
   .about-portrait {
     grid-row: 1;
+    position: static;
   }
   .about-portrait img {
     max-width: 230px;
@@ -358,6 +428,47 @@ const portrait = {
   }
   .about-subject {
     margin-bottom: 23px;
+  }
+  .about-languages,
+  .about-stack {
+    margin: 28px 0 0 24px;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff12;
+  }
+  .about-languages h3,
+  .about-stack h3 {
+    margin: 0 0 14px;
+    color: #d5dfe9;
+    font: 13px var(--mono);
+  }
+  .about-languages dl {
+    margin: 0;
+    display: grid;
+    gap: 9px;
+  }
+  .about-languages dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 14px;
+  }
+  .about-languages dt {
+    color: #b9c3cf;
+  }
+  .about-languages dd {
+    margin: 0;
+    color: #85d6b3;
+  }
+  .about-stack h4 {
+    margin: 17px 0 0;
+    color: #8999a9;
+    font: 11px var(--mono);
+  }
+  .about-stack-note {
+    color: #8999a9;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 14px 0 0;
   }
   .about-commit-links {
     margin-left: 20px;
