@@ -35,3 +35,6 @@ Graph captions are measured after font loading and placed by `src/timeline/layou
 The graph ends at the "Still developing" commit. Athletics, photography, and software merge into that same terminal node; life has no outgoing tail. Every source rail stops at the beginning of its merge curve. Photography resumes from the Japan merge as a new segment so its continued history does not leave a horizontal tail behind the merge. The cabinetmaking pause after Pál Csaba Asztalos is an unlabelled, accessible break commit.
 
 Travel begins around 2013 with an unlabelled start commit and merges into the first-camera photography commit in 2018. Destinations have not been added yet. `git checkout travel` and its `trips` alias navigate to it.
+
+
+`man life` prints a playful manual with coffee, undo, and planning options. Its SEE ALSO section points to `sudo make coffee`, which draws an ASCII cup with brief steam animation and reports a satisfied caffeine dependency. Both commands support Tab completion and stay in shell history; they only generate browser-local text. ASCII art is hidden from assistive technology while the meaningful result is announced.

@@ -617,3 +617,35 @@ test("athletics is above photography, travel merges in 2018 and graph tails stop
   await page.getByRole("button", { name: "Close commit preview" }).click();
   await page.screenshot({ path: "/private/tmp/portfolio-closed-network.png" });
 });
+
+test("the life manual and coffee command complete, render safely and stay in shell history", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open terminal" }).click();
+  const input = page.getByLabel("Terminal command");
+  const output = page.getByRole("log", { name: "Terminal output" });
+  await input.fill("man l");
+  await input.press("Tab");
+  await expect(input).toHaveValue("man life");
+  await input.press("Enter");
+  await expect(output).toContainText("LIFE(1)");
+  await expect(output).toContainText("--undo");
+  await expect(output).toContainText("SEE ALSO");
+  await input.fill("sudo make c");
+  await input.press("Tab");
+  await expect(input).toHaveValue("sudo make coffee");
+  await input.press("Enter");
+  await expect(output).toContainText("Caffeine dependency satisfied.");
+  await expect(output.locator(".art")).toHaveCount(3);
+  await expect(output.locator(".steam")).toHaveCount(2);
+  await input.press("ArrowUp");
+  await expect(input).toHaveValue("sudo make coffee");
+  await page.screenshot({ path: "/private/tmp/portfolio-coffee-terminal.png" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  const terminal = await page.locator(".command-terminal").boundingBox();
+  expect(terminal.x).toBeGreaterThanOrEqual(0);
+  expect(terminal.x + terminal.width).toBeLessThanOrEqual(390);
+  expect(terminal.y + terminal.height).toBeLessThanOrEqual(844);
+});

@@ -137,13 +137,16 @@ onActivated(() => {
           v-for="(line, lineIndex) in entry.lines"
           :key="lineIndex"
           :class="`shell-output ${line.tone}`"
+          :aria-hidden="['steam', 'art'].includes(line.tone) ? true : undefined"
         >
           {{ line.text }}
         </p>
         <ul v-if="entry.events" class="shell-events">
           <li v-for="event in entry.events" :key="event.id">
             <button type="button" @click="selectEvent(event.id)">
-              <span>{{ event.date }}</span><strong>{{ event.title.replaceAll("\n", " ") }}</strong><small>{{ event.subject }}</small>
+              <span>{{ event.date }}</span><strong>{{
+                event.title.replaceAll("\n", " ")
+              }}</strong><small>{{ event.subject }}</small>
             </button>
           </li>
         </ul>
@@ -357,6 +360,24 @@ input {
   }
   .shell-help {
     font-size: 8px;
+  }
+}
+.steam {
+  color: #b7ddcb;
+  animation: coffee-steam 1.6s ease-in-out 2;
+}
+.art {
+  color: #b7c8db;
+}
+@keyframes coffee-steam {
+  0%,
+  100% {
+    opacity: 0.6;
+    translate: 0 0;
+  }
+  50% {
+    opacity: 1;
+    translate: 0 -2px;
   }
 }
 </style>

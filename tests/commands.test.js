@@ -58,3 +58,27 @@ test("logs contain real events and hidden commands return the agreed responses",
   );
   assert.equal(executeCommand("git reset --hard").lines[0].text, "Nice try.");
 });
+
+test("life manual and coffee are discoverable simulated commands with no graph action", () => {
+  const manual = executeCommand("man life");
+  assert.ok(manual.lines.some((line) => line.text.includes("LIFE(1)")));
+  assert.ok(manual.lines.some((line) => line.text.includes("--undo")));
+  assert.ok(
+    manual.lines.some((line) => line.text.includes("sudo make coffee")),
+  );
+  assert.equal(manual.action, undefined);
+  assert.equal(completeCommand("man l").value, "man life");
+  assert.equal(completeCommand("sudo make c").value, "sudo make coffee");
+  const coffee = executeCommand("sudo make coffee");
+  assert.equal(coffee.action, undefined);
+  assert.ok(
+    coffee.lines.some((line) => line.text === "Caffeine dependency satisfied."),
+  );
+  assert.ok(coffee.lines.some((line) => line.tone === "art"));
+  assert.equal(coffee.lines.filter((line) => line.tone === "steam").length, 2);
+  assert.equal(executeCommand("sudo make coffee; whoami").action, undefined);
+  assert.equal(
+    executeCommand("sudo make coffee; whoami").lines[0].tone,
+    "error",
+  );
+});

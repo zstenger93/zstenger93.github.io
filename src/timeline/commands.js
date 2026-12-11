@@ -10,6 +10,8 @@ export const COMMANDS = [
   "uptime",
   "git blame",
   "clear",
+  "man life",
+  "sudo make coffee",
 ];
 const aliases = {
   life: "life",
@@ -92,13 +94,50 @@ export function executeCommand(input, context = {}) {
         line("uptime                  Time since the first commit in 1993."),
         line("git blame               A brief accountability report."),
         line("clear                   Clear this terminal."),
-        line("Some commands are .gitignored. Curiosity is a valid flag.", "accent"),
+        line(
+          "Some commands are .gitignored. Curiosity is a valid flag.",
+          "accent",
+        ),
         line(
           "↑ / ↓ history · Tab completion · Escape closes · Ctrl/Cmd+K toggles",
           "muted",
         ),
       ],
     };
+  if (lower === "man life") {
+    return {
+      lines: [
+        line("LIFE(1) — User Commands — LIFE(1)", "accent"),
+        line("NAME", "accent"),
+        line("  life — occasionally undefined behaviour."),
+        line("SYNOPSIS", "accent"),
+        line("  life [--coffee] [--detours] [--learn]"),
+        line("DESCRIPTION", "accent"),
+        line("  A work in progress since 14 August 1993."),
+        line("OPTIONS", "accent"),
+        line("  --coffee   Required dependency."),
+        line("  --undo     Unsupported operation."),
+        line("  --plan     Best-effort execution."),
+        line("BUGS", "accent"),
+        line("  Off-by-one errors may occur. Keep learning."),
+        line("SEE ALSO", "accent"),
+        line("  git log, uptime, sudo make coffee"),
+      ],
+    };
+  }
+  if (lower === "sudo make coffee") {
+    return {
+      lines: [
+        line("       ( (", "steam"),
+        line("        ) )", "steam"),
+        line("     .------.", "art"),
+        line("     |      |]", "art"),
+        line("     \\______/", "art"),
+        line("Caffeine dependency satisfied.", "accent"),
+        line("sudo: privileges elevated to barista.", "muted"),
+      ],
+    };
+  }
   if (lower === "uptime")
     return { lines: [line(uptime(context.now), "accent")] };
   if (lower === "git blame") return { lines: [line("Probably me.", "accent")] };
