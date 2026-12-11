@@ -65,10 +65,10 @@ test("workshop has an actual break during Japan and merges into both moves", () 
     (branchPath(branchById("workshop")).match(/M /g) ?? []).length,
     2,
   );
-  assert.equal(commitById("workshop-open").date, "2010 – February 2020");
+  assert.equal(commitById("workshop-open").date, "2010 – Feb 2020");
   assert.equal(
     commitById("own-workshop").date,
-    "September 2021 – October 2022",
+    "Sept 2021 – Oct 2022",
   );
   assert.ok(commitById("japan").merges.includes("workshop"));
   assert.ok(commitById("germany").merges.includes("workshop"));
@@ -78,12 +78,12 @@ test("corrected qualifications and Japan roles retain the supplied dates, includ
   assert.equal(commitById("buildingcarpentry").year, 2012);
   assert.equal(commitById("cabinetmaking").year, 2013);
   assert.equal(commitById("high-school").date, "2013–2015");
-  assert.equal(commitById("peace-house").date, "February–April 2020");
-  assert.equal(commitById("downtown-kyoto").date, "March–May 2020");
+  assert.equal(commitById("peace-house").date, "Feb–Apr 2020");
+  assert.equal(commitById("downtown-kyoto").date, "Mar–May 2020");
   assert.equal(commitById("english-club").date, "June–July 2020");
   assert.equal(
     commitById("evergreen-hostel").date,
-    "August 2020 – August 2021",
+    "Aug 2020 – Aug 2021",
   );
 });
 
@@ -95,12 +95,12 @@ test("seven selected races appear in chronological order without inventing exact
     races.map(({ date }) => date),
     [
       "May 2025",
-      "September 2025",
-      "October 2025",
-      "March 2026",
+      "Sept 2025",
+      "Oct 2025",
+      "Mar 2026",
       "July 2026",
-      "August 2026",
-      "November 2026",
+      "Aug 2026",
+      "Nov 2026",
     ],
   );
   assert.deepEqual(
@@ -283,7 +283,7 @@ test("travel preserves supplied years, repeat visits and the backpacking route w
 test("software projects distinguish ongoing engine development, photography portfolio and tutorial", () => {
   const engine = commitById("vulkan-engine");
   assert.equal(engine.title, "Disenginerate");
-  assert.equal(engine.date, "December 2024 – present");
+  assert.equal(engine.date, "Dec 2024 – present");
   assert.equal(commits.filter((c) => c.title === "Disenginerate").length, 1);
   assert.equal(commitById("wanderlustontheroad").date, "2025");
   assert.match(
