@@ -427,6 +427,7 @@ watch(() => props.commit.id, resetContent);
 .photo-gallery img {
   height: 100%;
   max-height: 100%;
+  background: transparent;
 }
 .photo-navigation {
   display: flex;
