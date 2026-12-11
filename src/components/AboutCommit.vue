@@ -6,9 +6,9 @@ const stackGroups = technologyGroups(commits);
 import { OnyxButton } from "sit-onyx";
 const emit = defineEmits(["close"]);
 const portrait = {
-  src: "/images/about/heartbeat-glitch-480.webp",
+  src: "/images/about/heartbeat-glitch-restored-480.webp",
   srcset:
-    "/images/about/heartbeat-glitch-480.webp 480w, /images/about/heartbeat-glitch-960.webp 960w",
+    "/images/about/heartbeat-glitch-restored-480.webp 480w, /images/about/heartbeat-glitch-restored-960.webp 960w",
 };
 </script>
 
