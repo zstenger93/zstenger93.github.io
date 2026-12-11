@@ -7,13 +7,18 @@ import { commitPhotos } from "../src/timeline/photos.js";
 
 test("all commits have details, while photos belong only to commits with supplied images", () => {
   assert.deepEqual(Object.keys(commitPhotos).sort(), [
+    "42-heilbronn",
     "downtown-kyoto",
+    "english-club",
+    "evergreen-hostel",
+    "hackathons",
     "heartbeat-ultra",
     "ironman-leipzig",
     "ironman-thun",
     "national-competition",
     "nature-resort",
     "peace-house",
+    "return-from-japan",
     "travel-norway",
     "travel-slovenia",
     "workshop-open",
@@ -22,14 +27,28 @@ test("all commits have details, while photos belong only to commits with supplie
     const details = detailsFor(commit);
     assert.ok(Array.isArray(details.facts));
     assert.equal(
-      Boolean(details.photo),
+      details.photos.length > 0,
       Object.hasOwn(commitPhotos, commit.id),
     );
   }
 });
 
+test("the hackathon gallery preserves the three supplied photos in order", () => {
+  const details = detailsFor(
+    commits.find((commit) => commit.id === "hackathons"),
+  );
+  assert.deepEqual(
+    details.photos.map((photo) => photo.src.split("/").at(-1)),
+    [
+      "hackathon-presentation-480.webp",
+      "hackathon-logistics-480.webp",
+      "hackathon-leanspace-team-480.webp",
+    ],
+  );
+});
+
 test("responsive commit photo variants exist and small AVIFs remain within a compact transfer budget", () => {
-  for (const photo of Object.values(commitPhotos)) {
+  for (const photo of Object.values(commitPhotos).flat()) {
     assert.ok(photo.alt.length > 30);
     assert.ok(photo.width > 0 && photo.height > 0);
     for (const srcset of [photo.srcset, photo.avifSrcset]) {

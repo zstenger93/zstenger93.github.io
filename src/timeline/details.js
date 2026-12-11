@@ -18,7 +18,7 @@ const raceFacts = {
 
 export function detailsFor(commit) {
   return {
-    photo: commitPhotos[commit.id] ?? null,
+    photos: [commitPhotos[commit.id] ?? []].flat(),
     sections: stories[commit.id] ?? [],
     facts:
       raceFacts[commit.id] ??

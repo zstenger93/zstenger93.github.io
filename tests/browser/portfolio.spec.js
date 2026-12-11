@@ -1319,3 +1319,56 @@ test("the title resolves a brief conflict, respects its cooldown and stays stati
     ),
   ).toBe(true);
 });
+
+test("hackathon photos browse individually, keep keyboard focus and reset on commit navigation", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const requested = [];
+  page.on("request", (request) => {
+    if (/\/images\/software\/hackathon-/.test(request.url()))
+      requested.push(request.url());
+  });
+  await page.goto("/?commit=hackathons");
+  const card = page.locator("#commit-details");
+  const image = card.locator("img");
+  await image.evaluate((img) => img.decode());
+  await expect(image).toHaveAttribute("src", /hackathon-presentation/);
+  expect(requested).toHaveLength(1);
+  const navigation = card.getByRole("navigation", { name: "Commit photos" });
+  const previous = navigation.getByRole("button", { name: "Previous photo" });
+  const next = navigation.getByRole("button", { name: "Next photo" });
+  await expect(previous).toBeDisabled();
+  await next.focus();
+  await page.keyboard.press("Enter");
+  await expect(next).toBeFocused();
+  await expect(image).toHaveAttribute("src", /hackathon-logistics/);
+  await image.evaluate((img) => img.decode());
+  await next.click();
+  await expect(image).toHaveAttribute("src", /hackathon-leanspace-team/);
+  await image.evaluate((img) => img.decode());
+  await expect(next).toBeDisabled();
+  await expect(navigation.getByRole("status")).toHaveText("3 / 3");
+  await previous.click();
+  await expect(image).toHaveAttribute("src", /hackathon-logistics/);
+  await card.getByRole("button", { name: /Previous commit/ }).click();
+  await expect(page).toHaveURL(/commit=42-heilbronn/);
+  await expect(navigation).toHaveCount(0);
+  await card.getByRole("button", { name: /Next commit/ }).click();
+  await expect(image).toHaveAttribute("src", /hackathon-presentation/);
+  await expect(navigation.getByRole("status")).toHaveText("1 / 3");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await next.click();
+  await next.click();
+  await image.evaluate((img) => img.decode());
+  await expect(navigation.getByRole("status")).toHaveText("3 / 3");
+  await expect(next).toBeInViewport();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.screenshot({
+    path: "/private/tmp/portfolio-hackathon-gallery-phone.png",
+  });
+});

@@ -117,4 +117,83 @@ export const commitPhotos = {
     alt: "Zsolt holding a Hey mom, I’m fine! sign on a rocky overlook above a Norwegian fjord.",
     caption: "Norway · 2018",
   },
+  "42-heilbronn": {
+    src: "/images/software/42-heilbronn-portrait-480.webp",
+    srcset:
+      "/images/software/42-heilbronn-portrait-480.webp 480w, /images/software/42-heilbronn-portrait-960.webp 960w, /images/software/42-heilbronn-portrait-1440.webp 1440w",
+    avifSrcset:
+      "/images/software/42-heilbronn-portrait-480.avif 480w, /images/software/42-heilbronn-portrait-960.avif 960w, /images/software/42-heilbronn-portrait-1440.avif 1440w",
+    width: 4000,
+    height: 6000,
+    alt: "Zsolt wearing a black 42 shirt, standing with his arms folded against green foliage.",
+    caption: "42 Heilbronn",
+  },
+  "evergreen-hostel": {
+    src: "/images/hospitality/evergreen-portrait-480.webp",
+    srcset:
+      "/images/hospitality/evergreen-portrait-480.webp 480w, /images/hospitality/evergreen-portrait-640.webp 640w",
+    avifSrcset:
+      "/images/hospitality/evergreen-portrait-480.avif 480w, /images/hospitality/evergreen-portrait-640.avif 640w",
+    width: 640,
+    height: 640,
+    alt: "A playful portrait of Zsolt on a park bench, with his head appearing to float above his body.",
+    caption: "The Evergreen Hostel",
+  },
+  "english-club": {
+    src: "/images/hospitality/english-club-aircraft-480.webp",
+    srcset:
+      "/images/hospitality/english-club-aircraft-480.webp 480w, /images/hospitality/english-club-aircraft-960.webp 960w, /images/hospitality/english-club-aircraft-1440.webp 1440w",
+    avifSrcset:
+      "/images/hospitality/english-club-aircraft-480.avif 480w, /images/hospitality/english-club-aircraft-960.avif 960w, /images/hospitality/english-club-aircraft-1440.avif 1440w",
+    width: 5456,
+    height: 3632,
+    alt: "Zsolt wearing a pilot’s cap and standing beside a small aircraft on an airfield.",
+    caption: "The English Club",
+  },
+  hackathons: [
+    {
+      src: "/images/software/hackathon-presentation-480.webp",
+      srcset:
+        "/images/software/hackathon-presentation-480.webp 480w, /images/software/hackathon-presentation-960.webp 960w, /images/software/hackathon-presentation-1440.webp 1440w",
+      avifSrcset:
+        "/images/software/hackathon-presentation-480.avif 480w, /images/software/hackathon-presentation-960.avif 960w, /images/software/hackathon-presentation-1440.avif 1440w",
+      width: 3024,
+      height: 4032,
+      alt: "Project boards and screens displaying a team’s work at a hackathon presentation.",
+      caption: "Hackathon project presentation",
+    },
+    {
+      src: "/images/software/hackathon-logistics-480.webp",
+      srcset:
+        "/images/software/hackathon-logistics-480.webp 480w, /images/software/hackathon-logistics-960.webp 960w, /images/software/hackathon-logistics-1440.webp 1440w",
+      avifSrcset:
+        "/images/software/hackathon-logistics-480.avif 480w, /images/software/hackathon-logistics-960.avif 960w, /images/software/hackathon-logistics-1440.avif 1440w",
+      width: 3024,
+      height: 4032,
+      alt: "Zsolt holding an open laptop among warehouse shelves while working on a logistics prototype.",
+      caption: "Building a logistics prototype",
+    },
+    {
+      src: "/images/software/hackathon-leanspace-team-480.webp",
+      srcset:
+        "/images/software/hackathon-leanspace-team-480.webp 480w, /images/software/hackathon-leanspace-team-960.webp 960w, /images/software/hackathon-leanspace-team-1440.webp 1440w",
+      avifSrcset:
+        "/images/software/hackathon-leanspace-team-480.avif 480w, /images/software/hackathon-leanspace-team-960.avif 960w, /images/software/hackathon-leanspace-team-1440.avif 1440w",
+      width: 5712,
+      height: 4284,
+      alt: "Zsolt and the hackathon team posing beside a Leanspace banner after working together.",
+      caption: "Leanspace hackathon",
+    },
+  ],
+  "return-from-japan": {
+    src: "/images/travel/return-from-japan-terminal-480.webp",
+    srcset:
+      "/images/travel/return-from-japan-terminal-480.webp 480w, /images/travel/return-from-japan-terminal-960.webp 960w, /images/travel/return-from-japan-terminal-1440.webp 1440w",
+    avifSrcset:
+      "/images/travel/return-from-japan-terminal-480.avif 480w, /images/travel/return-from-japan-terminal-960.avif 960w, /images/travel/return-from-japan-terminal-1440.avif 1440w",
+    width: 4000,
+    height: 6000,
+    alt: "A long glass-roofed terminal passage photographed with motion blur during the journey home.",
+    caption: "Return from Japan",
+  },
 };

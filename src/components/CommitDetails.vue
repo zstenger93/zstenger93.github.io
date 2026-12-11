@@ -58,6 +58,8 @@ onBeforeUnmount(() =>
 const content = ref(null);
 const branch = computed(() => branchById(props.commit.branch));
 const details = computed(() => detailsFor(props.commit));
+const photoIndex = ref(0);
+const photo = computed(() => details.value.photos[photoIndex.value]);
 const branchHistory = computed(() =>
   commits
     .filter((commit) => commit.branch === props.commit.branch)
@@ -70,6 +72,7 @@ const previous = computed(() => branchHistory.value[position.value - 1]);
 const next = computed(() => branchHistory.value[position.value + 1]);
 
 function resetContent() {
+  photoIndex.value = 0;
   copyNotice.value = "";
   manualCopy.value = false;
   content.value?.scrollTo({ top: 0 });
@@ -131,29 +134,55 @@ watch(() => props.commit.id, resetContent);
           />
         </div>
         <figure
-          v-if="details.photo"
+          v-if="photo"
           class="details-photo"
-          :class="{ 'photo-cutout': details.photo.transparent }"
+          :class="{
+            'photo-cutout': photo.transparent,
+            'photo-gallery': details.photos.length > 1,
+          }"
         >
-          <picture>
+          <picture :key="photo.src">
             <source
-              v-if="details.photo.avifSrcset"
+              v-if="photo.avifSrcset"
               type="image/avif"
-              :srcset="details.photo.avifSrcset"
+              :srcset="photo.avifSrcset"
               sizes="(max-width: 700px) calc(100vw - 42px), 396px"
             />
             <img
-              :src="details.photo.src"
-              :srcset="details.photo.srcset"
+              :src="photo.src"
+              :srcset="photo.srcset"
               sizes="(max-width: 700px) calc(100vw - 42px), 396px"
-              :width="details.photo.width"
-              :height="details.photo.height"
-              :alt="details.photo.alt"
+              :width="photo.width"
+              :height="photo.height"
+              :alt="photo.alt"
               loading="lazy"
               decoding="async"
             />
           </picture>
-          <figcaption>{{ details.photo.caption }}</figcaption>
+          <nav
+            v-if="details.photos.length > 1"
+            class="photo-navigation"
+            aria-label="Commit photos"
+          >
+            <button
+              type="button"
+              aria-label="Previous photo"
+              :disabled="photoIndex === 0"
+              @click="photoIndex--"
+            >
+              ←
+            </button>
+            <span role="status">{{ photoIndex + 1 }} / {{ details.photos.length }}</span>
+            <button
+              type="button"
+              aria-label="Next photo"
+              :disabled="photoIndex === details.photos.length - 1"
+              @click="photoIndex++"
+            >
+              →
+            </button>
+          </nav>
+          <figcaption>{{ photo.caption }}</figcaption>
         </figure>
         <div class="details-story">
           <p class="preview-summary">{{ commit.summary }}</p>
@@ -390,6 +419,35 @@ watch(() => props.commit.id, resetContent);
 .details-photo.photo-cutout img {
   background: transparent;
   border-radius: 0;
+}
+.photo-gallery picture {
+  display: block;
+  height: min(34dvh, 300px);
+}
+.photo-gallery img {
+  height: 100%;
+  max-height: 100%;
+}
+.photo-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 10px;
+  color: #a7b0be;
+  font: 11px var(--mono);
+}
+.photo-navigation button {
+  min-width: 40px;
+  min-height: 36px;
+  border: 1px solid #ffffff17;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--branch-color);
+  font-size: 18px;
+}
+.photo-navigation button:not(:disabled):hover {
+  background: #ffffff0a;
 }
 .details-photo figcaption {
   display: flex;
