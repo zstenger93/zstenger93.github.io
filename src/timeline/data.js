@@ -2,8 +2,8 @@ import { travelCommits } from "./travel.js";
 
 // Biography dates come from Zsolt's corrections and the original portfolio.
 // This is a chapter-spaced chronology: the busy months in Japan have more room.
-export const GRAPH_WIDTH = 6600;
-export const GRAPH_END = 6400;
+export const GRAPH_WIDTH = 7000;
+export const GRAPH_END = 6750;
 export const GRAPH_HEIGHT = 1360;
 export const INTRO_DURATION = 6400;
 export const NATURAL_GRAPH_WIDTH = 4200;
@@ -726,7 +726,7 @@ export const commits = [
   {
     id: "still-becoming",
     branch: "life",
-    x: 6400,
+    x: GRAPH_END,
     year: 2026,
     date: "2026",
     title: "Still developing.",
@@ -811,16 +811,16 @@ export const merges = [
     x2: 3470,
   },
   { id: "workshop-germany", from: "workshop", to: "life", x1: 3700, x2: 3800 },
-  { id: "athlete-life", from: "athlete", to: "life", x1: 6340, x2: 6400 },
+  { id: "athlete-life", from: "athlete", to: "life", x1: 6340, x2: GRAPH_END },
   {
     id: "photography-head",
     from: "photography",
     to: "life",
     x1: 6340,
-    x2: 6400,
+    x2: GRAPH_END,
   },
-  { id: "travel-head", from: "travel", to: "life", x1: 6340, x2: 6400 },
-  { id: "software-head", from: "software", to: "life", x1: 6340, x2: 6400 },
+  { id: "travel-head", from: "travel", to: "life", x1: 6340, x2: GRAPH_END },
+  { id: "software-head", from: "software", to: "life", x1: 6340, x2: GRAPH_END },
 ];
 export function mergePath(merge) {
   const from = branchById(merge.from).y;
