@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { OnyxButton } from "sit-onyx";
 import PortfolioTerminal from "./components/PortfolioTerminal.vue";
 import CommitDetails from "./components/CommitDetails.vue";
+import AboutCommit from "./components/AboutCommit.vue";
 import { commitURL, linkedCommit } from "./timeline/links.js";
 import { placeLabels, sampleRails } from "./timeline/layout.js";
 import { watch } from "vue";
@@ -1473,56 +1474,6 @@ onBeforeUnmount(() => {
       </footer>
     </main>
 
-    <dialog
-      v-if="aboutOpen"
-      id="about-dialog"
-      class="about-dialog"
-      aria-labelledby="about-title"
-      @cancel.prevent="closeAbout"
-      @click="$event.target === $event.currentTarget && closeAbout()"
-    >
-      <div class="about-content">
-        <div class="preview-meta">
-          <span class="eyebrow">THE PERSON BEHIND THE BRANCHES</span><button
-            type="button"
-            class="close-preview"
-            aria-label="Close about me"
-            @click="closeAbout"
-          >
-            ×
-          </button>
-        </div>
-        <h2 id="about-title">Hi, I’m Zsolt.</h2>
-        <p>
-          I’m a software developer, cabinetmaker, building carpenter,
-          photographer, and amateur athlete. I enjoy learning how things
-          work—and making things of my own.
-        </p>
-        <p>
-          My path has taken me from woodworking in Hungary to living in Japan,
-          then to Germany and 42 Heilbronn. Along the way: client projects,
-          street photography, software at Schwarz IT, and a growing love of
-          endurance sport.
-        </p>
-        <p>
-          This graph connects those chapters. Each commit is a moment; each
-          branch is a part of the story.
-        </p>
-        <div class="about-links">
-          <OnyxButton
-            label="GitHub"
-            mode="outline"
-            color="neutral"
-            :link="{ href: 'https://github.com/zstenger93', target: '_blank' }"
-          /><OnyxButton
-            label="Connect on LinkedIn"
-            :link="{
-              href: 'https://www.linkedin.com/in/zstenger/',
-              target: '_blank',
-            }"
-          />
-        </div>
-      </div>
-    </dialog>
+    <AboutCommit v-if="aboutOpen" @close="closeAbout" />
   </div>
 </template>

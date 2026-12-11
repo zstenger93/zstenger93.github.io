@@ -893,41 +893,6 @@ h1 > span {
   padding: 0 10px;
   color: #4a5665;
 }
-.about-dialog {
-  background: var(--raised);
-  border: 1px solid #4a5565;
-  border-radius: 12px;
-  color: var(--text);
-  max-width: 560px;
-  width: calc(100% - 36px);
-  max-height: calc(100svh - 48px);
-  padding: 0;
-  box-shadow: 0 20px 80px #0008;
-}
-.about-dialog::backdrop {
-  background: #07090cbd;
-  backdrop-filter: blur(7px);
-}
-.about-content {
-  padding: 30px;
-}
-.about-content h2 {
-  font-size: 35px;
-  font-weight: 550;
-  letter-spacing: -1px;
-  margin: 25px 0 17px;
-}
-.about-content p {
-  font-size: 15px;
-  line-height: 1.9;
-  color: #b6c0cf;
-}
-.about-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 25px;
-}
 @keyframes commit-appear {
   from {
     transform: scale(0.2);
@@ -1138,9 +1103,6 @@ h1 > span {
   }
   .footer-signature {
     font-size: 8px;
-  }
-  .about-content {
-    padding: 24px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

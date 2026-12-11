@@ -1040,3 +1040,77 @@ test("graph scrollbars are hidden while wheel scrolling and the explorer still n
     "none",
   );
 });
+
+test("About is an expanded commit with an on-demand portrait and working dismissal on desktop and phone", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const portraitRequests = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/images/about/"))
+      portraitRequests.push(request.url());
+  });
+  await page.goto("/");
+  expect(portraitRequests).toEqual([]);
+  const launcher = page.getByRole("button", { name: "About me", exact: true });
+  await launcher.click();
+  const dialog = page.getByRole("dialog", { name: "Hi, I’m Zsolt." });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText("git show");
+  await expect(dialog).toContainText("life:ABOUT.md");
+  await expect(dialog).toContainText("feat: keep learning, keep making");
+  await expect(dialog.getByRole("link", { name: /^GitHub/ })).toHaveAttribute(
+    "href",
+    "https://github.com/zstenger93",
+  );
+  await expect(dialog.getByRole("link", { name: /^GitHub/ })).toHaveCSS(
+    "font-family",
+    /Manrope/,
+  );
+  const portrait = dialog.getByRole("img");
+  await expect
+    .poll(() =>
+      portrait.evaluate((img) => img.complete && img.naturalWidth > 0),
+    )
+    .toBe(true);
+  await expect(portrait).toHaveAttribute("alt", /orange neck warmer and medal/);
+  expect(portraitRequests.length).toBe(1);
+  const desktop = await dialog.boundingBox();
+  expect(desktop.x).toBeGreaterThanOrEqual(0);
+  expect(desktop.y + desktop.height).toBeLessThanOrEqual(1001);
+  await page.screenshot({
+    path: "/private/tmp/portfolio-about-commit-desktop.png",
+  });
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(launcher).toBeFocused();
+  for (const height of [844, 620]) {
+    await page.setViewportSize({ width: 390, height });
+    await launcher.click();
+    await expect(dialog).toBeVisible();
+    const mobile = await dialog.boundingBox();
+    expect(mobile.x).toBeGreaterThanOrEqual(0);
+    expect(mobile.x + mobile.width).toBeLessThanOrEqual(390);
+    expect(mobile.y + mobile.height).toBeLessThanOrEqual(height + 1);
+    expect(
+      await dialog
+        .locator(".about-commit-scroll")
+        .evaluate((node) => node.scrollWidth <= node.clientWidth),
+    ).toBe(true);
+    await dialog
+      .locator(".about-commit-scroll")
+      .evaluate((node) => (node.scrollTop = 1000));
+    await expect(
+      dialog.getByRole("link", { name: /^Connect on LinkedIn/ }),
+    ).toBeInViewport();
+    await dialog
+      .locator(".about-commit-scroll")
+      .evaluate((node) => (node.scrollTop = 0));
+    if (height === 844)
+      await page.screenshot({
+        path: "/private/tmp/portfolio-about-commit-phone.png",
+      });
+    await dialog.getByRole("button", { name: "Close about me" }).click();
+    await expect(launcher).toBeFocused();
+  }
+});

@@ -1,0 +1,370 @@
+<script setup>
+import { OnyxButton } from "sit-onyx";
+const emit = defineEmits(["close"]);
+const portrait = {
+  src: "/images/about/heartbeat-glitch-480.webp",
+  srcset:
+    "/images/about/heartbeat-glitch-480.webp 480w, /images/about/heartbeat-glitch-960.webp 960w",
+};
+</script>
+
+<template>
+  <dialog
+    id="about-dialog"
+    class="about-commit"
+    aria-labelledby="about-title"
+    @cancel.prevent="emit('close')"
+    @click="$event.target === $event.currentTarget && emit('close')"
+  >
+    <header class="about-command-bar">
+      <p>
+        <span aria-hidden="true">❯</span> git show
+        <span class="about-command-ref">life:ABOUT.md</span>
+      </p>
+      <button
+        type="button"
+        class="about-close"
+        aria-label="Close about me"
+        autofocus
+        @click="emit('close')"
+      >
+        ×
+      </button>
+    </header>
+    <div class="about-commit-scroll">
+      <div class="about-commit-meta">
+        <svg
+          width="31"
+          height="24"
+          viewBox="0 0 31 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M0 12h10m11 0h10" stroke="currentColor" stroke-width="1.5" />
+          <circle
+            cx="15.5"
+            cy="12"
+            r="5.5"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+        </svg>
+        <span class="about-file">ABOUT.md</span>
+        <span class="about-ref">life</span>
+        <span class="about-head">HEAD</span>
+      </div>
+      <div class="about-commit-body">
+        <div class="about-copy">
+          <p class="about-author"><span>Author:</span> Zsolt Stenger</p>
+          <h2 id="about-title">Hi, I’m Zsolt.</h2>
+          <p class="about-subject">feat: keep learning, keep making</p>
+          <div class="about-message">
+            <div class="about-message-line">
+              <span class="about-diff-sign" aria-hidden="true">+</span>
+              <p>
+                I’m a software developer, cabinetmaker, building carpenter,
+                photographer, and amateur athlete. I enjoy learning how things
+                work—and making things of my own.
+              </p>
+            </div>
+            <div class="about-message-line">
+              <span class="about-diff-sign" aria-hidden="true">+</span>
+              <p>
+                My path has taken me from woodworking in Hungary to living in
+                Japan, then to Germany and 42 Heilbronn. Along the way: client
+                projects, street photography, software at Schwarz IT, and a
+                growing love of endurance sport.
+              </p>
+            </div>
+            <div class="about-message-line">
+              <span class="about-diff-sign" aria-hidden="true">+</span>
+              <p>
+                This graph connects those chapters. Each commit is a moment;
+                each branch is a part of the story.
+              </p>
+            </div>
+          </div>
+          <div class="about-commit-links">
+            <OnyxButton
+              label="GitHub"
+              mode="outline"
+              color="neutral"
+              :link="{
+                href: 'https://github.com/zstenger93',
+                target: '_blank',
+              }"
+            />
+            <OnyxButton
+              label="Connect on LinkedIn"
+              mode="outline"
+              color="neutral"
+              :link="{
+                href: 'https://www.linkedin.com/in/zstenger/',
+                target: '_blank',
+              }"
+            />
+          </div>
+        </div>
+        <figure class="about-portrait">
+          <img
+            :src="portrait.src"
+            :srcset="portrait.srcset"
+            sizes="(max-width: 700px) 260px, 340px"
+            width="1024"
+            height="1536"
+            alt="Zsolt smiling after Heartbeat Ultra, wearing his orange neck warmer and medal, with mint pixel fragments dissolving around the edges."
+            decoding="async"
+          />
+          <figcaption>
+            Heartbeat Ultra <span aria-hidden="true">·</span> November 2026
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <footer class="about-commit-footer">
+      <span aria-hidden="true">+</span> Always a work in progress.<span
+        class="about-footer-ref"
+      >on branch life</span>
+    </footer>
+  </dialog>
+</template>
+
+<style scoped>
+.about-commit {
+  --onyx-font-family-paragraph: "Manrope Variable", sans-serif;
+  width: min(940px, calc(100% - 40px));
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  padding: 0;
+  margin: auto;
+  color: #e6eaf0;
+  background: #14181e;
+  border: 1px solid #3e4955;
+  border-radius: 12px;
+  box-shadow: 0 28px 100px #0009;
+  overflow: hidden;
+}
+.about-commit[open] {
+  display: flex;
+  flex-direction: column;
+}
+.about-commit::backdrop {
+  background: #07090cbd;
+  backdrop-filter: blur(7px);
+}
+.about-command-bar {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 20px;
+  border-bottom: 1px solid #ffffff12;
+  background: #11151a;
+}
+.about-command-bar p {
+  margin: 0;
+  font: 12px/1.6 var(--mono);
+  color: #99a6b6;
+}
+.about-command-bar p > span:first-child {
+  color: #85d6b3;
+  margin-right: 9px;
+}
+.about-command-ref {
+  color: #d7dfe9;
+}
+.about-close {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid #ffffff15;
+  border-radius: 5px;
+  background: transparent;
+  color: #a7b3c2;
+  font-size: 24px;
+  line-height: 1;
+}
+.about-close:hover {
+  background: #ffffff0a;
+  color: white;
+}
+.about-close:focus-visible {
+  outline: 2px solid #85d6b3;
+  outline-offset: 3px;
+}
+.about-commit-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  min-height: 0;
+}
+.about-commit-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 32px 0;
+  color: #85d6b3;
+  font: 12px var(--mono);
+}
+.about-file {
+  color: #b7c3d1;
+  margin-right: 6px;
+}
+.about-ref {
+  border: 1px solid #85d6b35c;
+  background: #85d6b30a;
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+.about-head {
+  color: #82909f;
+  font-size: 10px;
+}
+.about-commit-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 24px 28px 32px;
+}
+.about-copy {
+  position: relative;
+  z-index: 1;
+}
+.about-author {
+  margin: 0 0 17px;
+  color: #c9d1dd;
+  font: 12px/1.7 var(--mono);
+}
+.about-author span {
+  color: #7d8b9b;
+  margin-right: 8px;
+}
+.about-copy h2 {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 4vw, 43px);
+  font-weight: 650;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+}
+.about-subject {
+  margin: 0 0 26px;
+  color: #85d6b3;
+  font: 12px/1.8 var(--mono);
+}
+.about-message {
+  display: grid;
+  gap: 17px;
+}
+.about-message-line {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  column-gap: 12px;
+}
+.about-diff-sign {
+  color: #85d6b38c;
+  font: 14px/1.9 var(--mono);
+  user-select: none;
+}
+.about-message p {
+  margin: 0;
+  color: #b9c3cf;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.about-commit-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px 0 0 24px;
+}
+.about-portrait {
+  margin: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 340px;
+  object-fit: contain;
+  mask-image: linear-gradient(to bottom, black 86%, transparent 100%);
+}
+.about-portrait figcaption {
+  margin-top: 6px;
+  color: #83929f;
+  text-align: center;
+  font: 10px/1.6 var(--mono);
+}
+.about-portrait figcaption span {
+  margin-inline: 5px;
+  color: #85d6b3;
+}
+.about-commit-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 15px 25px;
+  border-top: 1px solid #ffffff12;
+  color: #9cabb8;
+  font: 11px/1.6 var(--mono);
+}
+.about-commit-footer > span:first-child {
+  color: #85d6b3;
+}
+.about-footer-ref {
+  margin-left: auto;
+  color: #7e8e9c;
+}
+@media (max-width: 700px) {
+  .about-commit {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+  .about-command-bar {
+    padding: 10px 14px;
+  }
+  .about-command-bar p {
+    font-size: 10px;
+  }
+  .about-commit-meta {
+    padding: 20px 20px 0;
+  }
+  .about-commit-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 20px 26px;
+    gap: 26px;
+  }
+  .about-portrait {
+    grid-row: 1;
+  }
+  .about-portrait img {
+    max-width: 230px;
+  }
+  .about-copy h2 {
+    font-size: 36px;
+  }
+  .about-message-line {
+    gap: 8px;
+  }
+  .about-subject {
+    margin-bottom: 23px;
+  }
+  .about-commit-links {
+    margin-left: 20px;
+  }
+  .about-commit-footer {
+    padding-inline: 18px;
+    font-size: 10px;
+  }
+}
+</style>
