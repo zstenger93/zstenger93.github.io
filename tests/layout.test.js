@@ -68,3 +68,23 @@ test("sampling includes curved fork and merge geometry", () => {
     ),
   );
 });
+
+test("a preferred endpoint caption stays beside its node and falls back when space is blocked", () => {
+  const item = {
+    id: "head",
+    anchor: { x: 800, y: 200 },
+    width: 160,
+    height: 55,
+    placement: "right",
+    priority: 11,
+  };
+  const rails = [{ a: { x: 100, y: 200 }, b: { x: 800, y: 200 } }];
+  const right = placeLabels([item], rails, [item.anchor], 1100, 500).head;
+  assert.equal(right.left, 816);
+  assert.equal(right.top, 172.5);
+  assert.equal(right.leader, null);
+  assert.equal(right.clear, true);
+  const constrained = placeLabels([item], rails, [item.anchor], 850, 500).head;
+  assert.ok(constrained.left + constrained.width <= 842);
+  assert.equal(constrained.clear, true);
+});

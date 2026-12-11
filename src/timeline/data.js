@@ -2,7 +2,7 @@ import { travelCommits } from "./travel.js";
 
 // Biography dates come from Zsolt's corrections and the original portfolio.
 // This is a chapter-spaced chronology: the busy months in Japan have more room.
-export const GRAPH_WIDTH = 7000;
+export const GRAPH_WIDTH = 7250;
 export const GRAPH_END = 6750;
 export const GRAPH_HEIGHT = 1360;
 export const INTRO_DURATION = 6400;
@@ -724,6 +724,7 @@ export const commits = [
     year: 2026,
     date: "2026",
     title: "age++; wisdom still compiling…",
+    label: "age++;\nwisdom still compiling…",
     subject: "chore: increment age, compile wisdom",
     summary:
       "Craft, code, photography, and endurance. Different branches of the same ongoing story.",

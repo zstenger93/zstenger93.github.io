@@ -62,3 +62,5 @@ Phones up to 700px wide default to a compact vertical Git log; larger screens de
 Displayed branch names are lowercase Git-style slugs, such as `own-workshop`, `high-school`, `amateur-athlete`, `english-teacher` and `software-developer`. Internal IDs remain stable; canonical names and earlier aliases both work in the terminal. The old cabinetmaking-pause and workshop-germany links resolve to the retained workshop pause entries. High School replaces the earlier school caption; the hospitality completion caption is hidden, and the introductory subtitle is removed. France in 2026 follows Switzerland.
 
 Hungary is included as a quiet travel commit in October 2025. The final life commit keeps its stable ID and uses the coding pun “age++; wisdom still compiling…” with the subject “chore: increment age, compile wisdom”.
+
+The final graph caption has a reserved right-hand gutter and a preferred position beside HEAD, vertically centred on the node. Its display label breaks after `age++;` while the full title remains unchanged in details and the compact log. The placement solver still checks collisions and can fall back if that side is blocked.

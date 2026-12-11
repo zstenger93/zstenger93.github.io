@@ -111,7 +111,19 @@ export function placeLabels(items, segments, nodes, width, height) {
     const preferred = item.below ? 1 : -1;
     let best,
       bestCost = Infinity;
+    const groups = [];
+    if (item.placement === "right")
+      groups.push([
+        {
+          left: anchor.x + 16,
+          top: anchor.y - h / 2,
+          width: w,
+          height: h,
+          positionCost: 16,
+        },
+      ]);
     for (const distance of [12, 22, 36, 54, 78, 108]) {
+      const candidates = [];
       for (const side of [preferred, -preferred]) {
         for (const dx of [
           0,
@@ -125,46 +137,51 @@ export function placeLabels(items, segments, nodes, width, height) {
           120,
           -w - 120,
         ]) {
-          const rect = {
+          candidates.push({
             left: anchor.x + dx,
             top: side > 0 ? anchor.y + distance : anchor.y - distance - h,
             width: w,
             height: h,
-          };
-          if (
-            rect.left < 8 ||
-            rect.left + w > width - 8 ||
-            rect.top < 6 ||
-            rect.top + h > height - 33
-          )
-            continue;
-          const textHits = placed.filter((other) =>
-            overlaps(rect, other, 7),
-          ).length;
-          const railHits = query(rect).filter((segment) =>
-            lineIntersectsRect(segment, rect, 4),
-          ).length;
-          const nodeHits = nodes.filter(
-            (node) =>
-              node.x >= rect.left - 8 &&
-              node.x <= rect.left + w + 8 &&
-              node.y >= rect.top - 8 &&
-              node.y <= rect.top + h + 8,
-          ).length;
-          const cost =
-            textHits * 100000 +
-            nodeHits * 100000 +
-            railHits * 10000 +
-            distance +
-            Math.abs(dx) * 0.15 +
-            (side === preferred ? 0 : 7);
-          if (cost < bestCost) {
-            best = rect;
-            bestCost = cost;
-          }
+            positionCost:
+              distance + Math.abs(dx) * 0.15 + (side === preferred ? 0 : 7),
+          });
         }
       }
-      // Once a nearby clear placement exists, moving farther has no benefit.
+      groups.push(candidates);
+    }
+    for (const candidates of groups) {
+      for (const { positionCost, ...rect } of candidates) {
+        if (
+          rect.left < 8 ||
+          rect.left + w > width - 8 ||
+          rect.top < 6 ||
+          rect.top + h > height - 33
+        )
+          continue;
+        const textHits = placed.filter((other) =>
+          overlaps(rect, other, 7),
+        ).length;
+        const railHits = query(rect).filter((segment) =>
+          lineIntersectsRect(segment, rect, 4),
+        ).length;
+        const nodeHits = nodes.filter(
+          (node) =>
+            node.x >= rect.left - 8 &&
+            node.x <= rect.left + w + 8 &&
+            node.y >= rect.top - 8 &&
+            node.y <= rect.top + h + 8,
+        ).length;
+        const cost =
+          textHits * 100000 +
+          nodeHits * 100000 +
+          railHits * 10000 +
+          positionCost;
+        if (cost < bestCost) {
+          best = rect;
+          bestCost = cost;
+        }
+      }
+      // A preferred side still has to clear labels, nodes and the real curves.
       if (bestCost < 1000) break;
     }
     if (!best)

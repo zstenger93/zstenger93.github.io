@@ -325,8 +325,15 @@ function scheduleLabels() {
           width: caption.offsetWidth,
           height: caption.offsetHeight,
           below: commit.below || commit.branch === "athlete",
+          placement: commit.tag === "HEAD" ? "right" : undefined,
           priority:
-            commit.tag === "origin" ? 10 : commit.branch === "life" ? 8 : 5,
+            commit.tag === "HEAD"
+              ? 11
+              : commit.tag === "origin"
+                ? 10
+                : commit.branch === "life"
+                  ? 8
+                  : 5,
         };
       })
       .filter(Boolean);

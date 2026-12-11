@@ -1224,3 +1224,63 @@ test("cabinetmaking rejoins the reopened workshop without duplicate pause storie
   await expect(page.locator(".preview-event-name")).toHaveText("France");
   await expect(page.locator(".preview-date")).toHaveText("2026");
 });
+
+test("the final caption sits beside HEAD inside its own gutter at every zoom", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/?commit=still-becoming");
+  await page.getByRole("button", { name: "Close commit details" }).click();
+  for (const size of [
+    { width: 1920, height: 1080 },
+    { width: 1440, height: 1000 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const zoom of ["100%", "75%", "125%"]) {
+      await page.getByRole("button", { name: "Reset timeline view" }).click();
+      if (zoom === "75%")
+        await page
+          .getByRole("button", { name: "Zoom out", exact: true })
+          .click();
+      if (zoom === "125%")
+        await page
+          .getByRole("button", { name: "Zoom in", exact: true })
+          .click();
+      await page.locator(".graph-scroll").focus();
+      await page.keyboard.press("End");
+      await expect
+        .poll(() =>
+          page.locator('[data-commit="still-becoming"]').evaluate((node) => {
+            const dot = node
+              .querySelector(".commit-dot")
+              .getBoundingClientRect();
+            const caption = node
+              .querySelector(".commit-caption")
+              .getBoundingClientRect();
+            const viewport = document
+              .querySelector(".graph-scroll")
+              .getBoundingClientRect();
+            return (
+              caption.left > dot.right &&
+              Math.abs(
+                caption.top + caption.height / 2 - (dot.top + dot.height / 2),
+              ) < 2 &&
+              caption.right <= viewport.right - 8
+            );
+          }),
+        )
+        .toBe(true);
+      await expect(
+        page.locator('[data-commit="still-becoming"] .commit-title'),
+      ).toHaveText("age++;\nwisdom still compiling…");
+    }
+  }
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.getByRole("button", { name: "Reset timeline view" }).click();
+  await page.locator(".graph-scroll").focus();
+  await page.keyboard.press("End");
+  await page.screenshot({
+    path: "/private/tmp/portfolio-head-caption-beside-node.png",
+  });
+});
