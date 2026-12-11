@@ -157,7 +157,9 @@ const portrait = {
 
 <style scoped>
 .about-commit {
-  --onyx-font-family-paragraph: "Manrope Variable", sans-serif;
+  --onyx-font-family-paragraph: var(--sans);
+  --onyx-font-family-h: var(--sans);
+  font-family: var(--sans);
   width: min(940px, calc(100% - 40px));
   max-width: none;
   max-height: calc(100dvh - 40px);
@@ -299,7 +301,7 @@ const portrait = {
   margin: 0;
   color: #b9c3cf;
   font-size: 16px;
-  line-height: 1.85;
+  line-height: 1.7;
 }
 .about-languages,
 .about-stack {

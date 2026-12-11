@@ -245,6 +245,9 @@ watch(() => props.commit.id, resetContent);
 
 <style scoped>
 .commit-details {
+  --onyx-font-family-h: var(--sans);
+  --onyx-font-family-paragraph: var(--sans);
+  font-family: var(--sans);
   position: absolute;
   inset: 0 0 0 auto;
   z-index: 8;
@@ -319,14 +322,15 @@ watch(() => props.commit.id, resetContent);
 }
 .details-section-label {
   font: 10px var(--mono);
-  letter-spacing: 1.5px;
+  letter-spacing: 0.6px;
   color: #8c98a7;
 }
 .commit-details h2 {
-  font-size: 27px;
+  font-family: var(--sans);
+  font-size: 28px;
   font-weight: 650;
-  letter-spacing: -0.8px;
-  line-height: 1.25;
+  letter-spacing: -0.55px;
+  line-height: 1.3;
   margin: 0 0 12px;
   overflow-wrap: anywhere;
   color: #edf0f5;
@@ -401,7 +405,7 @@ watch(() => props.commit.id, resetContent);
 }
 .commit-details .preview-summary {
   font-size: 16px;
-  line-height: 1.8;
+  line-height: 1.7;
   margin: 0 0 24px;
   color: #c9d0d9;
 }
@@ -444,7 +448,7 @@ watch(() => props.commit.id, resetContent);
   padding-left: 19px;
   color: #c9d0d9;
   font-size: 16px;
-  line-height: 1.8;
+  line-height: 1.7;
 }
 .story-section li + li {
   margin-top: 10px;
@@ -560,6 +564,9 @@ a:focus-visible {
   }
   .details-header {
     padding-top: 18px;
+  }
+  .commit-details h2 {
+    font-size: 26px;
   }
   .details-photo img {
     max-height: 40dvh;

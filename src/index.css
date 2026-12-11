@@ -2,12 +2,9 @@
 @import "@fontsource-variable/jetbrains-mono";
 
 :root {
+  --sans: "Manrope Variable", -apple-system, BlinkMacSystemFont, sans-serif;
   color-scheme: dark;
-  font-family:
-    "Manrope Variable",
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif;
+  font-family: var(--sans);
   --page: #101216;
   --panel: #14171c;
   --raised: #1b2028;
@@ -691,6 +688,7 @@ h1 > span {
   background: #ffffff0a;
 }
 .commit-preview h2 {
+  font-family: var(--sans);
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.45px;
@@ -704,6 +702,7 @@ h1 > span {
   font-family: var(--mono);
 }
 .preview-summary {
+  font-family: var(--sans);
   font-size: 13px;
   color: #c4cbd6;
   line-height: 1.8;
