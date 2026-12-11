@@ -41,9 +41,11 @@ test("terminal holds, graph draws on a bare background, then surrounding layout 
   await expect(shell).toHaveAttribute("data-intro-phase", "layout", {
     timeout: 6000,
   });
-  await expect(page.locator(".frame-stroke")).toHaveCSS(
-    "animation-name",
-    "draw-panel",
+  await expect(page.locator(".frame-stroke")).toHaveCount(0);
+  await expect(page.locator(".graph-panel")).toHaveCSS("border-top-width", "0px");
+  await expect(page.locator(".graph-panel")).toHaveCSS(
+    "background-color",
+    "rgba(0, 0, 0, 0)",
   );
   await expect(page.locator(".divider-stroke").first()).toHaveCSS(
     "animation-name",

@@ -232,11 +232,12 @@ h1 > span {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: 1px solid #333943;
-  border-radius: 12px;
-  background: var(--panel);
+  --panel: var(--page);
+  border: 0 solid transparent;
+  border-radius: 0;
+  background: transparent;
   overflow: hidden;
-  box-shadow: 0 12px 48px #00000012;
+  box-shadow: none;
 }
 .graph-toolbar {
   display: flex;
@@ -999,7 +1000,7 @@ h1 > span {
     font-size: 13px;
   }
   .graph-panel {
-    border-radius: 9px;
+    border-radius: 0;
   }
   .graph-toolbar {
     align-items: flex-start;
@@ -1487,19 +1488,6 @@ h1 > span {
 .graph-stage {
   background: transparent;
 }
-.graph-stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 42% 52%, #19202755, transparent 70%);
-  pointer-events: none;
-  opacity: 1;
-  transition: opacity 1.1s ease;
-}
-.portfolio-shell[data-intro-phase="terminal"] .graph-stage::before,
-.portfolio-shell[data-intro-phase="graph"] .graph-stage::before {
-  opacity: 0;
-}
 /* Selected races show their month directly; other event dates stay in previews. */
 .race-commit .commit-caption {
   top: 28px;
@@ -1629,15 +1617,12 @@ h1 {
   z-index: 4;
   overflow: visible;
 }
-.frame-stroke,
-.divider-stroke,
-.frame-pencil {
+.divider-stroke {
   fill: none;
   stroke: #3a434f;
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
-.frame-stroke,
 .divider-stroke {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
@@ -1645,26 +1630,13 @@ h1 {
 .divider-stroke {
   stroke: #2b333e;
 }
-.frame-pencil {
-  stroke: #a4d6c3;
-  stroke-dasharray: 0.025 0.975;
-  opacity: 0;
-}
 .portfolio-shell[data-intro-phase="terminal"] .panel-drawing,
 .portfolio-shell[data-intro-phase="graph"] .panel-drawing {
   visibility: hidden;
 }
-.portfolio-shell[data-intro-phase="terminal"] .frame-stroke,
-.portfolio-shell[data-intro-phase="graph"] .frame-stroke,
 .portfolio-shell[data-intro-phase="terminal"] .divider-stroke,
 .portfolio-shell[data-intro-phase="graph"] .divider-stroke {
   stroke-dashoffset: 1;
-}
-.portfolio-shell[data-intro-phase="layout"] .frame-stroke {
-  animation: draw-panel 1.15s cubic-bezier(0.45, 0.05, 0.25, 1) both;
-}
-.portfolio-shell[data-intro-phase="layout"] .frame-pencil {
-  animation: trace-panel 1.15s cubic-bezier(0.45, 0.05, 0.25, 1) both;
 }
 .portfolio-shell[data-intro-phase="layout"] .divider-stroke {
   animation: draw-panel 0.65s cubic-bezier(0.45, 0.05, 0.25, 1)
@@ -1707,22 +1679,6 @@ h1 {
   }
   to {
     stroke-dashoffset: 0;
-  }
-}
-@keyframes trace-panel {
-  0% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.8;
-  }
-  85% {
-    opacity: 0.8;
-  }
-  100% {
-    stroke-dashoffset: -1;
-    opacity: 0;
   }
 }
 @keyframes draw-rule {

@@ -224,7 +224,7 @@ defineExpose({ locate, focusCommit, jumpToYear, anchorId, reset });
               :fill="
                 selected === row.commit.id
                   ? branchById(row.commit.branch).color
-                  : '#14171c'
+                  : 'var(--page)'
               "
               stroke-width="1.7"
             />
@@ -305,7 +305,7 @@ defineExpose({ locate, focusCommit, jumpToYear, anchorId, reset });
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  background: #14171c;
+  background: transparent;
 }
 .log-canvas {
   position: relative;
@@ -343,7 +343,7 @@ defineExpose({ locate, focusCommit, jumpToYear, anchorId, reset });
   padding: 0 16px;
   border: 0;
   border-bottom: 1px solid #ffffff0d;
-  background: #191e25;
+  background: var(--page);
   color: #d4dde7;
   text-align: left;
   font: 12px var(--mono);

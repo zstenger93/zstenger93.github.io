@@ -899,24 +899,6 @@ onBeforeUnmount(() => {
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <rect
-            class="frame-stroke"
-            x="0.5"
-            y="0.5"
-            :width="Math.max(0, panelSize.width - 1)"
-            :height="Math.max(0, panelSize.height - 1)"
-            rx="11"
-            pathLength="1"
-          />
-          <rect
-            class="frame-pencil"
-            x="0.5"
-            y="0.5"
-            :width="Math.max(0, panelSize.width - 1)"
-            :height="Math.max(0, panelSize.height - 1)"
-            rx="11"
-            pathLength="1"
-          />
           <path
             v-for="(y, index) in panelDividers"
             :key="index"
