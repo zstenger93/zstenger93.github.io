@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { OnyxButton } from "sit-onyx";
 import PortfolioTerminal from "./components/PortfolioTerminal.vue";
 import CommitDetails from "./components/CommitDetails.vue";
+import { commitURL, linkedCommit } from "./timeline/links.js";
 import { placeLabels, sampleRails } from "./timeline/layout.js";
 import { watch } from "vue";
 import { useHeartbeat } from "./timeline/useHeartbeat.js";
@@ -75,6 +76,27 @@ const activeId = computed(() => pinned.value ?? hovered.value);
 const selectedCommit = computed(() =>
   commits.find((commit) => commit.id === pinned.value),
 );
+const permalink = computed(() => commitURL(pinned.value, window.location.href));
+function writeSelectionURL(id) {
+  const url = commitURL(id, window.location.href);
+  if (url !== window.location.href) window.history.pushState(null, "", url);
+}
+function openCommit(commit, { updateURL = true } = {}) {
+  if (!branchVisible(commit.branch)) filter.value = commit.branch;
+  pinned.value = commit.id;
+  hovered.value = null;
+  if (updateURL) writeSelectionURL(commit.id);
+  traceHistory(commit);
+  reactToCommit(commit, true);
+  nextTick(() => scrollToCommit(commit));
+}
+function restoreSelectionURL() {
+  const commit = linkedCommit(window.location.href);
+  if (commit) {
+    if (playing.value) completeIntro();
+    openCommit(commit, { updateURL: false });
+  } else closePreview({ updateURL: false });
+}
 const activeCommit = computed(() =>
   commits.find((commit) => commit.id === activeId.value),
 );
@@ -190,15 +212,10 @@ function navigateFromTerminal(id) {
   const commit = commits.find((commit) => commit.id === id);
   if (!commit) return;
   filter.value = commit.branch;
-  hovered.value = null;
-  pinned.value = commit.id;
   terminalReturnFocus =
     stage.value?.querySelector(`[data-commit="${commit.id}"]`) ??
     terminalReturnFocus;
-  scrollToCommit(commit);
-  traceHistory(commit);
-  reactToCommit(commit, true);
-  nextTick(updatePreview);
+  openCommit(commit);
 }
 let animationFrame;
 let hoverTimer;
@@ -297,6 +314,7 @@ function playIntro() {
   commandTerminalOpen.value = false;
   clearHistory();
   cancelAnimationFrame(animationFrame);
+  if (pinned.value) writeSelectionURL(null);
   pinned.value = null;
   hovered.value = null;
   if (reducedMotion.value) {
@@ -396,24 +414,21 @@ function leavePreview() {
   }, 160);
 }
 function tracePreview(commit) {
-  pinned.value = commit.id;
-  hovered.value = null;
+  openCommit(commit);
+}
+function replayHistory(commit) {
   traceHistory(commit);
   reactToCommit(commit, true);
-  nextTick(() => scrollToCommit(commit));
 }
 function toggleCommit(commit) {
-  reactToCommit(commit, true);
-  if (pinned.value === commit.id) clearHistory();
-  else traceHistory(commit);
-  pinned.value = pinned.value === commit.id ? null : commit.id;
-  hovered.value = null;
-  if (pinned.value) nextTick(() => scrollToCommit(commit));
+  if (pinned.value === commit.id) closePreview();
+  else openCommit(commit);
 }
-function closePreview() {
+function closePreview({ updateURL = true } = {}) {
   clearHistory();
   clearTimeout(hoverTimer);
   const id = activeId.value;
+  if (pinned.value && updateURL) writeSelectionURL(null);
   pinned.value = null;
   hovered.value = null;
   const node = stage.value?.querySelector(`[data-commit="${id}"]`);
@@ -449,6 +464,7 @@ function resetView() {
 function changeFilter(value) {
   if (playing.value) completeIntro();
   filter.value = value;
+  if (pinned.value) writeSelectionURL(null);
   clearHistory();
   pinned.value = null;
   hovered.value = null;
@@ -581,10 +597,14 @@ function measurePanel() {
 }
 onMounted(() => {
   document.addEventListener("keydown", terminalShortcut);
+  window.addEventListener("popstate", restoreSelectionURL);
   motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   reducedMotion.value = motionQuery.matches;
   motionQuery.addEventListener("change", motionChanged);
   resizeObserver = new ResizeObserver(() => {
+    const resized =
+      viewWidth.value !== viewport.value?.clientWidth ||
+      viewHeight.value !== viewport.value?.clientHeight;
     viewWidth.value = viewport.value?.clientWidth ?? 1200;
     viewHeight.value = viewport.value?.clientHeight ?? 400;
     measurePanel();
@@ -598,6 +618,8 @@ onMounted(() => {
         onScroll();
       });
     }
+    if (resized && selectedCommit.value)
+      nextTick(() => scrollToCommit(selectedCommit.value));
     onScroll();
   });
   resizeObserver.observe(viewport.value);
@@ -610,11 +632,17 @@ onMounted(() => {
   } catch {
     /* Storage is optional. */
   }
-  if (seen || reducedMotion.value) completeIntro();
+  const initialCommit = linkedCommit(window.location.href);
+  if (initialCommit) {
+    initialPositionSet = true;
+    completeIntro();
+    nextTick(() => openCommit(initialCommit, { updateURL: false }));
+  } else if (seen || reducedMotion.value) completeIntro();
   else playIntro();
 });
 onBeforeUnmount(() => {
   document.removeEventListener("keydown", terminalShortcut);
+  window.removeEventListener("popstate", restoreSelectionURL);
   clearTimeout(personalityTimer);
   clearTimeout(mergeTimer);
   cancelAnimationFrame(labelFrame);
@@ -1288,10 +1316,11 @@ onBeforeUnmount(() => {
           <CommitDetails
             v-if="selectedCommit"
             :commit="selectedCommit"
+            :permalink="permalink"
             :tracing="heartTracing"
             :language-installing="mergeReaction?.id === 'japan'"
             @close="closePreview"
-            @trace="tracePreview(selectedCommit)"
+            @trace="replayHistory(selectedCommit)"
             @locate="scrollToCommit(selectedCommit)"
           />
           <div

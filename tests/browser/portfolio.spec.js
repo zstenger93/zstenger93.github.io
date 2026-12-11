@@ -826,3 +826,121 @@ test("phone detail sheet scrolls independently and keeps the photo uncropped", a
   await sheet.getByRole("button", { name: "Close commit details" }).click();
   await expect(sheet).toHaveCount(0);
 });
+
+test("commit links survive Back, Forward and refresh; hovering creates no history entry", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const japan = page.locator('[data-commit="japan"]');
+  await japan.hover();
+  await expect(page.locator("#commit-preview")).toBeVisible();
+  expect(new URL(page.url()).searchParams.has("commit")).toBe(false);
+  await japan.click();
+  await expect(page).toHaveURL(/commit=japan/);
+  await page.locator('[data-commit="photography"]').click();
+  await expect(page).toHaveURL(/commit=photography/);
+  await page.goBack();
+  await expect(page.locator("#commit-details .preview-event-name")).toHaveText(
+    "Move to Japan",
+  );
+  await page.goBack();
+  await expect(page.locator("#commit-details")).toHaveCount(0);
+  await page.goForward();
+  await expect(page.locator("#commit-details .preview-event-name")).toHaveText(
+    "Move to Japan",
+  );
+  await page.reload();
+  await expect(page.locator("#commit-details .preview-event-name")).toHaveText(
+    "Move to Japan",
+  );
+  await page.getByRole("button", { name: "Close commit details" }).click();
+  expect(new URL(page.url()).searchParams.has("commit")).toBe(false);
+});
+
+test("a shared commit skips the intro, selects a quiet dot and can be copied on desktop or local HTTP", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async (text) => {
+          window.copiedCommitLink = text;
+        },
+      },
+    });
+  });
+  await page.goto("/?commit=travel-middle-east");
+  await expect(page.locator(".portfolio-shell")).toHaveAttribute(
+    "data-intro-phase",
+    "ready",
+  );
+  await expect(page.locator("#commit-details .preview-event-name")).toHaveText(
+    "Middle East backpacking",
+  );
+  await expect(
+    page.locator('[data-commit="travel-middle-east"]'),
+  ).toBeInViewport();
+  await page.getByRole("button", { name: "Copy link", exact: true }).click();
+  await expect(page.getByText("Link copied.", { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => window.copiedCommitLink)).toBe(page.url());
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: undefined,
+    });
+  });
+  await page.getByRole("button", { name: "Copy link", exact: true }).click();
+  await expect(page.getByLabel("Commit link", { exact: true })).toHaveValue(
+    page.url(),
+  );
+  await expect(page.getByLabel("Commit link", { exact: true })).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?commit=ironman-leipzig");
+  await expect(page.locator("#commit-details .preview-event-name")).toHaveText(
+    "Ironman 70.3 Leipzig",
+  );
+  await page.getByRole("button", { name: "Close commit details" }).click();
+  await expect(
+    page.locator('[data-commit="ironman-leipzig"]'),
+  ).toBeInViewport();
+});
+
+test("Locate moves the view while Trace replays ancestors without moving it", async ({
+  page,
+}) => {
+  await page.goto("/?commit=ironman-thun");
+  await expect(page.locator("#commit-details")).toBeVisible();
+  await expect(page.locator(".heartbeat-layer")).toHaveAttribute(
+    "data-direction",
+    "forward",
+    { timeout: 10000 },
+  );
+  await page
+    .locator(".graph-scroll")
+    .evaluate((node) => (node.scrollLeft -= 300));
+  const before = await page
+    .locator(".graph-scroll")
+    .evaluate((node) => ({ x: node.scrollLeft, y: node.scrollTop }));
+  await page
+    .getByRole("button", { name: "Trace history", exact: true })
+    .click();
+  await expect(page.locator(".heartbeat-layer")).toHaveAttribute(
+    "data-direction",
+    "reverse",
+  );
+  expect(
+    await page
+      .locator(".graph-scroll")
+      .evaluate((node) => ({ x: node.scrollLeft, y: node.scrollTop })),
+  ).toEqual(before);
+  await page
+    .getByRole("button", { name: "Locate on graph", exact: true })
+    .click();
+  await expect
+    .poll(() =>
+      page.locator(".graph-scroll").evaluate((node) => node.scrollLeft),
+    )
+    .toBeGreaterThan(before.x + 100);
+});

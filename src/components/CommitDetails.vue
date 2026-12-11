@@ -12,11 +12,32 @@ import { detailsFor } from "../timeline/details.js";
 
 const props = defineProps({
   commit: { type: Object, required: true },
+  permalink: { type: String, required: true },
   tracing: Boolean,
   languageInstalling: Boolean,
 });
 const emit = defineEmits(["close", "trace", "locate"]);
 const root = ref(null);
+const copyNotice = ref("");
+const manualCopy = ref(false);
+const linkField = ref(null);
+async function copyLink() {
+  const link = props.permalink;
+  try {
+    await navigator.clipboard.writeText(link);
+    if (props.permalink === link) copyNotice.value = "Link copied.";
+  } catch {
+    // Phone previews over local HTTP may not expose the Clipboard API.
+    if (props.permalink !== link) return;
+    manualCopy.value = true;
+    copyNotice.value = "Select and copy this link.";
+    nextTick(() => {
+      linkField.value?.focus();
+      linkField.value?.select();
+    });
+  }
+}
+
 const mobile = ref(false);
 let mobileQuery;
 function onScreenChange() {
@@ -34,6 +55,8 @@ const content = ref(null);
 const branch = computed(() => branchById(props.commit.branch));
 const details = computed(() => detailsFor(props.commit));
 function resetContent() {
+  copyNotice.value = "";
+  manualCopy.value = false;
   content.value?.scrollTo({ top: 0 });
   nextTick(() => root.value?.focus({ preventScroll: true }));
 }
@@ -75,6 +98,19 @@ watch(() => props.commit.id, resetContent);
           </h2>
           <p class="details-subject">{{ commit.subject }}</p>
           <p class="preview-date">{{ commit.date }}</p>
+          <div class="details-share">
+            <button type="button" @click="copyLink">Copy link</button>
+            <span role="status">{{ copyNotice }}</span>
+          </div>
+          <input
+            v-if="manualCopy"
+            ref="linkField"
+            class="details-link-field"
+            aria-label="Commit link"
+            :value="permalink"
+            readonly
+            @focus="$event.target.select()"
+          />
         </div>
         <figure v-if="details.photo" class="details-photo">
           <picture>
@@ -128,8 +164,18 @@ watch(() => props.commit.id, resetContent);
         </div>
       </div>
       <footer class="details-actions">
-        <button type="button" @click="emit('locate')">Locate on graph</button>
-        <button type="button" @click="emit('trace')">
+        <button
+          type="button"
+          title="Centre this commit in the graph"
+          @click="emit('locate')"
+        >
+          Locate on graph
+        </button>
+        <button
+          type="button"
+          title="Trace this commit’s ancestors without moving the graph"
+          @click="emit('trace')"
+        >
           {{ tracing ? "Tracing parents…" : "Trace history" }}
         </button>
       </footer>
@@ -237,6 +283,36 @@ watch(() => props.commit.id, resetContent);
   font-size: 12px;
   margin: 0;
   color: #a7b0be;
+}
+.details-share {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+.details-share button {
+  border: 0;
+  background: transparent;
+  padding: 3px 0;
+  font-size: 13px;
+  color: var(--branch-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.details-share span {
+  font-size: 12px;
+  color: #a7b0be;
+}
+.details-link-field {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  background: #0e1115;
+  border: 1px solid #46515f;
+  border-radius: 4px;
+  color: #c9d0d9;
+  font-size: 13px;
 }
 .details-photo {
   margin: 0 22px 22px;
