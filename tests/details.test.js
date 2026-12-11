@@ -7,10 +7,15 @@ import { commitPhotos } from "../src/timeline/photos.js";
 
 test("all commits have details, while photos belong only to commits with supplied images", () => {
   assert.deepEqual(Object.keys(commitPhotos).sort(), [
+    "downtown-kyoto",
     "heartbeat-ultra",
     "ironman-leipzig",
     "ironman-thun",
+    "national-competition",
     "nature-resort",
+    "peace-house",
+    "travel-norway",
+    "travel-slovenia",
     "workshop-open",
   ]);
   for (const commit of commits) {
@@ -29,7 +34,7 @@ test("responsive commit photo variants exist and small AVIFs remain within a com
     assert.ok(photo.width > 0 && photo.height > 0);
     for (const srcset of [photo.srcset, photo.avifSrcset]) {
       const variants = srcset.split(", ").map((value) => value.split(" "));
-      assert.equal(variants.length, 3);
+      assert.ok(variants.length >= 2 && variants.length <= 3);
       assert.equal(variants[0][1], "480w");
       for (const [src, width] of variants) {
         assert.ok(Number.parseInt(width) <= photo.width);

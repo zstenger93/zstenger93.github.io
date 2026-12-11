@@ -62,4 +62,59 @@ export const commitPhotos = {
     alt: "Zsolt smiling after Heartbeat Ultra, wearing his medal and a headlamp.",
     caption: "Heartbeat Ultra · November 2026",
   },
+  "downtown-kyoto": {
+    src: "/images/hospitality/kyoto-red-gates-480.webp",
+    srcset:
+      "/images/hospitality/kyoto-red-gates-480.webp 480w, /images/hospitality/kyoto-red-gates-960.webp 960w, /images/hospitality/kyoto-red-gates-1440.webp 1440w",
+    avifSrcset:
+      "/images/hospitality/kyoto-red-gates-480.avif 480w, /images/hospitality/kyoto-red-gates-960.avif 960w, /images/hospitality/kyoto-red-gates-1440.avif 1440w",
+    width: 3000,
+    height: 4000,
+    alt: "Zsolt holding his Nikon camera beneath a passage of red torii gates in Kyoto.",
+    caption: "Kyoto",
+  },
+  "peace-house": {
+    src: "/images/hospitality/osaka-reflection-480.webp",
+    srcset:
+      "/images/hospitality/osaka-reflection-480.webp 480w, /images/hospitality/osaka-reflection-960.webp 960w, /images/hospitality/osaka-reflection-1440.webp 1440w",
+    avifSrcset:
+      "/images/hospitality/osaka-reflection-480.avif 480w, /images/hospitality/osaka-reflection-960.avif 960w, /images/hospitality/osaka-reflection-1440.avif 1440w",
+    width: 6000,
+    height: 4000,
+    alt: "Zsolt sitting beside a window with his reflection visible in the glass in Osaka.",
+    caption: "Osaka",
+  },
+  "national-competition": {
+    src: "/images/workshop/national-competition-saw-480.webp",
+    srcset:
+      "/images/workshop/national-competition-saw-480.webp 480w, /images/workshop/national-competition-saw-960.webp 960w",
+    avifSrcset:
+      "/images/workshop/national-competition-saw-480.avif 480w, /images/workshop/national-competition-saw-960.avif 960w",
+    width: 960,
+    height: 480,
+    alt: "A Japanese pull saw lying across wooden frames and joinery on a sawdust-covered workbench.",
+    caption: "National competition · 2012",
+  },
+  "travel-slovenia": {
+    src: "/images/travel/slovenia-group-480.webp",
+    srcset:
+      "/images/travel/slovenia-group-480.webp 480w, /images/travel/slovenia-group-960.webp 960w, /images/travel/slovenia-group-1440.webp 1440w",
+    avifSrcset:
+      "/images/travel/slovenia-group-480.avif 480w, /images/travel/slovenia-group-960.avif 960w, /images/travel/slovenia-group-1440.avif 1440w",
+    width: 2560,
+    height: 1707,
+    alt: "Zsolt and a group of hikers gathered on a rocky summit, holding a sign reading Hey mom, I’m fine!",
+    caption: "Slovenia · 2018",
+  },
+  "travel-norway": {
+    src: "/images/travel/norway-rock-480.webp",
+    srcset:
+      "/images/travel/norway-rock-480.webp 480w, /images/travel/norway-rock-960.webp 960w, /images/travel/norway-rock-1440.webp 1440w",
+    avifSrcset:
+      "/images/travel/norway-rock-480.avif 480w, /images/travel/norway-rock-960.avif 960w, /images/travel/norway-rock-1440.avif 1440w",
+    width: 6000,
+    height: 4000,
+    alt: "Zsolt holding a Hey mom, I’m fine! sign on a rocky overlook above a Norwegian fjord.",
+    caption: "Norway · 2018",
+  },
 };
