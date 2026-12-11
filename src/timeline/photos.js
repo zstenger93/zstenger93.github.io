@@ -8,11 +8,11 @@ export const commitPhotos = {
     avifSrcset:
       "/images/workshop/inlaid-cabinet-480.avif 480w, /images/workshop/inlaid-cabinet-960.avif 960w, /images/workshop/inlaid-cabinet-1440.avif 1440w",
     full: "/images/workshop/inlaid-cabinet-edited.png",
-    width: 1586,
+    width: 1585,
     height: 992,
     transparent: true,
     alt: "A handmade wooden cabinet with bookmatched veneer, decorative marquetry, two doors and four central drawers.",
-    caption: "From my own workshop · AI-assisted restoration",
+    caption: "From my own workshop",
   },
   "nature-resort": {
     src: "/images/hospitality/nature-resort-night-sky-480.webp",
@@ -24,7 +24,7 @@ export const commitPhotos = {
     width: 1121,
     height: 1403,
     alt: "The Milky Way above trees and an ivy-covered building beneath a star-filled night sky.",
-    caption: "Night sky · AI-assisted edit",
+    caption: "Night sky",
   },
   "ironman-leipzig": {
     src: "/images/races/leipzig-480.webp",

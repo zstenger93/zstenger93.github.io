@@ -153,10 +153,7 @@ watch(() => props.commit.id, resetContent);
               decoding="async"
             />
           </picture>
-          <figcaption>
-            {{ details.photo.caption
-            }}<a :href="details.photo.full" target="_blank" rel="noopener">Open photo</a>
-          </figcaption>
+          <figcaption>{{ details.photo.caption }}</figcaption>
         </figure>
         <div class="details-story">
           <p class="preview-summary">{{ commit.summary }}</p>
@@ -402,11 +399,6 @@ watch(() => props.commit.id, resetContent);
   margin-top: 9px;
   color: #8d99a9;
   font-size: 12px;
-}
-.details-photo a {
-  color: #bac6d4;
-  text-decoration-color: #5b6673;
-  text-underline-offset: 3px;
 }
 .details-story {
   padding: 0 22px 22px;
