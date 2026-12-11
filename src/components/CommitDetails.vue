@@ -111,11 +111,6 @@ watch(() => props.commit.id, resetContent);
       </header>
       <div ref="content" :key="commit.id" class="details-content">
         <div class="details-intro">
-          <p class="details-eyebrow">
-            {{
-              commit.tag === "HEAD" ? "CURRENT HEAD" : "A COMMIT IN MY STORY"
-            }}
-          </p>
           <h2 id="commit-details-title" class="preview-event-name">
             {{ commit.title.replaceAll("\n", " ") }}
           </h2>
@@ -322,14 +317,10 @@ watch(() => props.commit.id, resetContent);
 .details-intro {
   padding: 24px 22px 18px;
 }
-.details-eyebrow,
 .details-section-label {
   font: 10px var(--mono);
   letter-spacing: 1.5px;
   color: #8c98a7;
-}
-.details-eyebrow {
-  margin: 0 0 10px;
 }
 .commit-details h2 {
   font-size: 27px;

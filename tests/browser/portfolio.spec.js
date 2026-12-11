@@ -1280,3 +1280,42 @@ test("the final caption sits beside HEAD inside its own gutter at every zoom", a
     path: "/private/tmp/portfolio-head-caption-beside-node.png",
   });
 });
+
+test("the title resolves a brief conflict, respects its cooldown and stays static with reduced motion", async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto("/?commit=ironman-thun");
+  const title = page.locator(".conflict-title");
+  const bounds = await title.boundingBox();
+  await title.hover();
+  await expect(title).toHaveAttribute("data-conflict-phase", "conflict");
+  await expect(title.locator(".fragment-top")).toHaveText("[conflict]");
+  await expect(page.locator(".details-eyebrow")).toHaveCount(0);
+  const animatedBounds = await title.boundingBox();
+  expect(animatedBounds.width).toBe(bounds.width);
+  expect(animatedBounds.height).toBe(bounds.height);
+  await page.screenshot({ path: "/private/tmp/portfolio-title-conflict.png" });
+  await page.clock.fastForward(900);
+  await expect(title).toHaveAttribute("data-conflict-phase", "resolved");
+  await page.clock.fastForward(600);
+  await expect(title).toHaveAttribute("data-conflict-phase", "idle");
+  await title.click();
+  await expect(title).toHaveAttribute("data-conflict-phase", "idle");
+  await page.clock.fastForward(16000);
+  await title.focus();
+  await title.click();
+  await expect(title).toHaveAttribute("data-conflict-phase", "conflict");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(title).toHaveAttribute("data-conflict-phase", "idle");
+  await page.clock.fastForward(16000);
+  await title.click();
+  await expect(title).toHaveAttribute("data-conflict-phase", "idle");
+  await page.setViewportSize({ width: 320, height: 620 });
+  await expect(title).toBeInViewport();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});

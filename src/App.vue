@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { OnyxButton } from "sit-onyx";
 import PortfolioTerminal from "./components/PortfolioTerminal.vue";
 import CommitDetails from "./components/CommitDetails.vue";
+import ConflictTitle from "./components/ConflictTitle.vue";
 import CompactLog from "./components/CompactLog.vue";
 import TechnologyBadges from "./components/TechnologyBadges.vue";
 import { technologiesFor } from "./timeline/technologies.js";
@@ -873,7 +874,7 @@ onBeforeUnmount(() => {
             <span class="tiny-branch" aria-hidden="true">⌘</span> A PERSONAL
             COMMIT HISTORY
           </div>
-          <h1 id="page-title">A life in <span>branches.</span></h1>
+          <ConflictTitle :reduced-motion="reducedMotion" />
         </div>
         <div class="intro-note">
           <span class="note-line" aria-hidden="true"></span>
