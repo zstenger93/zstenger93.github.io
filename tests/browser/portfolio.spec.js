@@ -944,3 +944,37 @@ test("Locate moves the view while Trace replays ancestors without moving it", as
     )
     .toBeGreaterThan(before.x + 100);
 });
+
+test("matching commits expose the old project and work descriptions in readable sections", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/?commit=vulkan-engine");
+  const panel = page.locator("#commit-details");
+  await expect(panel.locator(".story-tools")).toContainText(
+    "SDL · ImGui · Assimp",
+  );
+  await expect(panel.locator(".story-section")).toContainText(
+    "macOS and Windows",
+  );
+  await page.goto("/?commit=schwarz-it");
+  await expect(panel.locator(".story-section")).toHaveCount(2);
+  await expect(panel.locator(".story-section").first()).toContainText(
+    "June–November 2024",
+  );
+  await panel.getByText("Developer at Schwarz IT", { exact: true }).click();
+  await expect(
+    panel.getByText(/Developing an API between MongoDB and Grafana/),
+  ).toBeVisible();
+  await page.goto("/?commit=42-heilbronn");
+  await expect(panel.locator(".story-section")).toHaveCount(9);
+  await panel.getByText("Transcendence", { exact: true }).click();
+  await expect(
+    panel.getByText("Adding chat, user profiles and friend lists.", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page.screenshot({
+    path: "/private/tmp/portfolio-legacy-project-details.png",
+  });
+});

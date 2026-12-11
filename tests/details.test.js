@@ -44,3 +44,48 @@ test("responsive race photo variants exist and small AVIFs remain within a compa
     );
   }
 });
+
+test("previous portfolio stories map to real commits and preserve distinct project and role chapters", async () => {
+  const { stories } = await import("../src/timeline/stories.js");
+  for (const [id, sections] of Object.entries(stories)) {
+    assert.ok(
+      commits.some((commit) => commit.id === id),
+      id,
+    );
+    assert.ok(
+      sections.every((section) => section.title && section.points.length > 0),
+      id,
+    );
+  }
+  const engine = detailsFor(
+    commits.find((commit) => commit.id === "vulkan-engine"),
+  );
+  assert.match(engine.sections[0].tools, /SDL.*ImGui.*Assimp/);
+  assert.match(engine.sections[0].points.join(" "), /macOS and Windows/);
+  assert.deepEqual(
+    stories["schwarz-it"].map((section) => section.date),
+    ["June–November 2024", "December 2024 – June 2025"],
+  );
+  assert.deepEqual(
+    stories.hackathons.map((section) => section.title),
+    [
+      "Porsche Hackathon",
+      "Audi RealLabor Kreathon",
+      "Leanspace Space Hackathon",
+    ],
+  );
+  for (const title of [
+    "Transcendence",
+    "HumanGL",
+    "Scop",
+    "Red Tetris",
+    "Hypertube",
+  ])
+    assert.ok(
+      stories["42-heilbronn"].some((section) => section.title === title),
+    );
+  assert.equal(
+    detailsFor(commits.find((commit) => commit.id === "mapit")).sections.length,
+    0,
+  );
+});

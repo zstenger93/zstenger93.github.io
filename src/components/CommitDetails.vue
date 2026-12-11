@@ -138,6 +138,30 @@ watch(() => props.commit.id, resetContent);
         </figure>
         <div class="details-story">
           <p class="preview-summary">{{ commit.summary }}</p>
+          <section
+            v-if="details.sections.length"
+            class="details-stories"
+            aria-label="Projects and experience"
+          >
+            <details
+              v-for="(section, index) in details.sections"
+              :key="section.title"
+              class="story-section"
+              :open="index === 0"
+            >
+              <summary>
+                <span>{{ section.title }}</span><small v-if="section.date">{{ section.date }}</small>
+              </summary>
+              <p v-if="section.tools" class="story-tools">
+                {{ section.tools }}
+              </p>
+              <ul>
+                <li v-for="point in section.points" :key="point">
+                  {{ point }}
+                </li>
+              </ul>
+            </details>
+          </section>
           <dl v-if="details.facts.length" class="details-facts">
             <div v-for="fact in details.facts" :key="fact.label">
               <dt>{{ fact.label }}</dt>
@@ -348,6 +372,50 @@ watch(() => props.commit.id, resetContent);
   line-height: 1.8;
   margin: 0 0 24px;
   color: #c9d0d9;
+}
+.details-stories {
+  margin: 0 0 24px;
+}
+.story-section {
+  border-top: 1px solid #ffffff14;
+  padding: 16px 0;
+}
+.story-section:last-child {
+  border-bottom: 1px solid #ffffff14;
+}
+.story-section summary {
+  cursor: pointer;
+  color: #e0e5ec;
+  font-size: 16px;
+  font-weight: 600;
+}
+.story-section summary::marker {
+  color: var(--branch-color);
+}
+.story-section summary small {
+  display: block;
+  margin: 7px 0 0 16px;
+  color: #96a3b2;
+  font: 12px/1.6 var(--mono);
+}
+.story-section summary:focus-visible {
+  outline: 2px solid var(--branch-color);
+  outline-offset: 5px;
+}
+.story-tools {
+  margin: 14px 0;
+  color: var(--branch-color);
+  font: 12px/1.8 var(--mono);
+}
+.story-section ul {
+  margin: 14px 0 0;
+  padding-left: 19px;
+  color: #c9d0d9;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.story-section li + li {
+  margin-top: 10px;
 }
 .details-facts {
   margin: 0 0 24px;

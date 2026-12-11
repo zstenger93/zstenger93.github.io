@@ -1,3 +1,4 @@
+import { stories } from "./stories.js";
 import { commitPhotos } from "./photos.js";
 
 // Details enrich supplied biography facts without inventing results or project links.
@@ -18,6 +19,7 @@ const raceFacts = {
 export function detailsFor(commit) {
   return {
     photo: commitPhotos[commit.id] ?? null,
+    sections: stories[commit.id] ?? [],
     facts:
       raceFacts[commit.id] ??
       (commit.tag ? [{ label: "Chapter", value: commit.tag }] : []),
