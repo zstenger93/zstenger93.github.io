@@ -2170,3 +2170,19 @@ h1 {
   font-size: 10px;
   white-space: normal;
 }
+
+/* A selected commit reserves its own reading space without moving the graph rails. */
+@media (min-width: 701px) {
+  .graph-stage.has-details .graph-scroll {
+    right: min(440px, 46%);
+  }
+}
+.open-details {
+  padding: 5px 0;
+  color: var(--branch-color);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

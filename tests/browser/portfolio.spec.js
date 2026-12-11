@@ -65,7 +65,7 @@ test("terminal holds, graph draws on a bare background, then surrounding layout 
   expect(errors).toEqual([]);
 });
 
-test("hover and focus preview commits, clicks pin, Escape dismisses, About is usable", async ({
+test("hover and focus preview commits, clicks open details, Escape dismisses, About is usable", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -81,11 +81,12 @@ test("hover and focus preview commits, clicks pin, Escape dismisses, About is us
   await page.waitForTimeout(250);
   await expect(page.locator("#commit-preview")).toBeVisible();
   await japan.click();
-  await expect(page.getByText("Preview pinned", { exact: true })).toBeVisible();
+  await expect(page.locator("#commit-details")).toBeVisible();
   await page.mouse.move(20, 20);
   await page.waitForTimeout(250);
-  await expect(page.locator("#commit-preview")).toBeVisible();
-  await page.getByRole("button", { name: "Close commit preview" }).click();
+  await expect(page.locator("#commit-details")).toBeVisible();
+  await expect(page.locator("#commit-preview")).toHaveCount(0);
+  await page.getByRole("button", { name: "Close commit details" }).click();
   await expect(page.locator("#commit-preview")).toHaveCount(0);
   await japan.focus();
   // Move focus away and back so focus-triggered previews are tested independently.
@@ -173,7 +174,7 @@ test("branch filters, zoom, year jumps, keyboard panning, and draggable overview
     .toBeLessThan(200);
 });
 
-test("touch layout has no page overflow and tap previews remain inside the graph", async ({
+test("touch layout has no page overflow and commit details fit the viewport", async ({
   browser,
 }) => {
   const context = await browser.newContext({
@@ -190,23 +191,21 @@ test("touch layout has no page overflow and tap previews remain inside the graph
     ),
   ).toBe(true);
   await page.locator('[data-commit="hello-world"]').tap();
-  await expect(page.locator("#commit-preview")).toBeVisible();
-  await expect(page.getByText("Preview pinned", { exact: true })).toBeVisible();
-  const card = await page.locator("#commit-preview").boundingBox();
-  const stage = await page.locator(".graph-stage").boundingBox();
-  expect(card.x).toBeGreaterThanOrEqual(stage.x);
-  expect(card.x + card.width).toBeLessThanOrEqual(stage.x + stage.width);
-  expect(card.y + card.height).toBeLessThanOrEqual(stage.y + stage.height);
-  await page.getByRole("button", { name: "Close commit preview" }).tap();
+  await expect(page.locator("#commit-details")).toBeVisible();
+  const card = await page.locator("#commit-details").boundingBox();
+  expect(card.x).toBeGreaterThanOrEqual(0);
+  expect(card.x + card.width).toBeLessThanOrEqual(390);
+  expect(card.y + card.height).toBeLessThanOrEqual(845);
+  await page.getByRole("button", { name: "Close commit details" }).tap();
   await page.getByLabel("Jump to year", { exact: true }).selectOption("2026");
   expect(
     await page.locator(".graph-scroll").evaluate((node) => node.scrollLeft),
   ).toBeGreaterThan(500);
   await page.locator('[data-commit="still-becoming"]').tap();
-  await expect(page.locator("#commit-preview")).toContainText(
+  await expect(page.locator("#commit-details")).toContainText(
     "life: still developing",
   );
-  await expect(page.getByText("Preview pinned", { exact: true })).toBeVisible();
+  await expect(page.locator("#commit-details")).toBeVisible();
   await page.screenshot({
     path: "/private/tmp/portfolio-mobile.png",
     fullPage: true,
@@ -258,7 +257,7 @@ test("workshop filters expose both periods; selected Japan roles and all seven r
     await page.locator(`[data-commit="${race.id}"]`).click();
     await expect(page.locator(".preview-date")).toHaveText(race.date);
     await expect(page.locator(".preview-summary")).toContainText("Completed");
-    await page.getByRole("button", { name: "Close commit preview" }).click();
+    await page.getByRole("button", { name: "Close commit details" }).click();
   }
   await page.screenshot({
     path: "/private/tmp/portfolio-athlete.png",
@@ -352,7 +351,7 @@ test("a connected heartbeat replaces independent signals; clicks trace ancestors
   await expect(page.locator(".preview-event-name")).toHaveText(
     "Pick up a camera",
   );
-  await expect(page.locator("#commit-preview h2")).toHaveText(
+  await expect(page.locator("#commit-details .details-subject")).toHaveText(
     "fix: exposure. introduce: perspective",
   );
   await filter.selectOption("cabinetmaker");
@@ -370,7 +369,7 @@ test("a connected heartbeat replaces independent signals; clicks trace ancestors
     "Installing language pack: 日本語",
   );
   await expect(page.locator(".merge-bloom")).toHaveCount(1);
-  await expect(page.locator(".commit-preview")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".commit-details")).toHaveCSS("opacity", "1");
   await page.waitForTimeout(150);
   await page.screenshot({ path: "/private/tmp/portfolio-merge-reaction.png" });
 });
@@ -497,7 +496,7 @@ test("minor races are accessible dots with previews, but no graph captions", asy
     await page.locator(`[data-commit="${race.id}"]`).click();
     await expect(page.locator(".preview-event-name")).toHaveText(race.title);
     await expect(page.locator(".preview-date")).toHaveText(race.date);
-    await page.getByRole("button", { name: "Close commit preview" }).click();
+    await page.getByRole("button", { name: "Close commit details" }).click();
   }
   await page.screenshot({ path: "/private/tmp/portfolio-athlete-quiet.png" });
 });
@@ -613,8 +612,8 @@ test("athletics is above photography, travel merges in 2018 and graph tails stop
     "Still developing.",
   );
   for (const name of ["amateur athlete", "photography", "software developer"])
-    await expect(page.locator(".preview-merge")).toContainText(name);
-  await page.getByRole("button", { name: "Close commit preview" }).click();
+    await expect(page.locator(".details-merge")).toContainText(name);
+  await page.getByRole("button", { name: "Close commit details" }).click();
   await page.screenshot({ path: "/private/tmp/portfolio-closed-network.png" });
 });
 
@@ -711,7 +710,119 @@ test("travel destinations and software projects are reachable through graph and 
   await expect(page.locator(".preview-date")).toHaveText(
     "December 2024 – present",
   );
-  await page.getByRole("button", { name: "Close commit preview" }).click();
+  await page.getByRole("button", { name: "Close commit details" }).click();
   await page.getByLabel("Jump to year", { exact: true }).selectOption("2026");
   await page.screenshot({ path: "/private/tmp/portfolio-projects-dates.png" });
+});
+
+test("race photos load on selection, the reading panel stays put and Escape restores graph focus", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const photoRequests = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/images/races/"))
+      photoRequests.push(request.url());
+  });
+  await page.goto("/");
+  await page
+    .getByLabel("Filter branches", { exact: true })
+    .selectOption("athlete");
+  const thun = page.locator('[data-commit="ironman-thun"]');
+  await thun.hover();
+  await expect(page.locator("#commit-preview")).toBeVisible();
+  expect(photoRequests).toEqual([]);
+  await page.getByRole("button", { name: "Open commit", exact: true }).click();
+  const panel = page.locator("#commit-details");
+  await expect(panel).toBeVisible();
+  await expect(panel).toBeFocused();
+  await expect(page.locator("#commit-preview")).toHaveCount(0);
+  const image = panel.locator("img");
+  await expect
+    .poll(() => image.evaluate((img) => img.complete && img.naturalWidth > 0))
+    .toBe(true);
+  expect(await image.evaluate((img) => img.currentSrc)).toContain(".avif");
+  await expect(image).toHaveAttribute("alt", /Thun/);
+  expect(photoRequests.length).toBe(1);
+  expect(photoRequests[0]).not.toContain("1440");
+  expect(await page.locator(".ancestry-path").count()).toBeGreaterThan(0);
+  const panelBefore = await panel.boundingBox();
+  await page
+    .locator(".graph-scroll")
+    .evaluate((node) => (node.scrollLeft -= 150));
+  expect(await panel.boundingBox()).toEqual(panelBefore);
+  const graph = await page.locator(".graph-scroll").boundingBox();
+  expect(graph.x + graph.width).toBeLessThanOrEqual(panelBefore.x + 1);
+  await panel.getByRole("button", { name: "Locate on graph" }).click();
+  await page.screenshot({ path: "/private/tmp/portfolio-thun-details.png" });
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+  await expect(thun).toBeFocused();
+  for (const [id, caption] of [
+    ["ironman-leipzig", "Ironman 70.3 Leipzig"],
+    ["heartbeat-ultra", "Heartbeat Ultra"],
+  ]) {
+    await page.locator(`[data-commit="${id}"]`).click();
+    await expect
+      .poll(() =>
+        page
+          .locator("#commit-details img")
+          .evaluate((img) => img.complete && img.naturalWidth > 0),
+      )
+      .toBe(true);
+    await expect(page.locator("#commit-details figcaption")).toContainText(
+      caption,
+    );
+    await page.getByRole("button", { name: "Close commit details" }).click();
+  }
+});
+
+test("phone detail sheet scrolls independently and keeps the photo uncropped", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page
+    .getByLabel("Filter branches", { exact: true })
+    .selectOption("athlete");
+  await page.locator('[data-commit="heartbeat-ultra"]').click();
+  const sheet = page.locator("#commit-details");
+  await expect(sheet).toBeVisible();
+  expect(
+    await sheet.evaluate((node) => node.parentElement === document.body),
+  ).toBe(true);
+  const rect = await sheet.boundingBox();
+  expect(rect.x).toBe(0);
+  expect(rect.width).toBe(390);
+  expect(rect.y + rect.height).toBeLessThanOrEqual(845);
+  await expect(sheet.locator("img")).toHaveCSS("object-fit", "contain");
+  const scrollBefore = await page
+    .locator(".graph-scroll")
+    .evaluate((node) => node.scrollTop);
+  await sheet
+    .locator(".details-content")
+    .evaluate((node) => (node.scrollTop = 1000));
+  expect(
+    await sheet.locator(".details-content").evaluate((node) => node.scrollTop),
+  ).toBeGreaterThan(0);
+  expect(
+    await page.locator(".graph-scroll").evaluate((node) => node.scrollTop),
+  ).toBe(scrollBefore);
+  await expect(
+    sheet.getByRole("button", { name: "Close commit details" }),
+  ).toBeInViewport();
+  await sheet
+    .locator(".details-content")
+    .evaluate((node) => (node.scrollTop = 0));
+  await expect
+    .poll(() =>
+      sheet
+        .locator("img")
+        .evaluate((img) => img.complete && img.naturalWidth > 0),
+    )
+    .toBe(true);
+  await page.screenshot({ path: "/private/tmp/portfolio-heartbeat-sheet.png" });
+  await sheet.getByRole("button", { name: "Close commit details" }).click();
+  await expect(sheet).toHaveCount(0);
 });

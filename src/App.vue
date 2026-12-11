@@ -2,8 +2,9 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { OnyxButton } from "sit-onyx";
 import PortfolioTerminal from "./components/PortfolioTerminal.vue";
-import { placeLabels, sampleRails } from './timeline/layout.js';
-import { watch } from 'vue';
+import CommitDetails from "./components/CommitDetails.vue";
+import { placeLabels, sampleRails } from "./timeline/layout.js";
+import { watch } from "vue";
 import { useHeartbeat } from "./timeline/useHeartbeat.js";
 import {
   branches,
@@ -70,7 +71,10 @@ const layoutVisible = computed(
 );
 const reducedMotion = ref(false);
 const aboutOpen = ref(false);
-const activeId = computed(() => hovered.value ?? pinned.value);
+const activeId = computed(() => pinned.value ?? hovered.value);
+const selectedCommit = computed(() =>
+  commits.find((commit) => commit.id === pinned.value),
+);
 const activeCommit = computed(() =>
   commits.find((commit) => commit.id === activeId.value),
 );
@@ -225,23 +229,51 @@ function captionStyle(commit) {
   const layout = captionLayouts.value[commit.id];
   if (!layout) return {};
   return {
-    left: `${layout.left - commit.x / GRAPH_WIDTH * graphWidth.value + 17}px`,
-    top: `${layout.top - branchById(commit.branch).y / GRAPH_HEIGHT * graphHeight.value + 17}px`,
-    bottom: 'auto', right: 'auto', textAlign: 'left',
+    left: `${layout.left - (commit.x / GRAPH_WIDTH) * graphWidth.value + 17}px`,
+    top: `${layout.top - (branchById(commit.branch).y / GRAPH_HEIGHT) * graphHeight.value + 17}px`,
+    bottom: "auto",
+    right: "auto",
+    textAlign: "left",
   };
 }
 function scheduleLabels() {
   cancelAnimationFrame(labelFrame);
   labelFrame = requestAnimationFrame(() => {
     if (!stage.value) return;
-    const scaleX = graphWidth.value / GRAPH_WIDTH, scaleY = graphHeight.value / GRAPH_HEIGHT;
-    const items = commits.filter(commit => commit.showLabel !== false).map(commit => {
-      const caption = stage.value.querySelector(`[data-commit="${commit.id}"] .commit-caption`);
-      if (!caption) return null;
-      return { id: commit.id, anchor: { x: commit.x * scaleX, y: branchById(commit.branch).y * scaleY }, width: caption.offsetWidth, height: caption.offsetHeight, below: commit.below || commit.branch === 'athlete', priority: commit.tag === 'origin' ? 10 : commit.branch === 'life' ? 8 : 5 };
-    }).filter(Boolean);
-    const nodes = commits.map(commit => ({ x: commit.x * scaleX, y: branchById(commit.branch).y * scaleY }));
-    captionLayouts.value = placeLabels(items, sampleRails(heartbeatNetwork.edges, scaleX, scaleY), nodes, graphWidth.value, graphHeight.value);
+    const scaleX = graphWidth.value / GRAPH_WIDTH,
+      scaleY = graphHeight.value / GRAPH_HEIGHT;
+    const items = commits
+      .filter((commit) => commit.showLabel !== false)
+      .map((commit) => {
+        const caption = stage.value.querySelector(
+          `[data-commit="${commit.id}"] .commit-caption`,
+        );
+        if (!caption) return null;
+        return {
+          id: commit.id,
+          anchor: {
+            x: commit.x * scaleX,
+            y: branchById(commit.branch).y * scaleY,
+          },
+          width: caption.offsetWidth,
+          height: caption.offsetHeight,
+          below: commit.below || commit.branch === "athlete",
+          priority:
+            commit.tag === "origin" ? 10 : commit.branch === "life" ? 8 : 5,
+        };
+      })
+      .filter(Boolean);
+    const nodes = commits.map((commit) => ({
+      x: commit.x * scaleX,
+      y: branchById(commit.branch).y * scaleY,
+    }));
+    captionLayouts.value = placeLabels(
+      items,
+      sampleRails(heartbeatNetwork.edges, scaleX, scaleY),
+      nodes,
+      graphWidth.value,
+      graphHeight.value,
+    );
   });
 }
 watch([graphWidth, graphHeight], () => nextTick(scheduleLabels));
@@ -348,6 +380,7 @@ function focusCommit(commit) {
   if (!touchInput) showPreview(commit);
 }
 function showPreview(commit) {
+  if (pinned.value) return;
   reactToCommit(commit);
   clearTimeout(hoverTimer);
   hovered.value = commit.id;
@@ -367,14 +400,15 @@ function tracePreview(commit) {
   hovered.value = null;
   traceHistory(commit);
   reactToCommit(commit, true);
+  nextTick(() => scrollToCommit(commit));
 }
 function toggleCommit(commit) {
   reactToCommit(commit, true);
   if (pinned.value === commit.id) clearHistory();
   else traceHistory(commit);
   pinned.value = pinned.value === commit.id ? null : commit.id;
-  hovered.value = pinned.value;
-  nextTick(updatePreview);
+  hovered.value = null;
+  if (pinned.value) nextTick(() => scrollToCommit(commit));
 }
 function closePreview() {
   clearHistory();
@@ -569,7 +603,7 @@ onMounted(() => {
   resizeObserver.observe(viewport.value);
   resizeObserver.observe(panel.value);
   document.fonts?.ready.then(scheduleLabels);
-  document.fonts?.addEventListener('loadingdone', scheduleLabels);
+  document.fonts?.addEventListener("loadingdone", scheduleLabels);
   let seen = false;
   try {
     seen = sessionStorage.getItem(INTRO_STORAGE_KEY) === "seen";
@@ -584,7 +618,7 @@ onBeforeUnmount(() => {
   clearTimeout(personalityTimer);
   clearTimeout(mergeTimer);
   cancelAnimationFrame(labelFrame);
-  document.fonts?.removeEventListener('loadingdone', scheduleLabels);
+  document.fonts?.removeEventListener("loadingdone", scheduleLabels);
   cancelAnimationFrame(animationFrame);
   cancelAnimationFrame(previewFrame);
   clearTimeout(hoverTimer);
@@ -885,7 +919,7 @@ onBeforeUnmount(() => {
         <div
           ref="stage"
           class="graph-stage"
-          :class="{ 'is-playing': playing }"
+          :class="{ 'has-details': pinned, 'is-playing': playing }"
           @keydown.esc="closePreview"
         >
           <div class="graph-hint intro-chrome" style="--reveal-order: 2">
@@ -1022,8 +1056,23 @@ onBeforeUnmount(() => {
                   </g>
                 </g>
               </svg>
-              <svg class="caption-leaders" :viewBox="`0 0 ${graphWidth} ${graphHeight}`" preserveAspectRatio="none" aria-hidden="true">
-                <path v-for="commit in commits.filter(commit => commit.showLabel !== false && branchVisible(commit.branch) && commitVisible(commit))" :key="commit.id" :d="captionLayouts[commit.id]?.leader ?? ''" :stroke="branchById(commit.branch).color" />
+              <svg
+                class="caption-leaders"
+                :viewBox="`0 0 ${graphWidth} ${graphHeight}`"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  v-for="commit in commits.filter(
+                    (commit) =>
+                      commit.showLabel !== false &&
+                      branchVisible(commit.branch) &&
+                      commitVisible(commit),
+                  )"
+                  :key="commit.id"
+                  :d="captionLayouts[commit.id]?.leader ?? ''"
+                  :stroke="branchById(commit.branch).color"
+                />
               </svg>
               <div
                 v-for="commit in commits"
@@ -1048,10 +1097,14 @@ onBeforeUnmount(() => {
                   type="button"
                   class="commit-button"
                   :data-commit="commit.id"
-                  :aria-label="`${commit.title.replaceAll('\n', ' ')}. ${commit.date}. ${branchById(commit.branch).name}${commit.merges ? ', merge commit' : ''}. Open preview.`"
+                  :aria-label="`${commit.title.replaceAll('\n', ' ')}. ${commit.date}. ${branchById(commit.branch).name}${commit.merges ? ', merge commit' : ''}. Open commit details.`"
                   :aria-expanded="activeId === commit.id"
                   :aria-controls="
-                    activeId === commit.id ? 'commit-preview' : undefined
+                    activeId === commit.id
+                      ? pinned
+                        ? 'commit-details'
+                        : 'commit-preview'
+                      : undefined
                   "
                   @pointerenter="hoverCommit($event, commit)"
                   @pointerleave="leavePreview"
@@ -1136,7 +1189,11 @@ onBeforeUnmount(() => {
                     </svg>
                   </span>
                   <span class="commit-dot" aria-hidden="true"><span v-if="commit.merges" class="merge-center"></span></span>
-                  <span v-if="commit.showLabel !== false" class="commit-caption" :style="captionStyle(commit)"><span v-if="commit.id === 'hello-world'" class="birth-year">1993</span><span class="commit-title">{{
+                  <span
+                    v-if="commit.showLabel !== false"
+                    class="commit-caption"
+                    :style="captionStyle(commit)"
+                  ><span v-if="commit.id === 'hello-world'" class="birth-year">1993</span><span class="commit-title">{{
                     commit.label || commit.title
                   }}</span><span class="commit-date">{{ commit.date }}</span><span v-if="commit.tag === 'HEAD'" class="head-tag">HEAD</span><span v-else-if="commit.merges" class="merge-label">merge commit</span></span>
                 </button>
@@ -1153,10 +1210,9 @@ onBeforeUnmount(() => {
           </div>
 
           <aside
-            v-if="activeCommit"
+            v-if="activeCommit && !pinned"
             id="commit-preview"
             class="commit-preview"
-            :class="{ 'is-pinned': pinned === activeId }"
             :style="{
               left: `${previewPosition.left}px`,
               top: `${previewPosition.top}px`,
@@ -1218,15 +1274,26 @@ onBeforeUnmount(() => {
               + {{ currentBranch.name }}
             </div>
             <div class="preview-footer">
-              <span>{{
-                pinned === activeId
-                  ? "Preview pinned"
-                  : "Click the commit to pin"
-              }}</span><span v-if="activeCommit.tag === 'HEAD'" class="head-tag">HEAD</span><span v-else class="preview-event-type">{{
+              <button
+                type="button"
+                class="open-details"
+                @click="tracePreview(activeCommit)"
+              >
+                Open commit
+              </button><span v-if="activeCommit.tag === 'HEAD'" class="head-tag">HEAD</span><span v-else class="preview-event-type">{{
                 activeCommit.tag || "commit"
               }}</span>
             </div>
           </aside>
+          <CommitDetails
+            v-if="selectedCommit"
+            :commit="selectedCommit"
+            :tracing="heartTracing"
+            :language-installing="mergeReaction?.id === 'japan'"
+            @close="closePreview"
+            @trace="tracePreview(selectedCommit)"
+            @locate="scrollToCommit(selectedCommit)"
+          />
           <div
             class="reveal-progress"
             :style="{ width: `${progress * 100}%` }"

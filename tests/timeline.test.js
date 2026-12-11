@@ -292,11 +292,10 @@ test("software projects distinguish ongoing engine development, photography port
   assert.equal(commitById("vulkan-from-scratch").tag, "tutorial");
 });
 
-
 test("the final merge has enough horizontal room for distinct curves", () => {
   const head = commitById("still-becoming");
-  const finalMerges = merges.filter(merge => merge.x2 === head.x);
+  const finalMerges = merges.filter((merge) => merge.x2 === head.x);
   assert.equal(finalMerges.length, 4);
-  assert.ok(finalMerges.every(merge => head.x - merge.x1 >= 300));
+  assert.ok(finalMerges.every((merge) => head.x - merge.x1 >= 300));
   assert.ok(GRAPH_WIDTH - head.x >= 200);
 });

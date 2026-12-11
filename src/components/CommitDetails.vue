@@ -1,0 +1,394 @@
+<script setup>
+import {
+  computed,
+  nextTick,
+  onMounted,
+  onBeforeUnmount,
+  ref,
+  watch,
+} from "vue";
+import { branchById, branchQuips } from "../timeline/data.js";
+import { detailsFor } from "../timeline/details.js";
+
+const props = defineProps({
+  commit: { type: Object, required: true },
+  tracing: Boolean,
+  languageInstalling: Boolean,
+});
+const emit = defineEmits(["close", "trace", "locate"]);
+const root = ref(null);
+const mobile = ref(false);
+let mobileQuery;
+function onScreenChange() {
+  mobile.value = mobileQuery.matches;
+}
+onMounted(() => {
+  mobileQuery = window.matchMedia("(max-width: 700px)");
+  onScreenChange();
+  mobileQuery.addEventListener("change", onScreenChange);
+});
+onBeforeUnmount(() =>
+  mobileQuery?.removeEventListener("change", onScreenChange),
+);
+const content = ref(null);
+const branch = computed(() => branchById(props.commit.branch));
+const details = computed(() => detailsFor(props.commit));
+function resetContent() {
+  content.value?.scrollTo({ top: 0 });
+  nextTick(() => root.value?.focus({ preventScroll: true }));
+}
+onMounted(resetContent);
+watch(() => props.commit.id, resetContent);
+</script>
+
+<template>
+  <Teleport to="body" :disabled="!mobile">
+    <aside
+      id="commit-details"
+      ref="root"
+      class="commit-details"
+      :style="{ '--branch-color': branch.color }"
+      aria-labelledby="commit-details-title"
+      tabindex="-1"
+      @keydown.esc.stop.prevent="emit('close')"
+    >
+      <header class="details-header">
+        <span class="details-branch"><span aria-hidden="true"></span>{{ branch.name }}</span>
+        <button
+          type="button"
+          class="details-close"
+          aria-label="Close commit details"
+          @click="emit('close')"
+        >
+          ×
+        </button>
+      </header>
+      <div ref="content" :key="commit.id" class="details-content">
+        <div class="details-intro">
+          <p class="details-eyebrow">
+            {{
+              commit.tag === "HEAD" ? "CURRENT HEAD" : "A COMMIT IN MY STORY"
+            }}
+          </p>
+          <h2 id="commit-details-title" class="preview-event-name">
+            {{ commit.title.replaceAll("\n", " ") }}
+          </h2>
+          <p class="details-subject">{{ commit.subject }}</p>
+          <p class="preview-date">{{ commit.date }}</p>
+        </div>
+        <figure v-if="details.photo" class="details-photo">
+          <picture>
+            <source
+              v-if="details.photo.avifSrcset"
+              type="image/avif"
+              :srcset="details.photo.avifSrcset"
+              sizes="(max-width: 700px) calc(100vw - 42px), 396px"
+            />
+            <img
+              :src="details.photo.src"
+              :srcset="details.photo.srcset"
+              sizes="(max-width: 700px) calc(100vw - 42px), 396px"
+              :width="details.photo.width"
+              :height="details.photo.height"
+              :alt="details.photo.alt"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption>
+            {{ details.photo.caption
+            }}<a :href="details.photo.full" target="_blank" rel="noopener">Open photo</a>
+          </figcaption>
+        </figure>
+        <div class="details-story">
+          <p class="preview-summary">{{ commit.summary }}</p>
+          <dl v-if="details.facts.length" class="details-facts">
+            <div v-for="fact in details.facts" :key="fact.label">
+              <dt>{{ fact.label }}</dt>
+              <dd>{{ fact.value }}</dd>
+            </div>
+          </dl>
+          <div v-if="commit.merges" class="details-merge">
+            <span class="details-section-label">CONNECTED BRANCHES</span>
+            <span
+              v-for="id in commit.merges"
+              :key="id"
+              class="details-branch-chip"
+              :style="{ '--chip-color': branchById(id).color }"
+            >{{ branchById(id).name }}</span>
+          </div>
+          <p v-if="commit.id === 'japan'" class="language-pack" role="status">
+            {{
+              languageInstalling
+                ? "Installing language pack: 日本語…"
+                : "Language pack ready: 日本語"
+            }}
+          </p>
+          <p class="details-quip">// {{ branchQuips[commit.branch] }}</p>
+        </div>
+      </div>
+      <footer class="details-actions">
+        <button type="button" @click="emit('locate')">Locate on graph</button>
+        <button type="button" @click="emit('trace')">
+          {{ tracing ? "Tracing parents…" : "Trace history" }}
+        </button>
+      </footer>
+    </aside>
+  </Teleport>
+</template>
+
+<style scoped>
+.commit-details {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 8;
+  width: min(440px, 46%);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #15191f;
+  border-left: 1px solid #3c4653;
+  box-shadow: -20px 0 60px #0005;
+  outline: none;
+  isolation: isolate;
+}
+.commit-details::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(transparent, var(--branch-color), transparent);
+  transform-origin: center;
+  animation: details-trace 450ms ease-out both;
+}
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border-bottom: 1px solid #ffffff0d;
+}
+.details-branch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--branch-color);
+  font: 12px var(--mono);
+}
+.details-branch > span {
+  width: 13px;
+  height: 2px;
+  background: currentColor;
+}
+.details-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ffffff17;
+  border-radius: 5px;
+  background: transparent;
+  color: #b7c1ce;
+  font-size: 24px;
+}
+.details-close:hover {
+  background: #ffffff0a;
+  color: white;
+}
+.details-content {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  flex: 1;
+  min-height: 0;
+  animation: details-copy 300ms 80ms ease-out both;
+}
+.details-intro {
+  padding: 24px 22px 18px;
+}
+.details-eyebrow,
+.details-section-label {
+  font: 10px var(--mono);
+  letter-spacing: 1.5px;
+  color: #8c98a7;
+}
+.details-eyebrow {
+  margin: 0 0 10px;
+}
+.commit-details h2 {
+  font-size: 27px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+  line-height: 1.25;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+  color: #edf0f5;
+}
+.details-subject {
+  margin: 0 0 12px;
+  color: var(--branch-color);
+  font: 12px/1.7 var(--mono);
+  overflow-wrap: anywhere;
+}
+.commit-details .preview-date {
+  font-size: 12px;
+  margin: 0;
+  color: #a7b0be;
+}
+.details-photo {
+  margin: 0 22px 22px;
+}
+.details-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 48vh;
+  object-fit: contain;
+  background: #0e1115;
+  border-radius: 6px;
+}
+.details-photo figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+  color: #8d99a9;
+  font-size: 12px;
+}
+.details-photo a {
+  color: #bac6d4;
+  text-decoration-color: #5b6673;
+  text-underline-offset: 3px;
+}
+.details-story {
+  padding: 0 22px 22px;
+}
+.commit-details .preview-summary {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0 0 24px;
+  color: #c9d0d9;
+}
+.details-facts {
+  margin: 0 0 24px;
+  border-top: 1px solid #ffffff10;
+}
+.details-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ffffff10;
+  font-size: 14px;
+}
+.details-facts dt {
+  color: #8f9cab;
+}
+.details-facts dd {
+  margin: 0;
+  color: #e0e5ec;
+  text-align: right;
+}
+.details-merge {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.details-section-label {
+  width: 100%;
+  margin-bottom: 4px;
+}
+.details-branch-chip {
+  padding: 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--chip-color), transparent 70%);
+  border-radius: 4px;
+  color: var(--chip-color);
+  font: 12px var(--mono);
+}
+.details-quip {
+  color: #8d9b8f;
+  font: 12px/1.8 var(--mono);
+  margin: 0;
+}
+.details-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 16px 22px;
+  border-top: 1px solid #ffffff12;
+}
+.details-actions button {
+  flex: 1;
+  min-height: 38px;
+  border: 1px solid #46515f;
+  border-radius: 5px;
+  color: #d2dae4;
+  background: #1b2129;
+  font-size: 13px;
+}
+.details-actions button:hover {
+  border-color: var(--branch-color);
+  color: var(--branch-color);
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--branch-color);
+  outline-offset: 3px;
+}
+@keyframes details-trace {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes details-copy {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 700px) {
+  .commit-details {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    height: min(78dvh, 760px);
+    border: 1px solid #46515f;
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -18px 70px #0008;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .commit-details::before {
+    top: 0;
+    left: calc(50% - 24px);
+    height: 3px;
+    width: 48px;
+    border-radius: 3px;
+    background: var(--branch-color);
+  }
+  .details-header {
+    padding-top: 18px;
+  }
+  .details-photo img {
+    max-height: 40dvh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+  }
+}
+</style>
