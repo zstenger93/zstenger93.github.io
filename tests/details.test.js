@@ -11,6 +11,7 @@ test("all commits have details, while photos belong only to commits with supplie
     "ironman-leipzig",
     "ironman-thun",
     "nature-resort",
+    "workshop-open",
   ]);
   for (const commit of commits) {
     const details = detailsFor(commit);

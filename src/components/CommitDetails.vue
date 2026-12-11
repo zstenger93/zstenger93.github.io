@@ -130,7 +130,11 @@ watch(() => props.commit.id, resetContent);
             @focus="$event.target.select()"
           />
         </div>
-        <figure v-if="details.photo" class="details-photo">
+        <figure
+          v-if="details.photo"
+          class="details-photo"
+          :class="{ 'photo-cutout': details.photo.transparent }"
+        >
           <picture>
             <source
               v-if="details.photo.avifSrcset"
@@ -385,6 +389,10 @@ watch(() => props.commit.id, resetContent);
   object-fit: contain;
   background: #0e1115;
   border-radius: 6px;
+}
+.details-photo.photo-cutout img {
+  background: transparent;
+  border-radius: 0;
 }
 .details-photo figcaption {
   display: flex;

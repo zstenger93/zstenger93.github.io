@@ -1,6 +1,19 @@
 // Race photos are refreshed by scripts/prepare-race-photos.mjs. Other entries are maintained here.
 // Photos load only inside an opened detail panel.
 export const commitPhotos = {
+  "workshop-open": {
+    src: "/images/workshop/inlaid-cabinet-480.webp",
+    srcset:
+      "/images/workshop/inlaid-cabinet-480.webp 480w, /images/workshop/inlaid-cabinet-960.webp 960w, /images/workshop/inlaid-cabinet-1440.webp 1440w",
+    avifSrcset:
+      "/images/workshop/inlaid-cabinet-480.avif 480w, /images/workshop/inlaid-cabinet-960.avif 960w, /images/workshop/inlaid-cabinet-1440.avif 1440w",
+    full: "/images/workshop/inlaid-cabinet-edited.png",
+    width: 1586,
+    height: 992,
+    transparent: true,
+    alt: "A handmade wooden cabinet with bookmatched veneer, decorative marquetry, two doors and four central drawers.",
+    caption: "From my own workshop · AI-assisted restoration",
+  },
   "nature-resort": {
     src: "/images/hospitality/nature-resort-night-sky-480.webp",
     srcset:

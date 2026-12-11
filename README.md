@@ -47,6 +47,9 @@ The three supplied race photos have responsive AVIF and WebP variants at 480, 96
 
 Nature Resort Group includes the selected AI-assisted night-sky edit. Its responsive AVIF/WebP variants are 480, 960 and 1121 pixels wide and load only when the commit opens. The caption identifies the edit; Open photo accesses the saved PNG with its original provenance metadata intact. Regenerating race photos preserves manually added entries on other commits.
 
+“A workshop of my own” includes the restored inlaid cabinet cutout. The edit brief was to remove the room background, reduce noise and improve wood detail while retaining the cabinet's visible design. It was created using the built-in image editor, with edge cleanup and transparent exports at 480, 960 and 1440 pixels; Open photo accesses the full transparent PNG. The card identifies the AI-assisted restoration and displays the cutout directly against its own background.
+
+
 
 Commit selections use shareable `?commit=<id>` URLs without server routes. Opening or closing a panel updates browser history; Back/Forward restores the previous selection. A direct link or refresh opens the matching commit immediately and skips the introduction. Hover previews do not write history. Share commit in the panel header uses the Clipboard API where available and offers a selected text field on local HTTP phone previews. Unknown IDs fall back to the normal graph. Previous/next includes quiet commits, updates the permalink, and centres the selected event. Navigation stops at the branch endpoints. Selecting an event traces its ancestry (a static highlight with reduced motion).
 
