@@ -83,7 +83,8 @@ const portrait = {
               <span class="about-diff-sign" aria-hidden="true">+</span>
               <p>
                 This graph connects those chapters. Each commit is a moment;
-                each branch is a part of the story.
+                each branch is a part of the story, and probably a reason for
+                the funeral slideshow editor to charge overtime.
               </p>
             </div>
           </div>

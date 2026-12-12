@@ -150,7 +150,7 @@ export const commits = [
     label: "git pushed to\nthe life branch",
     subject: "git pushed to the life branch",
     summary:
-      "Hello, world. Born in Hungary. Thankfully missed the Friday afternoon push by a few hours.",
+      "My very first 'Hello, world'. Born in Hungary on a beautiful Saturday. Thankfully missed the Friday afternoon push by a few hours. Since then, every year I become a little harder to explain on a single-page CV.",
     tag: "origin",
     below: true,
   },
@@ -417,7 +417,7 @@ export const commits = [
     showLabel: false,
     subject: "work: finish my hospitality chapter in Japan",
     summary:
-      "Finishing work at The Evergreen Hostel in August 2021, and moved to Tokyo.",
+      "Moved to Tokyo for a few weeks, to explore the city by foot for a few weeks.",
   },
   {
     id: "living-in-tokyo",
@@ -584,7 +584,7 @@ export const commits = [
     title: "An athletic chapter begins",
     subject: "git switch -c amateur-athlete",
     summary:
-      "The amateur-athlete branch starts here on life, before my first marathon in May 2025.",
+      "The most unexpected happened, which I realized only by chance. My asthma symptoms have disappeared over the last winter, and I could run without any issues. So what any reasonable person would do, I signed up for a marathon. \\_0_/",
     tag: "branch point",
     forks: ["athlete"],
     showLabel: false,
@@ -741,7 +741,7 @@ export const commits = [
     title: "Heartbeat Ultra",
     subject: "feat: keep-alive, keep-running",
     summary:
-      "117 km is a long enough distance to question your sanity and your life choices a few times. ",
+      "117 km is a long enough distance to question your sanity and your life choices a few times and my comfort zone also filed a missing-person report.",
     tag: "ultra",
   },
   {
@@ -802,7 +802,7 @@ export const commits = [
     label: "age++;\nwisdom still compiling…",
     subject: "chore: increment age, compile wisdom",
     summary:
-      "Craft, code, photography, and endurance. Different branches of the same ongoing story.",
+      "Some people leave a legacy. I’m building furniture, writing code, and giving the funeral slideshow editor reasons to charge overtime.",
     tag: "HEAD",
     merges: ["athlete", "photography", "travel", "software", "disenginerate"],
   },
