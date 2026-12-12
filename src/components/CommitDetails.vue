@@ -9,10 +9,7 @@ import {
 } from "vue";
 import { commits, branchById, branchQuips } from "../timeline/data.js";
 import TechnologyBadges from "./TechnologyBadges.vue";
-import {
-  technologiesFor,
-  sectionTechnologies,
-} from "../timeline/technologies.js";
+import { technologiesFor } from "../timeline/technologies.js";
 import { detailsFor } from "../timeline/details.js";
 
 const props = defineProps({
@@ -21,6 +18,7 @@ const props = defineProps({
   languageInstalling: Boolean,
 });
 const emit = defineEmits(["close", "navigate"]);
+const technologies = computed(() => technologiesFor(props.commit));
 const root = ref(null);
 const copyNotice = ref("");
 const manualCopy = ref(false);
@@ -119,7 +117,7 @@ watch(() => props.commit.id, resetContent);
           </h2>
           <p class="details-subject">{{ commit.subject }}</p>
           <p class="preview-date">{{ commit.date }}</p>
-          <TechnologyBadges :items="technologiesFor(commit)" />
+          <TechnologyBadges :items="technologies" />
           <p v-if="copyNotice" class="details-share-notice" role="status">
             {{ copyNotice }}
           </p>
@@ -205,11 +203,7 @@ watch(() => props.commit.id, resetContent);
                   section.date
                 }}</small>
               </summary>
-              <TechnologyBadges
-                v-if="['software', 'disenginerate'].includes(commit.branch)"
-                :items="sectionTechnologies(section)"
-              />
-              <p v-else-if="section.tools" class="story-tools">
+              <p v-if="section.tools && !technologies.length" class="story-tools">
                 {{ section.tools }}
               </p>
               <ul>

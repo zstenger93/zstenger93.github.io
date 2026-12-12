@@ -24,28 +24,54 @@ export const commitPhotos = {
     alt: "The Milky Way above trees and an ivy-covered building beneath a star-filled night sky.",
     caption: "Night sky",
   },
-  "ironman-leipzig": {
-    src: "/images/races/leipzig-480.webp",
-    srcset:
-      "/images/races/leipzig-480.webp 480w, /images/races/leipzig-960.webp 960w, /images/races/leipzig-1440.webp 1440w",
-    avifSrcset:
-      "/images/races/leipzig-480.avif 480w, /images/races/leipzig-960.avif 960w, /images/races/leipzig-1440.avif 1440w",
-    width: 4000,
-    height: 2666,
-    alt: "Zsolt running through the illuminated Ironman 70.3 Leipzig finish line.",
-    caption: "Ironman 70.3 Leipzig · August 2026",
-  },
-  "ironman-thun": {
-    src: "/images/races/thun-480.webp",
-    srcset:
-      "/images/races/thun-480.webp 480w, /images/races/thun-960.webp 960w, /images/races/thun-1440.webp 1440w",
-    avifSrcset:
-      "/images/races/thun-480.avif 480w, /images/races/thun-960.avif 960w, /images/races/thun-1440.avif 1440w",
-    width: 1922,
-    height: 3408,
-    alt: "Zsolt beside the water in Thun, holding his Ironman Switzerland finisher medal.",
-    caption: "Ironman Thun · July 2026",
-  },
+  "ironman-leipzig": [
+    {
+      src: "/images/races/leipzig-480.webp",
+      srcset:
+        "/images/races/leipzig-480.webp 480w, /images/races/leipzig-960.webp 960w, /images/races/leipzig-1440.webp 1440w",
+      avifSrcset:
+        "/images/races/leipzig-480.avif 480w, /images/races/leipzig-960.avif 960w, /images/races/leipzig-1440.avif 1440w",
+      width: 4000,
+      height: 2666,
+      alt: "Zsolt running through the illuminated Ironman 70.3 Leipzig finish line.",
+      caption: "Ironman 70.3 Leipzig · August 2026",
+    },
+    {
+      src: "/images/races/leipzig-certificate-480.webp",
+      srcset:
+        "/images/races/leipzig-certificate-480.webp 480w, /images/races/leipzig-certificate-960.webp 960w, /images/races/leipzig-certificate-1440.webp 1440w",
+      avifSrcset:
+        "/images/races/leipzig-certificate-480.avif 480w, /images/races/leipzig-certificate-960.avif 960w, /images/races/leipzig-certificate-1440.avif 1440w",
+      width: 1800,
+      height: 1390,
+      alt: "Official 2026 IRONMAN 70.3 Leipzig finisher certificate for Zsolt Stenger, showing swim, bike and run splits, rankings and total time.",
+      caption: "IRONMAN 70.3 Leipzig · Finisher certificate",
+    },
+  ],
+  "ironman-thun": [
+    {
+      src: "/images/races/thun-480.webp",
+      srcset:
+        "/images/races/thun-480.webp 480w, /images/races/thun-960.webp 960w, /images/races/thun-1440.webp 1440w",
+      avifSrcset:
+        "/images/races/thun-480.avif 480w, /images/races/thun-960.avif 960w, /images/races/thun-1440.avif 1440w",
+      width: 1922,
+      height: 3408,
+      alt: "Zsolt beside the water in Thun, holding his Ironman Switzerland finisher medal.",
+      caption: "Ironman Thun · July 2026",
+    },
+    {
+      src: "/images/races/thun-certificate-480.webp",
+      srcset:
+        "/images/races/thun-certificate-480.webp 480w, /images/races/thun-certificate-960.webp 960w, /images/races/thun-certificate-1440.webp 1440w",
+      avifSrcset:
+        "/images/races/thun-certificate-480.avif 480w, /images/races/thun-certificate-960.avif 960w, /images/races/thun-certificate-1440.avif 1440w",
+      width: 1800,
+      height: 1390,
+      alt: "Official 2026 IRONMAN Switzerland Thun finisher certificate for Zsolt Stenger, showing swim, bike and run splits, rankings and total time.",
+      caption: "IRONMAN Switzerland Thun · Finisher certificate",
+    },
+  ],
   "heartbeat-ultra": {
     src: "/images/races/heartbeat-480.webp",
     srcset:
