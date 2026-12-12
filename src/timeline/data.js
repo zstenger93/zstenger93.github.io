@@ -171,7 +171,7 @@ export const commits = [
     title: "First profession",
     subject: "learn: qualify as a building carpenter",
     summary:
-      "Qualifying as a building carpenter in 2012, after learning to make doors, windows and structural elements. The training develops both practical woodworking skills and an appreciation for precise, quality work.",
+      "Graduating as a building carpenter in 2012. The training develops both practical woodworking skills and an appreciation for precise, quality work.",
     tag: "qualification",
   },
   {
@@ -183,7 +183,7 @@ export const commits = [
     title: "National competition",
     subject: "craft: a national podium",
     summary:
-      "Building a small custom window and a two-step chair with a backrest as a team. The competition brings together precise woodworking and teamwork, and we take home third place.",
+      "Building a small custom window and a two-step chair with a backrest as a team. The competition brings together precise woodworking, teamwork, and the pressure of time, and we take home third place.",
     tag: "milestone",
     below: true,
   },
@@ -208,7 +208,7 @@ export const commits = [
     title: "High School",
     subject: "learn: begin high school",
     summary:
-      "Continuing my education at high school from 2013 to 2015, after completing my two professions. During this period I develop my English to a conversational level.",
+      "Continuing my education at high school from 2013 to 2015, after completing my two professions.",
   },
   {
     id: "high-school-graduation",
@@ -246,7 +246,7 @@ export const commits = [
     title: "Burján Bútor",
     subject: "work: Burján Bútor",
     summary:
-      "Working as a cabinetmaker at Burján Bútor, building furniture from panels, especially kitchens. Alongside the practical woodworking, I gain experience working with customers.",
+      "Working as a cabinetmaker at Burján Bútor, building customfurniture, especially kitchens. Alongside the practical woodworking, I gain experience working with customers.",
     below: true,
   },
   {
@@ -502,7 +502,7 @@ export const commits = [
     title: "Schwarz IT",
     subject: "work: join Schwarz IT",
     summary:
-      "Starting with conversational AI, monitoring and logging during my internship, then developing dashboards and endpoints around MongoDB data from chat and voice agents. The work supports international teams and the business departments of Lidl and Kaufland, using Grafana and Next.js and maintaining the tools we create.",
+      "Starting with conversational AI, monitoring and logging during my internship, then developing dashboards and API endpoints around MongoDB data from chat and voice agents. The work supports internal & international teams and the business departments of Lidl and Kaufland, using Grafana and Next.js and maintaining the tools we create.",
     below: true,
   },
   {
