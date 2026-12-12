@@ -259,7 +259,7 @@ export const commitPhotos = {
     alt: "Zsolt resting on the grass in his cycling jersey with a finisher medal after the Trollinger Half Marathon.",
     caption: "Trollinger Half Marathon",
   },
-  "travel-france-2026": {
+  "travel-france": {
     src: "/images/travel/france-eiffel-night-480.webp",
     srcset:
       "/images/travel/france-eiffel-night-480.webp 480w, /images/travel/france-eiffel-night-960.webp 960w, /images/travel/france-eiffel-night-1440.webp 1440w",

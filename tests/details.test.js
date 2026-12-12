@@ -27,7 +27,7 @@ test("all commits have details, while photos belong only to commits with supplie
     "peace-house",
     "return-from-japan",
     "rome-marathon",
-    "travel-france-2026",
+    "travel-france",
     "travel-norway",
     "travel-portugal",
     "travel-slovenia",
