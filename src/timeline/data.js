@@ -498,7 +498,7 @@ export const commits = [
   {
     id: "porsche-hackathon",
     branch: "software",
-    x: 4060,
+    x: 4160,
     year: 2023,
     date: "Sept 2023",
     title: "Porsche Hackathon",
@@ -512,7 +512,7 @@ export const commits = [
   {
     id: "audi-kreathon",
     branch: "software",
-    x: 4190,
+    x: 4240,
     year: 2023,
     date: "Oct 2023",
     title: "Audi RealLabor Kreathon",
@@ -541,7 +541,7 @@ export const commits = [
   {
     id: "schwarz-it",
     branch: "software",
-    x: 4330,
+    x: 4430,
     year: 2024,
     date: "June 2024 – June 2025",
     title: "Schwarz IT",
@@ -557,13 +557,12 @@ export const commits = [
     year: 2024,
     date: "Dec 2024",
     title: "Disenginerate branches out",
-    label: "Personal project",
     subject: "git switch -c disenginerate",
     summary:
       "Beginning Disenginerate in December 2024: a custom 3D game engine in C++ and Vulkan.",
     tag: "branch point",
     forks: ["disenginerate"],
-    below: true,
+    showLabel: false,
   },
   {
     id: "vulkan-engine",
