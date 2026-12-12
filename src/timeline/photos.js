@@ -191,4 +191,138 @@ export const commitPhotos = {
     alt: "A train track photographed from a moving train with motion blur during the journey home.",
     caption: "Return from Japan",
   },
+  cabinetmaking: {
+    src: "/images/workshop/cabinetmaking-marquetry-480.webp",
+    srcset:
+      "/images/workshop/cabinetmaking-marquetry-480.webp 480w, /images/workshop/cabinetmaking-marquetry-960.webp 960w",
+    avifSrcset:
+      "/images/workshop/cabinetmaking-marquetry-480.avif 480w, /images/workshop/cabinetmaking-marquetry-960.avif 960w",
+    width: 960,
+    height: 720,
+    alt: "A wooden portrait inlay on a workshop bench surrounded by chisels and woodworking tools.",
+    caption: "Second profession",
+  },
+  "kraichgau-5150": [
+    {
+      src: "/images/races/kraichgau-results-480.webp",
+      srcset:
+        "/images/races/kraichgau-results-480.webp 480w, /images/races/kraichgau-results-960.webp 960w, /images/races/kraichgau-results-1220.webp 1220w",
+      avifSrcset:
+        "/images/races/kraichgau-results-480.avif 480w, /images/races/kraichgau-results-960.avif 960w, /images/races/kraichgau-results-1220.avif 1220w",
+      width: 1220,
+      height: 1580,
+      alt: "A personalized Ironman Kraichgau results graphic over a photograph of swimmers in open water.",
+      caption: "Kraichgau · Race results",
+    },
+    {
+      src: "/images/races/kraichgau-medal-480.webp",
+      srcset:
+        "/images/races/kraichgau-medal-480.webp 480w, /images/races/kraichgau-medal-960.webp 960w, /images/races/kraichgau-medal-1440.webp 1440w",
+      avifSrcset:
+        "/images/races/kraichgau-medal-480.avif 480w, /images/races/kraichgau-medal-960.avif 960w, /images/races/kraichgau-medal-1440.avif 1440w",
+      width: 3024,
+      height: 4032,
+      alt: "Zsolt taking a selfie outdoors after the Kraichgau race, wearing his finisher medal and cycling jersey.",
+      caption: "Kraichgau · After the finish",
+    },
+  ],
+  "budapest-marathon": {
+    src: "/images/races/budapest-medal-480.webp",
+    srcset:
+      "/images/races/budapest-medal-480.webp 480w, /images/races/budapest-medal-960.webp 960w, /images/races/budapest-medal-1440.webp 1440w",
+    avifSrcset:
+      "/images/races/budapest-medal-480.avif 480w, /images/races/budapest-medal-960.avif 960w, /images/races/budapest-medal-1440.avif 1440w",
+    width: 5402,
+    height: 7778,
+    alt: "A Budapest Marathon finisher medal with a green ribbon resting on the commemorative race shirt.",
+    caption: "Budapest Marathon",
+  },
+  "trollinger-marathon": {
+    src: "/images/races/trollinger-marathon-480.webp",
+    srcset:
+      "/images/races/trollinger-marathon-480.webp 480w, /images/races/trollinger-marathon-960.webp 960w, /images/races/trollinger-marathon-1440.webp 1440w",
+    avifSrcset:
+      "/images/races/trollinger-marathon-480.avif 480w, /images/races/trollinger-marathon-960.avif 960w, /images/races/trollinger-marathon-1440.avif 1440w",
+    width: 2947,
+    height: 5236,
+    alt: "Zsolt wearing his race bib and finisher medal on a bridge above the river after the Trollinger Marathon.",
+    caption: "Trollinger Marathon",
+  },
+  "trollinger-half": {
+    src: "/images/races/trollinger-half-480.webp",
+    srcset:
+      "/images/races/trollinger-half-480.webp 480w, /images/races/trollinger-half-960.webp 960w, /images/races/trollinger-half-1440.webp 1440w",
+    avifSrcset:
+      "/images/races/trollinger-half-480.avif 480w, /images/races/trollinger-half-960.avif 960w, /images/races/trollinger-half-1440.avif 1440w",
+    width: 6048,
+    height: 8064,
+    alt: "Zsolt resting on the grass in his cycling jersey with a finisher medal after the Trollinger Half Marathon.",
+    caption: "Trollinger Half Marathon",
+  },
+  "travel-france-2026": {
+    src: "/images/travel/france-eiffel-night-480.webp",
+    srcset:
+      "/images/travel/france-eiffel-night-480.webp 480w, /images/travel/france-eiffel-night-960.webp 960w, /images/travel/france-eiffel-night-1440.webp 1440w",
+    avifSrcset:
+      "/images/travel/france-eiffel-night-480.avif 480w, /images/travel/france-eiffel-night-960.avif 960w, /images/travel/france-eiffel-night-1440.avif 1440w",
+    width: 2235,
+    height: 3974,
+    alt: "The illuminated Eiffel Tower at night reflected in a long puddle beneath a cloudy sky in Paris.",
+    caption: "France",
+  },
+  "ironman-erkner": {
+    src: "/images/races/erkner-results-480.webp",
+    srcset:
+      "/images/races/erkner-results-480.webp 480w, /images/races/erkner-results-960.webp 960w, /images/races/erkner-results-1117.webp 1117w",
+    avifSrcset:
+      "/images/races/erkner-results-480.avif 480w, /images/races/erkner-results-960.avif 960w, /images/races/erkner-results-1117.avif 1117w",
+    width: 1117,
+    height: 1538,
+    alt: "A personalized Ironman 70.3 Erkner results graphic over a photograph of swimmers entering the water.",
+    caption: "Ironman 70.3 Erkner",
+  },
+  "rome-marathon": {
+    src: "/images/races/rome-marathon-480.webp",
+    srcset:
+      "/images/races/rome-marathon-480.webp 480w, /images/races/rome-marathon-960.webp 960w, /images/races/rome-marathon-1440.webp 1440w",
+    avifSrcset:
+      "/images/races/rome-marathon-480.avif 480w, /images/races/rome-marathon-960.avif 960w, /images/races/rome-marathon-1440.avif 1440w",
+    width: 2666,
+    height: 4000,
+    alt: "Zsolt running the Rome Marathon among other participants, wearing sunglasses and a hydration vest.",
+    caption: "Rome Marathon",
+  },
+  "travel-portugal": {
+    src: "/images/travel/portugal-gardens-480.webp",
+    srcset:
+      "/images/travel/portugal-gardens-480.webp 480w, /images/travel/portugal-gardens-960.webp 960w, /images/travel/portugal-gardens-1440.webp 1440w",
+    avifSrcset:
+      "/images/travel/portugal-gardens-480.avif 480w, /images/travel/portugal-gardens-960.avif 960w, /images/travel/portugal-gardens-1440.avif 1440w",
+    width: 5021,
+    height: 7901,
+    alt: "Zsolt sitting on a stone balustrade overlooking formal gardens and a coastal city beneath a sunset sky.",
+    caption: "Portugal",
+  },
+  "hockenheim-secret": {
+    src: "/images/races/hockenheim-secret-480.webp",
+    srcset:
+      "/images/races/hockenheim-secret-480.webp 480w, /images/races/hockenheim-secret-960.webp 960w, /images/races/hockenheim-secret-1067.webp 1067w",
+    avifSrcset:
+      "/images/races/hockenheim-secret-480.avif 480w, /images/races/hockenheim-secret-960.avif 960w, /images/races/hockenheim-secret-1067.avif 1067w",
+    width: 1067,
+    height: 1600,
+    alt: "Zsolt running on the Hockenheimring track in a yellow shirt beneath a dramatic blue evening sky.",
+    caption: "Hockenheimring · HOKA Secret Event",
+  },
+  gaffenberglauf: {
+    src: "/images/races/gaffenberglauf-480.webp",
+    srcset:
+      "/images/races/gaffenberglauf-480.webp 480w, /images/races/gaffenberglauf-960.webp 960w, /images/races/gaffenberglauf-1440.webp 1440w",
+    avifSrcset:
+      "/images/races/gaffenberglauf-480.avif 480w, /images/races/gaffenberglauf-960.avif 960w, /images/races/gaffenberglauf-1440.avif 1440w",
+    width: 3024,
+    height: 4032,
+    alt: "Zsolt wearing running gear and a face covering in a blue Strava graphic showing the route, distance and elevation.",
+    caption: "Gaffenberglauf",
+  },
 };
