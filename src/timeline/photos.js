@@ -145,7 +145,7 @@ export const commitPhotos = {
     alt: "Zsolt wearing a pilot’s cap and standing beside a small aircraft on an airfield.",
     caption: "The English Club",
   },
-  hackathons: [
+  "audi-kreathon": [
     {
       src: "/images/software/hackathon-presentation-480.webp",
       srcset:
@@ -168,18 +168,18 @@ export const commitPhotos = {
       alt: "Zsolt holding an open laptop among warehouse shelves while working on a logistics prototype.",
       caption: "Building a logistics prototype",
     },
-    {
-      src: "/images/software/hackathon-leanspace-team-480.webp",
-      srcset:
-        "/images/software/hackathon-leanspace-team-480.webp 480w, /images/software/hackathon-leanspace-team-960.webp 960w, /images/software/hackathon-leanspace-team-1440.webp 1440w",
-      avifSrcset:
-        "/images/software/hackathon-leanspace-team-480.avif 480w, /images/software/hackathon-leanspace-team-960.avif 960w, /images/software/hackathon-leanspace-team-1440.avif 1440w",
-      width: 5712,
-      height: 4284,
-      alt: "Zsolt and the hackathon team posing beside a Leanspace banner after working together.",
-      caption: "Leanspace hackathon",
-    },
   ],
+  "leanspace-hackathon": {
+    src: "/images/software/hackathon-leanspace-team-480.webp",
+    srcset:
+      "/images/software/hackathon-leanspace-team-480.webp 480w, /images/software/hackathon-leanspace-team-960.webp 960w, /images/software/hackathon-leanspace-team-1440.webp 1440w",
+    avifSrcset:
+      "/images/software/hackathon-leanspace-team-480.avif 480w, /images/software/hackathon-leanspace-team-960.avif 960w, /images/software/hackathon-leanspace-team-1440.avif 1440w",
+    width: 5712,
+    height: 4284,
+    alt: "Zsolt and the hackathon team posing beside a Leanspace banner after working together.",
+    caption: "Leanspace hackathon",
+  },
   "return-from-japan": {
     src: "/images/travel/return-from-japan-terminal-480.webp",
     srcset:

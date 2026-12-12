@@ -39,7 +39,7 @@ export function sectionTechnologies(section) {
   return (section.tools ?? "").split(" · ").filter(Boolean);
 }
 export function technologiesFor(commit) {
-  if (commit.branch !== "software") return [];
+  if (!["software", "disenginerate"].includes(commit.branch)) return [];
   return [
     ...new Set([
       ...(projectStacks[commit.id] ?? []),

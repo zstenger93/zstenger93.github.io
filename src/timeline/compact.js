@@ -34,12 +34,11 @@ export function compactLayout(
     headers.push(header);
     top += 42;
     for (const commit of group) {
-      const minimumHeight =
-        commit.branch === "software" && technologiesFor(commit).length
-          ? 116
-          : commit.showLabel === false
-            ? 70
-            : 92;
+      const minimumHeight = technologiesFor(commit).length
+        ? 116
+        : commit.showLabel === false
+          ? 70
+          : 92;
       const height = Math.max(minimumHeight, measuredHeights[commit.id] ?? 0);
       const y = folded ? header.top + 21 : top + height / 2;
       points.set(network.commitNodes.get(commit.id), {

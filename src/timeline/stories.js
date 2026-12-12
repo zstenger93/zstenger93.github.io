@@ -53,7 +53,7 @@ export const stories = {
       ],
     },
   ],
-  hackathons: [
+  "porsche-hackathon": [
     {
       title: "Porsche Hackathon",
       date: "September 2023",
@@ -65,6 +65,8 @@ export const stories = {
         "Finding correlations, visualizing them with graphs, and presenting our findings to the topic owners.",
       ],
     },
+  ],
+  "audi-kreathon": [
     {
       title: "Audi RealLabor Kreathon",
       date: "October 2023",
@@ -77,6 +79,8 @@ export const stories = {
         "Presenting a working prototype that the logistics department liked, and receiving third place in the theoretical topic.",
       ],
     },
+  ],
+  "leanspace-hackathon": [
     {
       title: "Leanspace Space Hackathon",
       date: "November 2023",

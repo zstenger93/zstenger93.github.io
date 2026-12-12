@@ -77,13 +77,24 @@ test("compact selection supports shared details, Back/Forward, year jumps, filte
   await page
     .getByLabel("Filter branches", { exact: true })
     .selectOption("software");
-  await expect(log.locator(".log-row")).toHaveCount(8);
+  await expect(log.locator(".log-row")).toHaveCount(10);
   await expect(log.locator(".technology-badges").first()).toContainText("C++");
+  await page
+    .getByLabel("Filter branches", { exact: true })
+    .selectOption("disenginerate");
+  await expect(log.locator(".log-row")).toHaveCount(1);
+  await expect(log.locator(".technology-badges").first()).toContainText(
+    "Vulkan",
+  );
   await log.locator('[data-log-commit="vulkan-engine"]').click();
   await expect(page.locator("#commit-details .preview-event-name")).toHaveText(
     "Disenginerate",
   );
   await page.getByRole("button", { name: "Close commit details" }).click();
+  await page
+    .getByLabel("Filter branches", { exact: true })
+    .selectOption("software");
+  await log.locator('[data-log-commit="disenginerate-start"]').focus();
   await page.keyboard.press("ArrowDown");
   await expect(log.locator('[data-log-commit="schwarz-it"]')).toBeFocused();
 });

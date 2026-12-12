@@ -185,6 +185,9 @@ watch(() => props.commit.id, resetContent);
           <figcaption>{{ photo.caption }}</figcaption>
         </figure>
         <div class="details-story">
+          <p v-if="commit.introduction" class="story-tools">
+            {{ commit.introduction }}
+          </p>
           <p class="preview-summary">{{ commit.summary }}</p>
           <section
             v-if="details.sections.length"
@@ -203,7 +206,7 @@ watch(() => props.commit.id, resetContent);
                 }}</small>
               </summary>
               <TechnologyBadges
-                v-if="commit.branch === 'software'"
+                v-if="['software', 'disenginerate'].includes(commit.branch)"
                 :items="sectionTechnologies(section)"
               />
               <p v-else-if="section.tools" class="story-tools">

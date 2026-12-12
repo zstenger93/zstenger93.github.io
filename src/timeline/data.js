@@ -103,6 +103,21 @@ export const branches = [
     start: 3800,
     segments: [{ start: 3800, join: 3900, end: 6340, parent: "life" }],
   },
+  {
+    id: "disenginerate",
+    name: "disenginerate",
+    color: "#d9aa79",
+    y: 1020,
+    start: 4410,
+    segments: [
+      {
+        start: 4410,
+        join: 4540,
+        end: 6340,
+        parent: "software",
+      },
+    ],
+  },
 ];
 
 export const years = [
@@ -118,8 +133,8 @@ export const years = [
   { year: 2020, x: 2300 },
   { year: 2021, x: 3340 },
   { year: 2022, x: 3670 },
-  { year: 2023, x: 4120 },
-  { year: 2024, x: 4280 },
+  { year: 2023, x: 4010 },
+  { year: 2024, x: 4310 },
   { year: 2025, x: 4660 },
   { year: 2026, x: 5420 },
 ];
@@ -306,8 +321,7 @@ export const commits = [
     date: "Feb 2020",
     title: "Break",
     subject: "craft: close this workshop chapter",
-    summary:
-      "Taking a break from woodworking, for the period I live in Japan.",
+    summary: "Taking a break from woodworking, for the period I live in Japan.",
     below: true,
   },
   {
@@ -465,8 +479,7 @@ export const commits = [
     date: "Oct 2022",
     title: "Move to Germany",
     subject: "git rebase --onto Germany",
-    summary:
-      "Moving to Germany to pursue a new path, something different.",
+    summary: "Moving to Germany to pursue a new path, something different.",
     tag: "merge",
     merges: ["workshop"],
   },
@@ -483,15 +496,47 @@ export const commits = [
     below: true,
   },
   {
-    id: "hackathons",
+    id: "porsche-hackathon",
     branch: "software",
-    x: 4120,
+    x: 4020,
     year: 2023,
-    date: "Sept–Nov 2023",
-    title: "Build. Collaborate.\nRepeat.",
-    subject: "dev: a season of hackathons",
+    date: "Sept 2023",
+    title: "Porsche Hackathon",
+    label: "Porsche",
+    subject: "feat: find signals in a billion rows",
     summary:
-      "Porsche data analysis.\nA logistics software prototype built at Audi to simplify the workflow of the logistics workers whom did most of the work by hand.\nBuilt for & with Leanspace a working satellite-control application for capturing real-time images of specific targets from space by controlling a satellite constellation.\nLearning new domains through team projects.",
+      "Porsche data analysis. Working with over one billion rows of Taycan data to find correlations and present our findings.",
+    introduction:
+      "Build. Collaborate. Repeat. Learning new domains through team projects.",
+  },
+  {
+    id: "audi-kreathon",
+    branch: "software",
+    x: 4150,
+    year: 2023,
+    date: "Oct 2023",
+    title: "Audi RealLabor Kreathon",
+    label: "Audi",
+    subject: "fix: logistics still running on manual",
+    summary:
+      "A logistics software prototype built at Audi to simplify the workflow of the logistics workers whom did most of the work by hand.",
+    below: true,
+    introduction:
+      "Build. Collaborate. Repeat. Learning new domains through team projects.",
+  },
+  {
+    id: "leanspace-hackathon",
+    branch: "software",
+    x: 4280,
+    year: 2023,
+    date: "Nov 2023",
+    title: "Leanspace Space Hackathon",
+    label: "Leanspace",
+    subject: "feat: deploy beyond production",
+    summary:
+      "Built for & with Leanspace a working satellite-control application for capturing real-time images of specific targets from space by controlling a satellite constellation.",
+    introduction:
+      "Build. Collaborate. Repeat. Learning new domains through team projects.",
   },
   {
     id: "schwarz-it",
@@ -506,8 +551,22 @@ export const commits = [
     below: true,
   },
   {
-    id: "vulkan-engine",
+    id: "disenginerate-start",
     branch: "software",
+    x: 4410,
+    year: 2024,
+    date: "Dec 2024",
+    title: "Disenginerate branches out",
+    subject: "git switch -c disenginerate",
+    summary:
+      "Beginning Disenginerate in December 2024: a custom 3D game engine in C++ and Vulkan.",
+    tag: "branch point",
+    forks: ["disenginerate"],
+    showLabel: false,
+  },
+  {
+    id: "vulkan-engine",
+    branch: "disenginerate",
     x: 4540,
     year: 2024,
     date: "Dec 2024 – present",
@@ -745,7 +804,7 @@ export const commits = [
     summary:
       "Craft, code, photography, and endurance. Different branches of the same ongoing story.",
     tag: "HEAD",
-    merges: ["athlete", "photography", "travel", "software"],
+    merges: ["athlete", "photography", "travel", "software", "disenginerate"],
   },
 ]
   .concat(travelCommits)
@@ -785,6 +844,7 @@ export const branchQuips = {
   hospitality: "Handling requests before I handled HTTP.",
   teaching: "My first language server supported English.",
   software: "Turning coffee into merge requests.",
+  disenginerate: "Teaching pixels to behave.",
   athlete: "Long-running process. Still responding.",
 };
 
@@ -839,6 +899,13 @@ export const merges = [
     x2: GRAPH_END,
   },
   { id: "travel-head", from: "travel", to: "life", x1: 6340, x2: GRAPH_END },
+  {
+    id: "disenginerate-head",
+    from: "disenginerate",
+    to: "life",
+    x1: 6340,
+    x2: GRAPH_END,
+  },
   {
     id: "software-head",
     from: "software",

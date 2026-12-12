@@ -31,7 +31,7 @@ test("timeline begins in 1993 and keeps distinct life, craft, school, work, and 
   assert.equal(commits[0].branch, "life");
   assert.equal(commits[0].title, "git pushed to the life branch");
   assert.equal(commits[0].subject, "git pushed to the life branch");
-  assert.equal(branches.length, 11);
+  assert.equal(branches.length, 12);
   assert.equal(new Set(branches.map(({ id }) => id)).size, branches.length);
   assert.equal(new Set(commits.map(({ id }) => id)).size, commits.length);
 });
@@ -78,10 +78,7 @@ test("corrected qualifications and Japan roles retain the supplied dates, includ
   assert.equal(commitById("peace-house").date, "Feb–Apr 2020");
   assert.equal(commitById("downtown-kyoto").date, "Mar–May 2020");
   assert.equal(commitById("english-club").date, "June–July 2020");
-  assert.equal(
-    commitById("evergreen-hostel").date,
-    "Aug 2020 – Aug 2021",
-  );
+  assert.equal(commitById("evergreen-hostel").date, "Aug 2020 – Aug 2021");
 });
 
 test("seven selected races appear in chronological order without inventing exact dates or results", () => {
@@ -280,6 +277,12 @@ test("travel preserves supplied years, repeat visits and the backpacking route w
 test("software projects distinguish ongoing engine development, photography portfolio and tutorial", () => {
   const engine = commitById("vulkan-engine");
   assert.equal(engine.title, "Disenginerate");
+  assert.equal(engine.branch, "disenginerate");
+  assert.equal(
+    branchSegments(branchById("disenginerate"))[0].parent,
+    "software",
+  );
+  assert.ok(branchById("disenginerate").y < branchById("software").y);
   assert.equal(engine.date, "Dec 2024 – present");
   assert.equal(commits.filter((c) => c.title === "Disenginerate").length, 1);
   assert.equal(commitById("wanderlustontheroad").date, "2025");
@@ -297,7 +300,7 @@ test("software projects distinguish ongoing engine development, photography port
 test("the final merge has enough horizontal room for distinct curves", () => {
   const head = commitById("still-becoming");
   const finalMerges = merges.filter((merge) => merge.x2 === head.x);
-  assert.equal(finalMerges.length, 4);
+  assert.equal(finalMerges.length, 5);
   assert.ok(finalMerges.every((merge) => head.x - merge.x1 >= 300));
   assert.ok(GRAPH_WIDTH - head.x >= 200);
 });

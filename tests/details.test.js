@@ -8,13 +8,14 @@ import { commitPhotos } from "../src/timeline/photos.js";
 test("all commits have details, while photos belong only to commits with supplied images", () => {
   assert.deepEqual(Object.keys(commitPhotos).sort(), [
     "42-heilbronn",
+    "audi-kreathon",
     "downtown-kyoto",
     "english-club",
     "evergreen-hostel",
-    "hackathons",
     "heartbeat-ultra",
     "ironman-leipzig",
     "ironman-thun",
+    "leanspace-hackathon",
     "national-competition",
     "nature-resort",
     "peace-house",
@@ -33,18 +34,19 @@ test("all commits have details, while photos belong only to commits with supplie
   }
 });
 
-test("the hackathon gallery preserves the three supplied photos in order", () => {
+test("hackathon photos stay with their matching events", () => {
   const details = detailsFor(
-    commits.find((commit) => commit.id === "hackathons"),
+    commits.find((commit) => commit.id === "audi-kreathon"),
   );
   assert.deepEqual(
     details.photos.map((photo) => photo.src.split("/").at(-1)),
-    [
-      "hackathon-presentation-480.webp",
-      "hackathon-logistics-480.webp",
-      "hackathon-leanspace-team-480.webp",
-    ],
+    ["hackathon-presentation-480.webp", "hackathon-logistics-480.webp"],
   );
+  assert.match(
+    commitPhotos["leanspace-hackathon"].src,
+    /hackathon-leanspace-team/,
+  );
+  assert.equal(commitPhotos["porsche-hackathon"], undefined);
 });
 
 test("responsive commit photo variants exist and small AVIFs remain within a compact transfer budget", () => {
@@ -87,13 +89,15 @@ test("previous portfolio stories map to real commits and preserve distinct proje
     commits.find((commit) => commit.id === "vulkan-engine"),
   );
   assert.match(engine.sections[0].tools, /SDL.*ImGui.*Assimp/);
-  assert.match(engine.sections[0].points.join(" "), /macOS and Windows/);
+  assert.match(engine.sections[0].points.join(" "), /demo/);
   assert.deepEqual(
     stories["schwarz-it"].map((section) => section.date),
     ["June–November 2024", "December 2024 – June 2025"],
   );
   assert.deepEqual(
-    stories.hackathons.map((section) => section.title),
+    ["porsche-hackathon", "audi-kreathon", "leanspace-hackathon"].flatMap(
+      (id) => stories[id].map((section) => section.title),
+    ),
     [
       "Porsche Hackathon",
       "Audi RealLabor Kreathon",

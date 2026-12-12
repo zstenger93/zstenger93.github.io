@@ -957,9 +957,7 @@ test("matching commits expose the old project and work descriptions in readable 
   await expect(panel.locator(".technology-badges").first()).toContainText(
     "SDLImGuiAssimp",
   );
-  await expect(panel.locator(".story-section")).toContainText(
-    "macOS and Windows",
-  );
+  await expect(panel.locator(".story-section")).toContainText("demo");
   await page.goto("/?commit=schwarz-it");
   await expect(panel.locator(".story-section")).toHaveCount(2);
   await expect(panel.locator(".story-section").first()).toContainText(
@@ -1162,7 +1160,7 @@ test("About shows confirmed human languages and documented stacks also appear on
   await page.getByRole("button", { name: "Close about me" }).click();
   await page
     .getByLabel("Filter branches", { exact: true })
-    .selectOption("software");
+    .selectOption("disenginerate");
   await page.locator('[data-commit="vulkan-engine"]').hover();
   await expect(
     page.locator("#commit-preview .technology-badges"),
@@ -1329,7 +1327,7 @@ test("hackathon photos browse individually, keep keyboard focus and reset on com
     if (/\/images\/software\/hackathon-/.test(request.url()))
       requested.push(request.url());
   });
-  await page.goto("/?commit=hackathons");
+  await page.goto("/?commit=audi-kreathon");
   const card = page.locator("#commit-details");
   const image = card.locator("img");
   await image.evaluate((img) => img.decode());
@@ -1344,24 +1342,20 @@ test("hackathon photos browse individually, keep keyboard focus and reset on com
   await expect(next).toBeFocused();
   await expect(image).toHaveAttribute("src", /hackathon-logistics/);
   await image.evaluate((img) => img.decode());
-  await next.click();
-  await expect(image).toHaveAttribute("src", /hackathon-leanspace-team/);
-  await image.evaluate((img) => img.decode());
   await expect(next).toBeDisabled();
-  await expect(navigation.getByRole("status")).toHaveText("3 / 3");
+  await expect(navigation.getByRole("status")).toHaveText("2 / 2");
   await previous.click();
-  await expect(image).toHaveAttribute("src", /hackathon-logistics/);
+  await expect(image).toHaveAttribute("src", /hackathon-presentation/);
   await card.getByRole("button", { name: /Previous commit/ }).click();
-  await expect(page).toHaveURL(/commit=42-heilbronn/);
+  await expect(page).toHaveURL(/commit=porsche-hackathon/);
   await expect(navigation).toHaveCount(0);
   await card.getByRole("button", { name: /Next commit/ }).click();
   await expect(image).toHaveAttribute("src", /hackathon-presentation/);
-  await expect(navigation.getByRole("status")).toHaveText("1 / 3");
+  await expect(navigation.getByRole("status")).toHaveText("1 / 2");
   await page.setViewportSize({ width: 390, height: 844 });
   await next.click();
-  await next.click();
   await image.evaluate((img) => img.decode());
-  await expect(navigation.getByRole("status")).toHaveText("3 / 3");
+  await expect(navigation.getByRole("status")).toHaveText("2 / 2");
   await expect(next).toBeInViewport();
   expect(
     await page.evaluate(

@@ -1309,7 +1309,9 @@ onBeforeUnmount(() => {
                       />
                     </svg>
                     <svg
-                      v-else-if="commit.branch === 'software'"
+                      v-else-if="
+                        ['software', 'disenginerate'].includes(commit.branch)
+                      "
                       class="compile-icon"
                       viewBox="-44 -24 88 48"
                     >

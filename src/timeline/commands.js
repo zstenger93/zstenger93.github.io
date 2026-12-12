@@ -35,6 +35,7 @@ const aliases = {
   "english teaching": "teaching",
   software: "software",
   dev: "software",
+  engine: "disenginerate",
   code: "software",
   "software developer": "software",
   athlete: "athlete",

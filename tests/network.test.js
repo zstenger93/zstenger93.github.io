@@ -58,7 +58,13 @@ test("the final developing commit is a terminal five-parent merge with no outgoi
   assert.equal(head.outgoing.length, 0);
   assert.deepEqual(activeEdges(network, GRAPH_END), []);
   assert.ok(network.edges.every((edge) => edge.x2 <= GRAPH_END));
-  for (const branch of ["athlete", "photography", "travel", "software"]) {
+  for (const branch of [
+    "athlete",
+    "photography",
+    "travel",
+    "software",
+    "disenginerate",
+  ]) {
     const incoming = head.incoming
       .map((id) => network.byEdge.get(id))
       .find(

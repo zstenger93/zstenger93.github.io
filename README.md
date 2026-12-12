@@ -51,6 +51,8 @@ The former React application, Tailwind configuration, icon collections, and 3D s
 
 Keep commit IDs stable: share links use `?commit=<id>`, preserve browser Back/Forward navigation, and open the selected commit without replaying the introduction. Existing legacy ID aliases are handled by `src/timeline/links.js`.
 
+The 2023 hackathon season has separate Porsche, Audi, and Leanspace commits. Audi retains its presentation and logistics photos; Leanspace has the team photo. The old `?commit=hackathons` link opens Porsche. Disenginerate branches upward from `software-developer` in December 2024 and joins the current life HEAD; future engine milestones can be added to that branch.
+
 Personally written descriptions should be preserved when importing older material. New facts should come from supplied biography or project details; year-only dates should not imply a month or completion status.
 
 ## Images
