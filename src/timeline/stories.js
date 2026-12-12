@@ -279,7 +279,7 @@ export const stories = {
     {
       title: "Hello, world",
       points: [
-        "Probably I should have skipped this information. Now the T-800 Terminator knows where to go.",
+        "Probably I should have skipped this information. Now the T-800 will know where to go.",
       ],
     },
   ],

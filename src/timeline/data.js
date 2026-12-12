@@ -135,7 +135,7 @@ export const commits = [
     label: "git pushed to\nthe life branch",
     subject: "git pushed to the life branch",
     summary:
-      "Hello, world. Born in Hungary. The first commit in an ongoing story.",
+      "Hello, world. Born in Hungary. Thankfully missed the Friday afternoon push by a few hours.",
     tag: "origin",
     below: true,
   },
@@ -156,10 +156,10 @@ export const commits = [
     x: 690,
     year: 2010,
     date: "2010 – Feb 2020",
-    title: "A workshop of my own",
+    title: "A workshop\nof my own",
     subject: "git status: working tree contains sawdust",
     summary:
-      "Working as a cabinetmaker in my own workshop, from 2010 until moving to Japan in February 2020.",
+      "Working as a cabinetmaker in my own workshop, learning new techniques, methods, and skills.",
   },
   {
     id: "buildingcarpentry",
@@ -194,7 +194,7 @@ export const commits = [
     title: "Second profession",
     subject: "learn: qualify as a cabinetmaker",
     summary:
-      "Finishing my second profession, cabinetmaking, one year after building carpentry.",
+      "Finishing my second profession as a cabinetmaker. getting into more and more specialized woodworking techniques and methods.",
     tag: "qualification",
   },
   {
@@ -254,7 +254,7 @@ export const commits = [
     title: "Nagy és Társai",
     subject: "work: Nagy és Társai",
     summary:
-      "Working as a building carpenter at Nagy és Társai Faipari Kereskedelmi és Szolgáltató Kft. from 2017 to 2018.",
+      "Working as a building carpenter, mainly crafting unique and personalized windows, doors at Nagy és Társai Faipari Kereskedelmi és Szolgáltató Kft. from 2017 to 2018.",
   },
   {
     id: "photography",
@@ -262,12 +262,12 @@ export const commits = [
     x: 1840,
     year: 2018,
     date: "Feb 2018",
-    title: "Pick up a camera",
+    title: "Finally found my focus",
     subject: "fix: exposure. introduce: perspective",
     tag: "merge",
     merges: ["travel"],
     summary:
-      "Photography becomes a favorite hobby. Street, cityscape, abstract, and nature photography teach me composition, patience, and creativity.",
+      "Bought my first digital camera. Photography become a favorite hobby. Street, cityscape, abstract, and nature photography teach me composition, patience, and creativity.",
   },
   {
     id: "pal-csaba",
@@ -278,7 +278,7 @@ export const commits = [
     title: "Pál Csaba Asztalos",
     subject: "work: Pál Csaba Asztalos",
     summary:
-      "Working as a cabinetmaker at Pál Csaba Asztalos from 2018 to 2019.",
+      "Working as a cabinetmaker, focusing on custom kitchen cabinets at Pál Csaba Asztalos from 2018 to 2019.",
     below: true,
   },
   {
@@ -290,7 +290,7 @@ export const commits = [
     title: "Break",
     subject: "work: finish building carpentry",
     summary:
-      "My final building-carpentry role, at Nagy és Társai, ends in 2018.",
+      "My last building-carpentry role, at Nagy és Társai, ends in 2018.",
     tag: "chapter complete",
     below: true,
   },
@@ -303,7 +303,7 @@ export const commits = [
     title: "Break",
     subject: "craft: close this workshop chapter",
     summary:
-      "The first workshop period ends in February 2020 when I move to Japan. It will reopen in September 2021.",
+      "Taking a break from woodworking, for the period I live in Japan.",
     below: true,
   },
   {
@@ -311,11 +311,11 @@ export const commits = [
     branch: "life",
     x: 2360,
     year: 2020,
-    date: "Feb 2020 – Sept 2021",
+    date: "Feb 2020",
     title: "Move to Japan",
     subject: "life: move to Japan",
     summary:
-      "Moving to Japan in February 2020. A chapter of hospitality work, teaching English, exploration, and photography.",
+      "Moving to Japan in February 2020. Living in different places across the country, from the biggest city on earth, Tokyo, to the remote Shimohatanokawa village in the mountains. One of my favorite country to photograph.",
     tag: "merge",
     merges: ["photography", "workshop"],
   },
@@ -328,7 +328,7 @@ export const commits = [
     title: "Peace House\nSuzunami",
     subject: "work: Peace House Suzunami",
     summary:
-      "Working as a receptionist at Peace House Suzunami from February to April 2020.",
+      "Working as a receptionist at Peace House Suzunami during my first months in Japan.",
   },
   {
     id: "downtown-kyoto",
@@ -339,7 +339,7 @@ export const commits = [
     title: "Downtown\nInn\nKyoto",
     subject: "work: Downtown Inn Kyoto",
     summary:
-      "Working as a receptionist at Downtown Inn Kyoto from March to May 2020.",
+      "Working as a receptionist at Downtown Inn Kyoto, while exploring the city rich in history every day.",
     below: true,
   },
   {
@@ -351,7 +351,7 @@ export const commits = [
     title: "Japan through a lens",
     subject: "photo: streets, cities & mountains",
     summary:
-      "Exploring Japan with my camera. Street photography, especially in Tokyo, becomes a favorite way to experience a place.",
+      "Exploring Japan with my camera. Street photography, especially in Tokyo, becomes a favorite way to experience a place while walking the streets over 14-16 hours a day for weeks.",
   },
   {
     id: "nature-resort",
@@ -373,7 +373,7 @@ export const commits = [
     title: "English teacher",
     subject: "work: The English Club",
     summary:
-      "Teaching English at The English Club ザ　イングリッシュクラブ from June to July 2020.",
+      "Teaching English at The English Club ザ　イングリッシュクラブ which gave a very unique way to experience the local culture.",
   },
   {
     id: "evergreen-hostel",
@@ -384,7 +384,7 @@ export const commits = [
     title: "The Evergreen\nHostel",
     subject: "work: The Evergreen Hostel",
     summary:
-      "Returning to receptionist work at The Evergreen Hostel from August 2020 to August 2021.",
+      "Returning to receptionist work at The Evergreen Hostel in the city of Hiroshima, which have changed my view of the world, in many ways.",
     tag: "merge",
     merges: ["teaching"],
     below: true,
@@ -399,14 +399,14 @@ export const commits = [
     showLabel: false,
     subject: "work: finish my hospitality chapter in Japan",
     summary:
-      "Finishing work at The Evergreen Hostel in August 2021, before returning to my workshop in September.",
+      "Finishing work at The Evergreen Hostel in August 2021, and moved to Tokyo.",
   },
   {
     id: "living-in-tokyo",
     branch: "life",
     x: 3420,
     year: 2021,
-    date: "Aug–Sept 2021",
+    date: "Aug 2021",
     title: "Living in Tokyo",
     label: "Living in\nTokyo",
     subject: "life: one more chapter in Tokyo",
@@ -431,13 +431,13 @@ export const commits = [
     branch: "workshop",
     x: 3560,
     year: 2021,
-    date: "Sept 2021 – Oct 2022",
+    date: "Sept 2021",
     title: "/reload workshop",
     tag: "merge",
     merges: ["cabinetmaker"],
     subject: "git status: working tree contains sawdust",
     summary:
-      "Working as a cabinetmaker in my own workshop again, from September 2021 until moving to Germany in October 2022. The paused cabinetmaking branch rejoins here.",
+      "Working as a cabinetmaker once more in my own workshop for my clients.",
     below: true,
   },
   {
@@ -462,7 +462,7 @@ export const commits = [
     title: "Move to Germany",
     subject: "git rebase --onto Germany",
     summary:
-      "Moving to Germany in October 2022 and beginning my programming journey at 42 Heilbronn.",
+      "Moving to Germany to pursue a new path, something different.",
     tag: "merge",
     merges: ["workshop"],
   },
@@ -475,7 +475,7 @@ export const commits = [
     title: "42 Heilbronn",
     subject: "feat: turn coffee into merge requests",
     summary:
-      "Beginning my programming journey at 42 Heilbronn. A different learning environment, with peer learning and hands-on projects.",
+      "Beginning my programming journey at 42 Heilbronn. A different learning environment, with peer learning, hands-on projects and new challenges every single day.",
     below: true,
   },
   {
@@ -487,7 +487,7 @@ export const commits = [
     title: "Build. Collaborate.\nRepeat.",
     subject: "dev: a season of hackathons",
     summary:
-      "Porsche data analysis, an Audi logistics prototype, and a Leanspace satellite-control application. Learning new domains through team projects.",
+      "Porsche data analysis.\nA logistics software prototype built at Audi to simplify the workflow of the logistics workers whom did most of the work by hand.\nBuilt for & with Leanspace a working satellite-control application for capturing real-time images of specific targets from space by controlling a satellite constellation.\nLearning new domains through team projects.",
   },
   {
     id: "schwarz-it",
