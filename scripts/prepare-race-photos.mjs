@@ -130,7 +130,6 @@ for (const photo of photos) {
     src: variants[0].src,
     srcset: variants.map((v) => `${v.src} ${v.width}w`).join(", "),
     avifSrcset: variants.map((v) => `${v.avif} ${v.width}w`).join(", "),
-    full: variants.at(-1).src,
     width,
     height,
     alt: photo.alt,

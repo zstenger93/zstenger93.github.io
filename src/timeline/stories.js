@@ -1,4 +1,4 @@
-// Adapted from the previous site's src/constants/index.js.
+// Descriptions migrated from the previous portfolio; its original source remains in Git history.
 // Later biography corrections in data.js remain authoritative for dates and roles.
 const cabinetmakerWork = [
   {
