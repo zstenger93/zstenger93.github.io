@@ -327,7 +327,7 @@ function scheduleLabels() {
           width: caption.offsetWidth,
           height: caption.offsetHeight,
           below: commit.below || commit.branch === "athlete",
-          placement: commit.tag === "HEAD" ? "right" : undefined,
+          placement: commit.tag === "HEAD" ? "right" : commit.labelPlacement,
           priority:
             commit.tag === "HEAD"
               ? 11

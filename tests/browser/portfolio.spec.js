@@ -363,7 +363,7 @@ test("a connected heartbeat replaces independent signals; clicks trace ancestors
   );
   expect(await page.locator(".ancestry-path").count()).toBeGreaterThan(0);
   await expect(page.locator(".preview-event-name")).toHaveText(
-    "Pick up a camera",
+    "Finally found my focus",
   );
   await expect(page.locator("#commit-details .details-subject")).toHaveText(
     "fix: exposure. introduce: perspective",

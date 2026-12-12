@@ -14,7 +14,7 @@ export const branches = [
     id: "buildingcarpenter",
     name: "building-carpenter",
     color: "#e68e70",
-    y: 100,
+    y: 140,
     start: 260,
     segments: [{ start: 260, join: 380, end: 2100, parent: "life" }],
   },
@@ -146,9 +146,10 @@ export const commits = [
     year: 2008,
     date: "Sept 2008",
     title: "Learn the craft",
+    labelPlacement: "above",
     subject: "learn: begin my first profession",
     summary:
-      "Beginning my education in building carpentry. The start of a life spent learning how to make things.",
+      "Beginning my training as a building carpenter, learning to craft doors, windows and structural elements. Precise, quality work becomes a foundation of how I approach making things.",
   },
   {
     id: "workshop-open",
@@ -169,7 +170,8 @@ export const commits = [
     date: "2012",
     title: "First profession",
     subject: "learn: qualify as a building carpenter",
-    summary: "Finishing my first profession: building carpentry, in 2012.",
+    summary:
+      "Qualifying as a building carpenter in 2012, after learning to make doors, windows and structural elements. The training develops both practical woodworking skills and an appreciation for precise, quality work.",
     tag: "qualification",
   },
   {
@@ -181,7 +183,7 @@ export const commits = [
     title: "National competition",
     subject: "craft: a national podium",
     summary:
-      "A custom window and a two-step chair, built as a team. We took third place in a national cabinetmaking competition.",
+      "Building a small custom window and a two-step chair with a backrest as a team. The competition brings together precise woodworking and teamwork, and we take home third place.",
     tag: "milestone",
     below: true,
   },
@@ -205,7 +207,8 @@ export const commits = [
     date: "2013–2015",
     title: "High School",
     subject: "learn: begin high school",
-    summary: "Continuing my education at high school from 2013 to 2015.",
+    summary:
+      "Continuing my education at high school from 2013 to 2015, after completing my two professions. During this period I develop my English to a conversational level.",
   },
   {
     id: "high-school-graduation",
@@ -242,7 +245,8 @@ export const commits = [
     date: "2015–2016",
     title: "Burján Bútor",
     subject: "work: Burján Bútor",
-    summary: "Working as a cabinetmaker at Burján Bútor from 2015 to 2016.",
+    summary:
+      "Working as a cabinetmaker at Burján Bútor, building furniture from panels, especially kitchens. Alongside the practical woodworking, I gain experience working with customers.",
     below: true,
   },
   {
@@ -498,7 +502,7 @@ export const commits = [
     title: "Schwarz IT",
     subject: "work: join Schwarz IT",
     summary:
-      "From internship to developer: conversational AI, MongoDB, Grafana dashboards, APIs, monitoring, and logging.",
+      "Starting with conversational AI, monitoring and logging during my internship, then developing dashboards and endpoints around MongoDB data from chat and voice agents. The work supports international teams and the business departments of Lidl and Kaufland, using Grafana and Next.js and maintaining the tools we create.",
     below: true,
   },
   {

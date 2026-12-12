@@ -66,10 +66,7 @@ test("workshop has an actual break during Japan and merges into both moves", () 
     2,
   );
   assert.equal(commitById("workshop-open").date, "2010 – Feb 2020");
-  assert.equal(
-    commitById("own-workshop").date,
-    "Sept 2021 – Oct 2022",
-  );
+  assert.equal(commitById("own-workshop").date, "Sept 2021");
   assert.ok(commitById("japan").merges.includes("workshop"));
   assert.ok(commitById("germany").merges.includes("workshop"));
 });

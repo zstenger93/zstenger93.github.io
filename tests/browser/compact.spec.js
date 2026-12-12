@@ -67,7 +67,7 @@ test("compact selection supports shared details, Back/Forward, year jumps, filte
   await log.locator('[data-log-commit="photography"]').click();
   await expect(page).toHaveURL(/commit=photography/);
   await expect(page.locator("#commit-details .preview-event-name")).toHaveText(
-    "Pick up a camera",
+    "Finally found my focus",
   );
   await page.goBack();
   await expect(page.locator("#commit-details")).toHaveCount(0);

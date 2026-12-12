@@ -122,6 +122,16 @@ export function placeLabels(items, segments, nodes, width, height) {
           positionCost: 16,
         },
       ]);
+    if (item.placement === "above")
+      groups.push([
+        {
+          left: anchor.x - w / 2,
+          top: anchor.y - h - 12,
+          width: w,
+          height: h,
+          positionCost: 12,
+        },
+      ]);
     for (const distance of [12, 22, 36, 54, 78, 108]) {
       const candidates = [];
       for (const side of [preferred, -preferred]) {
