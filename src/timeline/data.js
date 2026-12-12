@@ -106,13 +106,13 @@ export const branches = [
   {
     id: "disenginerate",
     name: "disenginerate",
-    color: "#d9aa79",
+    color: "#70c3f5",
     y: 1020,
-    start: 4410,
+    start: 4490,
     segments: [
       {
-        start: 4410,
-        join: 4540,
+        start: 4490,
+        join: 4620,
         end: 6340,
         parent: "software",
       },
@@ -498,7 +498,7 @@ export const commits = [
   {
     id: "porsche-hackathon",
     branch: "software",
-    x: 4020,
+    x: 4060,
     year: 2023,
     date: "Sept 2023",
     title: "Porsche Hackathon",
@@ -512,7 +512,7 @@ export const commits = [
   {
     id: "audi-kreathon",
     branch: "software",
-    x: 4150,
+    x: 4190,
     year: 2023,
     date: "Oct 2023",
     title: "Audi RealLabor Kreathon",
@@ -553,21 +553,22 @@ export const commits = [
   {
     id: "disenginerate-start",
     branch: "software",
-    x: 4410,
+    x: 4490,
     year: 2024,
     date: "Dec 2024",
     title: "Disenginerate branches out",
+    label: "Personal project",
     subject: "git switch -c disenginerate",
     summary:
       "Beginning Disenginerate in December 2024: a custom 3D game engine in C++ and Vulkan.",
     tag: "branch point",
     forks: ["disenginerate"],
-    showLabel: false,
+    below: true,
   },
   {
     id: "vulkan-engine",
     branch: "disenginerate",
-    x: 4540,
+    x: 4620,
     year: 2024,
     date: "Dec 2024 – present",
     title: "Disenginerate",
