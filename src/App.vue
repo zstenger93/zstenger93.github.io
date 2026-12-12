@@ -237,6 +237,7 @@ function openCommandTerminal() {
   commandTerminalOpen.value = true;
 }
 function closeCommandTerminal() {
+  pointerFocusMode();
   commandTerminalOpen.value = false;
   nextTick(() => {
     const target =
@@ -443,6 +444,24 @@ function updatePreview() {
     };
   });
 }
+function pointerFocusMode() {
+  document.documentElement.dataset.focusNavigation = "pointer";
+}
+function keyboardFocusMode(event) {
+  if (
+    [
+      "Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight",
+      "Home",
+      "End",
+    ].includes(event.key)
+  ) {
+    document.documentElement.dataset.focusNavigation = "keyboard";
+  }
+}
 function pointerIntent(event) {
   touchInput = event.pointerType === "touch";
 }
@@ -479,6 +498,7 @@ function toggleCommit(commit) {
   else openCommit(commit);
 }
 function closePreview({ updateURL = true } = {}) {
+  pointerFocusMode();
   clearHistory();
   clearTimeout(hoverTimer);
   const id = activeId.value;
@@ -642,6 +662,7 @@ function openAbout() {
   nextTick(() => document.getElementById("about-dialog")?.showModal());
 }
 function closeAbout() {
+  pointerFocusMode();
   document.getElementById("about-dialog")?.close();
   aboutOpen.value = false;
   previousFocus?.focus();
@@ -663,6 +684,9 @@ function measurePanel() {
   });
 }
 onMounted(() => {
+  pointerFocusMode();
+  window.addEventListener("pointerdown", pointerFocusMode, true);
+  window.addEventListener("keydown", keyboardFocusMode, true);
   document.addEventListener("keydown", terminalShortcut);
   window.addEventListener("popstate", restoreSelectionURL);
   screenQuery.addEventListener("change", onScreenChange);
@@ -709,6 +733,9 @@ onMounted(() => {
   else playIntro();
 });
 onBeforeUnmount(() => {
+  window.removeEventListener("pointerdown", pointerFocusMode, true);
+  window.removeEventListener("keydown", keyboardFocusMode, true);
+  delete document.documentElement.dataset.focusNavigation;
   document.removeEventListener("keydown", terminalShortcut);
   window.removeEventListener("popstate", restoreSelectionURL);
   screenQuery.removeEventListener("change", onScreenChange);

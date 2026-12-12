@@ -413,7 +413,7 @@ watch(() => props.commit.id, resetContent);
   height: auto;
   max-height: 48vh;
   object-fit: contain;
-  background: #0e1115;
+  background: transparent;
   border-radius: 6px;
 }
 .details-photo.photo-cutout img {

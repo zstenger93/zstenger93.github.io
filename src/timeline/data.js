@@ -402,6 +402,18 @@ export const commits = [
       "Finishing work at The Evergreen Hostel in August 2021, before returning to my workshop in September.",
   },
   {
+    id: "living-in-tokyo",
+    branch: "life",
+    x: 3420,
+    year: 2021,
+    date: "Aug–Sept 2021",
+    title: "Living in Tokyo",
+    label: "Living in\nTokyo",
+    subject: "life: one more chapter in Tokyo",
+    summary:
+      "Living in Tokyo after finishing at The Evergreen Hostel, before returning from Japan in September 2021.",
+  },
+  {
     id: "return-from-japan",
     branch: "life",
     x: 3470,
