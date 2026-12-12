@@ -46,7 +46,7 @@ The former React application, Tailwind configuration, icon collections, and 3D s
 - `src/timeline/travel.js`: travel events. Quiet commits remain selectable even when their graph labels are hidden.
 - `src/timeline/stories.js`: longer project and experience sections inside commit cards.
 - `src/timeline/photos.js`: image sources, responsive variants, dimensions, alt text, and captions. An ordered array creates a manual gallery; a single object displays one photo.
-- `src/timeline/technologies.js`: spoken languages and documented project technologies.
+- `src/timeline/technologies.js`: spoken languages and documented project technologies. Reorder `aboutTechnologyOrder` arrays to arrange the About badges, move names between arrays to change their group, or reorder the object keys to arrange groups. Unlisted project tools are appended to Web & tooling automatically; project-card badge order continues to follow the project descriptions.
 - `src/components/AboutCommit.vue`: biography, portrait, and About presentation.
 
 Keep commit IDs stable: share links use `?commit=<id>`, preserve browser Back/Forward navigation, and open the selected commit without replaying the introduction. Existing legacy ID aliases are handled by `src/timeline/links.js`.
