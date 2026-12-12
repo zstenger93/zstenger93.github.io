@@ -26,7 +26,7 @@ export const stories = {
       tools:
         "Vulkan · C++ · SDL · ImGui · Assimp · vcpkg · CMake · entt · jolt · miniaudio · glm · imguifiledialog",
       points: [
-        "The projects current state is: almost ready to start creating smaller games, a few smaller demo projects were already built.",
+        "The project's current state: A few small demos are already running. Next: building a complete small game with the engine.",
       ],
     },
   ],

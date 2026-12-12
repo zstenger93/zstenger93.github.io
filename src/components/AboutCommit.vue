@@ -65,26 +65,28 @@ const portrait = {
             <div class="about-message-line">
               <span class="about-diff-sign" aria-hidden="true">+</span>
               <p>
-                I’m a software developer, cabinetmaker, building carpenter,
-                photographer, and amateur athlete. I enjoy learning how things
-                work—and making things of my own.
+                I learn by making things, getting stuck, and becoming
+                disproportionately invested in understanding why.
+                Sometimes that involves a debugger, sometimes a chisel.
+                Both have heard language I wouldn’t put on a portfolio.
               </p>
             </div>
             <div class="about-message-line">
               <span class="about-diff-sign" aria-hidden="true">+</span>
               <p>
-                My path has taken me from woodworking in Hungary to living in
-                Japan, then to Germany and 42 Heilbronn. Along the way: client
-                projects, street photography, software at Schwarz IT, and a
-                growing love of endurance sport.
+                I appreciate careful work, honest feedback,
+                and people who can say ‘I don’t know.’
+                Especially when we can follow it with ‘let’s find out.’
+                I'm patient with difficult problems.
+                Less so with my own excuses for avoiding them.
               </p>
             </div>
             <div class="about-message-line">
               <span class="about-diff-sign" aria-hidden="true">+</span>
               <p>
-                This graph connects those chapters. Each commit is a moment;
-                each branch is a part of the story, and probably a reason for
-                the funeral slideshow editor to charge overtime.
+                The connection between all of this? Curiosity, mostly.
+                Followed by “how hard can it be?” and a growing collection 
+                of very specific answers.
               </p>
             </div>
           </div>
@@ -106,9 +108,6 @@ const portrait = {
               <h4>{{ group.label }}</h4>
               <TechnologyBadges :items="group.items" />
             </div>
-            <p class="about-stack-note">
-              From the projects and work in this history.
-            </p>
           </section>
           <div class="about-commit-links">
             <OnyxButton

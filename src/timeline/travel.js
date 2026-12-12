@@ -6,7 +6,7 @@ const journeys = [
     year: 2013,
     date: "2013",
     title: "Greece",
-    summary: "Travelling in Greece in 2013.",
+    summary: "First trip outside of Hungary.",
   },
   {
     id: "travel-spain",
@@ -14,7 +14,7 @@ const journeys = [
     year: 2014,
     date: "2014",
     title: "Spain",
-    summary: "Travelling in Spain in 2014.",
+    summary: "A place to answer the question: ¿Habla español?",
   },
   {
     id: "travel-andorra",
@@ -22,7 +22,7 @@ const journeys = [
     year: 2014,
     date: "2014",
     title: "Andorra",
-    summary: "Travelling in Andorra in 2014.",
+    summary: "A place where on some random streets you can find rusting WWII motorbikes.",
   },
   {
     id: "travel-monaco",
@@ -30,7 +30,7 @@ const journeys = [
     year: 2014,
     date: "2014",
     title: "Monaco",
-    summary: "Travelling in Monaco in 2014.",
+    summary: "Where even the pigeons look rich.",
   },
   {
     id: "travel-austria",
@@ -38,7 +38,7 @@ const journeys = [
     year: 2015,
     date: "2015",
     title: "Austria",
-    summary: "Travelling in Austria in 2015.",
+    summary: "Winter. Wine. What else do you need?",
   },
   {
     id: "travel-germany",
@@ -46,7 +46,7 @@ const journeys = [
     year: 2016,
     date: "2016",
     title: "Germany",
-    summary: "Travelling in Germany in 2016.",
+    summary: "A short family visit.",
   },
   {
     id: "travel-italy",
@@ -54,7 +54,7 @@ const journeys = [
     year: 2017,
     date: "2017",
     title: "Italy",
-    summary: "Travelling in Italy in 2017.",
+    summary: "I have checked out the origin of the pizza branch. I can safely say, it tastes better than a 3 am merge conflict.",
   },
   {
     id: "travel-croatia",
@@ -62,7 +62,7 @@ const journeys = [
     year: 2018,
     date: "2018",
     title: "Croatia",
-    summary: "Travelling in Croatia in 2018.",
+    summary: "My couchsurfing host lent me his girlfriend’s bike for a Saturday trip to the next city. Naturally, I got a puncture in the middle of nowhere. Priceless. For everything else, there’s Mastercard.",
   },
   {
     id: "travel-slovenia",
@@ -70,7 +70,7 @@ const journeys = [
     year: 2018,
     date: "2018",
     title: "Slovenia",
-    summary: "Travelling in Slovenia in 2018.",
+    summary: "Apparently, your first mountain climb is slightly sketchy when someone says 'we will take the easy route' and then you find yourself on a 45° slope with no path and no safety equipment. But the view was worth it.",
   },
   {
     id: "travel-norway",
@@ -78,7 +78,7 @@ const journeys = [
     year: 2018,
     date: "2018",
     title: "Norway",
-    summary: "Travelling in Norway in 2018.",
+    summary: "NOrWAY a solo backpacking trip! This had to be cut short to a few weeks due to bad weather.",
   },
   {
     id: "travel-morocco-2019",
@@ -86,7 +86,7 @@ const journeys = [
     year: 2019,
     date: "2019",
     title: "Morocco",
-    summary: "Travelling in Morocco in 2019.",
+    summary: "First time outside of Europe, spending the first days of the new year in the Sahara under the stars.",
   },
   {
     id: "travel-slovakia",
@@ -94,7 +94,7 @@ const journeys = [
     year: 2019,
     date: "2019",
     title: "Slovakia",
-    summary: "Travelling in Slovakia in 2019.",
+    summary: "Found my favorite winery supporting my type of humor: Wine not?",
   },
   {
     id: "travel-middle-east",
@@ -102,7 +102,7 @@ const journeys = [
     year: 2019,
     date: "2019",
     title: "Middle East backpacking",
-    summary: "Backpacking through Jordan, Israel and Egypt in 2019.",
+    summary: "Backpacking through Jordan, Israel and Egypt.",
   },
   {
     id: "travel-japan",
@@ -119,7 +119,7 @@ const journeys = [
     year: 2024,
     date: "2024",
     title: "Morocco",
-    summary: "Travelling in Morocco in 2024.",
+    summary: "A quick culture shock in Morocco once again after a few years.",
   },
   {
     id: "travel-portugal",
@@ -127,7 +127,7 @@ const journeys = [
     year: 2024,
     date: "2024",
     title: "Portugal",
-    summary: "Travelling in Portugal in 2024.",
+    summary: "Visited Lisbon, Nazare and Porto.",
   },
   {
     id: "travel-france",
@@ -135,7 +135,7 @@ const journeys = [
     year: 2024,
     date: "2024",
     title: "France",
-    summary: "Travelling in France in 2024.",
+    summary: "Paris is the city of love. That's true, I fell in love with my camera again.",
   },
   {
     id: "travel-hungary-2025",
@@ -143,7 +143,7 @@ const journeys = [
     year: 2025,
     date: "October 2025",
     title: "Hungary",
-    summary: "Travelling in Hungary in October 2025.",
+    summary: "Exploring the docks along the Danube.",
   },
   {
     id: "travel-vatican",
@@ -151,7 +151,7 @@ const journeys = [
     year: 2026,
     date: "2026",
     title: "Vatican City",
-    summary: "Travelling in Vatican City in 2026.",
+    summary: "No new Pope this time, but still a great place to visit. I prefer Popeye anyway.",
   },
   {
     id: "travel-switzerland",
@@ -159,7 +159,7 @@ const journeys = [
     year: 2026,
     date: "2026",
     title: "Switzerland",
-    summary: "Travelling in Switzerland in 2026.",
+    summary: "I travel to beautiful places, then enter races to narrow my vision.",
   },
   {
     id: "travel-france-2026",
@@ -167,7 +167,7 @@ const journeys = [
     year: 2026,
     date: "2026",
     title: "France",
-    summary: "Travelling in France in 2026, after Switzerland.",
+    summary: "Biking over to Strasbourg, and back to Germany.",
   },
 ];
 

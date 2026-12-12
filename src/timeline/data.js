@@ -164,7 +164,7 @@ export const commits = [
     labelPlacement: "above",
     subject: "learn: begin my first profession",
     summary:
-      "Beginning my training as a building carpenter, learning to craft doors, windows and structural elements. Precise, quality work becomes a foundation of how I approach making things.",
+      "Training as a building carpenter: doors, windows, structural elements, and learning why ‘close enough’ usually isn’t.",
   },
   {
     id: "workshop-open",
@@ -175,7 +175,7 @@ export const commits = [
     title: "A workshop\nof my own",
     subject: "git status: working tree contains sawdust",
     summary:
-      "Working as a cabinetmaker in my own workshop, learning new techniques, methods, and skills.",
+      "Working as a cabinetmaker in my own workshop, learning new techniques, methods, and skills like marquetry.",
   },
   {
     id: "buildingcarpentry",
@@ -211,7 +211,7 @@ export const commits = [
     title: "Second profession",
     subject: "learn: qualify as a cabinetmaker",
     summary:
-      "Finishing my second profession as a cabinetmaker. getting into more and more specialized woodworking techniques and methods.",
+      "Finishing my second profession as a cabinetmaker. Getting into more and more specialized woodworking techniques and methods.",
     tag: "qualification",
   },
   {
@@ -261,7 +261,7 @@ export const commits = [
     title: "Burján Bútor",
     subject: "work: Burján Bútor",
     summary:
-      "Working as a cabinetmaker at Burján Bútor, building customfurniture, especially kitchens. Alongside the practical woodworking, I gain experience working with customers.",
+      "Working as a cabinetmaker at Burján Bútor, building custom furniture, especially kitchens. Alongside the practical woodworking, I gain experience working with customers.",
     below: true,
   },
   {
@@ -286,7 +286,7 @@ export const commits = [
     tag: "merge",
     merges: ["travel"],
     summary:
-      "Bought my first digital camera. Photography become a favorite hobby. Street, cityscape, abstract, and nature photography teach me composition, patience, and creativity.",
+      "Bought my first digital camera. It quickly became a reason to take the longer route everywhere.",
   },
   {
     id: "pal-csaba",
@@ -333,7 +333,7 @@ export const commits = [
     title: "Move to Japan",
     subject: "life: move to Japan",
     summary:
-      "Moving to Japan in February 2020. Living in different places across the country, from the biggest city on earth, Tokyo, to the remote Shimohatanokawa village in the mountains. One of my favorite country to photograph.",
+      "Moving to Japan in February 2020. Living in different places across the country, from Tokyo to the remote Shimohatanokawa village in the mountains. One of my favorite countries to photograph.",
     tag: "merge",
     merges: ["photography", "workshop"],
   },
@@ -369,7 +369,7 @@ export const commits = [
     title: "Japan through a lens",
     subject: "photo: streets, cities & mountains",
     summary:
-      "Exploring Japan with my camera. Street photography, especially in Tokyo, becomes a favorite way to experience a place while walking the streets over 14-16 hours a day for weeks.",
+      "Exploring Japan with my camera. Street photography, especially in Tokyo, becomes a favorite way to experience a place while walking the streets for 14-16 hours a day.",
   },
   {
     id: "nature-resort",
@@ -402,7 +402,7 @@ export const commits = [
     title: "The Evergreen\nHostel",
     subject: "work: The Evergreen Hostel",
     summary:
-      "Returning to receptionist work at The Evergreen Hostel in the city of Hiroshima, which have changed my view of the world, in many ways.",
+      "Returning to receptionist work at The Evergreen Hostel in the city of Hiroshima, which changed my view of the world, in many ways.",
     tag: "merge",
     merges: ["teaching"],
     below: true,
@@ -417,7 +417,7 @@ export const commits = [
     showLabel: false,
     subject: "work: finish my hospitality chapter in Japan",
     summary:
-      "Moved to Tokyo for a few weeks, to explore the city by foot for a few weeks.",
+      "One last stop before heading home: Tokyo.",
   },
   {
     id: "living-in-tokyo",
@@ -440,7 +440,7 @@ export const commits = [
     title: "Return from Japan",
     subject: "life: return from Japan",
     summary:
-      "The Japan chapter ends. In September 2021 I return to my own workshop.",
+      "The Japan chapter ends. I return to my own workshop.",
     tag: "merge",
     merges: ["hospitality"],
   },
@@ -492,7 +492,7 @@ export const commits = [
     title: "42 Heilbronn",
     subject: "feat: turn coffee into merge requests",
     summary:
-      "Beginning my programming journey at 42 Heilbronn. A different learning environment, with peer learning, hands-on projects and new challenges every single day.",
+      "Started programming at 42 Heilbronn: peer learning, hands-on projects, and getting used to figuring things out together.",
     below: true,
   },
   {
@@ -506,8 +506,6 @@ export const commits = [
     subject: "feat: find signals in a billion rows",
     summary:
       "Porsche data analysis. Working with over one billion rows of Taycan data to find correlations and present our findings.",
-    introduction:
-      "Build. Collaborate. Repeat. Learning new domains through team projects.",
   },
   {
     id: "audi-kreathon",
@@ -519,10 +517,8 @@ export const commits = [
     label: "Audi",
     subject: "fix: logistics still running on manual",
     summary:
-      "A logistics software prototype built at Audi to simplify the workflow of the logistics workers whom did most of the work by hand.",
+      "A logistics software prototype built at Audi to simplify the workflow of the logistics workers who did most of the work by hand.",
     below: true,
-    introduction:
-      "Build. Collaborate. Repeat. Learning new domains through team projects.",
   },
   {
     id: "leanspace-hackathon",
@@ -534,9 +530,7 @@ export const commits = [
     label: "Leanspace",
     subject: "feat: deploy beyond production",
     summary:
-      "Built for & with Leanspace a working satellite-control application for capturing real-time images of specific targets from space by controlling a satellite constellation.",
-    introduction:
-      "Build. Collaborate. Repeat. Learning new domains through team projects.",
+      "Built a satellite-control application with Leanspace to capture images of specific targets on Earth using a satellite constellation.",
   },
   {
     id: "schwarz-it",
@@ -584,7 +578,7 @@ export const commits = [
     title: "An athletic chapter begins",
     subject: "git switch -c amateur-athlete",
     summary:
-      "The most unexpected happened, which I realized only by chance. My asthma symptoms have disappeared over the last winter, and I could run without any issues. So what any reasonable person would do, I signed up for a marathon. \\_0_/",
+      "The most unexpected happened, which I realized only by chance. Over the winter, my asthma symptoms disappeared and I found I could run without problems. Naturally, I responded by signing up for a marathon. \\_0_/",
     tag: "branch point",
     forks: ["athlete"],
     showLabel: false,
@@ -598,7 +592,7 @@ export const commits = [
     title: "Trollinger\nMarathon",
     subject: "npm run marathon",
     summary:
-      "Trollinger was my first Marathon that I have completed in 4:28:34 after a mostly unsuccessfull and nonexistent training period. :I",
+      "My first Marathon: 4:28:34, following a training plan best described as mostly theoretical. :I",
     tag: "marathon",
   },
   {
@@ -609,7 +603,7 @@ export const commits = [
     date: "July 2025",
     title: "Metzinger Half Marathon",
     subject: "npm run half-marathon",
-    summary: "First half in 1:48:29 on day that was as hot as my PC while running programs written by me.",
+    summary: "First half in 1:48:29 on a day as hot as my PC running my own code.",
     tag: "half marathon",
     showLabel: false,
   },
@@ -622,7 +616,7 @@ export const commits = [
     title: "Ironman 70.3\nErkner",
     subject: "race: Ironman 70.3 Erkner",
     summary:
-      "First triathlon",
+      "My first triathlon. Apparently starting with a 70.3 seemed reasonable. Rain. Wind. Cold. But there was a man on a mission.",
     tag: "triathlon",
     below: true,
   },
@@ -634,7 +628,7 @@ export const commits = [
     date: "Oct 2025",
     title: "Budapest\nMarathon",
     subject: "npm run marathon",
-    summary: "Second marathon in 3:48:16. Good improvement, but the amount of up & downs alongside the Danube drove me nuts.",
+    summary: "Second marathon: 3:48:16. Good improvement, but the amount of up and downs alongside the Danube drove me nuts.",
     tag: "marathon",
   },
   {
@@ -657,7 +651,7 @@ export const commits = [
     date: "Mar 2026",
     title: "Rome Marathon",
     subject: "npm run marathon",
-    summary: "Third marathon in 3:21:00. Nutrition and race plan was perfectly on point. What a way for sightseeing the city of Rome!",
+    summary: "Third marathon: 3:21:00. Nutrition and pacing came together perfectly. An unnecessarily exhausting way to sightsee Rome.",
     tag: "marathon",
     below: true,
   },
@@ -669,7 +663,7 @@ export const commits = [
     date: "May 2026",
     title: "Trollinger Half Marathon",
     subject: "npm run half-marathon",
-    summary: "Changed some gears, first sub 1:30 in 1:29:27. Those hills are ain't a joke even in the half distance.",
+    summary: "Shifted gears: first sub-1:30 in 1:29:27. Those hills don’t become a joke just because you’re running half the distance.",
     tag: "half marathon",
     showLabel: false,
   },
@@ -681,7 +675,7 @@ export const commits = [
     date: "May 2026",
     title: "Ironman 5150 Kraichgau",
     subject: "race: Ironman 5150 Kraichgau",
-    summary: "2:42:34. First Olympic distance triathlon. Training was perfect, but the unfortunate circumstances of delayed start by over an hour and my really not clever decisions afterwards made me to drift away from the ~2:20:00 target time. Still a great experience and a lot of fun though.",
+    summary: "2:42:34. First Olympic distance triathlon. Training went perfectly. A start delayed by over an hour because of a storm, followed by some questionable decisions on my part, put the ~2:20 target out of reach. Still a great experience and a lot of fun though.",
     tag: "triathlon",
     showLabel: false,
   },
@@ -693,7 +687,7 @@ export const commits = [
     date: "July 2026",
     title: "Ironman\nThun",
     subject: "feat: A lifetime of bragging rights",
-    summary: "Standing that day at the start line was a special moment. Weather and my nutrition decision wasn't in my favor, but I persisted and crossed that damn finish line! A beautiful environment to race in, or shall I say, painfully beautiful?",
+    summary: "Standing that day at the start line was a special moment. The weather and my nutrition decisions weren't in my favor, but I persisted and crossed that damn finish line! A beautiful environment to race in, or shall I say, painfully beautiful?",
     tag: "triathlon",
   },
   {
@@ -704,7 +698,7 @@ export const commits = [
     date: "Aug 2026",
     title: "Ironman 70.3\nLeipzig",
     subject: "race: Ironman 70.3 Leipzig",
-    summary: "5:17:06. At this point I start to think wind hates me. Despite that, I managed to pull off a 34 min PB compared to last years 70.3 at erkner. Sub 5 is loading! :D",
+    summary: "5:17:06. At this point I start to think wind hates me. Despite that, I managed to pull off a 34 min PB compared to last year's 70.3 at Erkner. Sub 5 is loading! :D",
     tag: "triathlon",
     below: true,
   },
@@ -716,7 +710,7 @@ export const commits = [
     date: "Sept 2026",
     title: "ebm-papst Half Marathon",
     subject: "error: git push --force",
-    summary: "Actual elevation here is double fo what's on the site, but I went with my pace plan anyway, which turned out to be a bad idea. My shins were badly overloaded and the unsufficient recovery period after Leipzig didn't help much either. That said, it resulted in 4 weeks of almost completely off of running.",
+    summary: "Actual elevation here is double what's on the site, but I went with my pace plan anyway, which turned out to be a bad idea. My shins were badly overloaded and the insufficient recovery period after Leipzig didn't help much either. That said, it resulted in four weeks with almost no running.",
     tag: "half marathon",
     showLabel: false,
   },
@@ -741,7 +735,7 @@ export const commits = [
     title: "Heartbeat Ultra",
     subject: "feat: keep-alive, keep-running",
     summary:
-      "117 km is a long enough distance to question your sanity and your life choices a few times and my comfort zone also filed a missing-person report.",
+      "117 km gives you plenty of time to question your sanity and life choices. My comfort zone filed a missing-person report.",
     tag: "ultra",
   },
   {
@@ -764,7 +758,7 @@ export const commits = [
     title: "PainCave",
     subject: "build: PainCave",
     summary:
-      "PainCave, a more broad and detailed display of my training progress & data in general and for swimming, cycling and running using the personal Garmin API.",
+      "A closer and more detailed look at my swimming, cycling, and running data, using the Garmin API to track training progress.",
     tag: "personal project",
     below: true,
   },
@@ -777,7 +771,7 @@ export const commits = [
     title: "MapIT",
     subject: "build: MapIT",
     summary:
-      "MapIT, an overlay of my gps data from training activites on open street maps to visualize the percentage of roads I have covered in a city by running, cycling, hiking, walking or combined.",
+      "Maps GPS activities onto OpenStreetMap to show how much of a city is covered, broken down by activity or combined.",
     tag: "personal project",
   },
   {
@@ -789,7 +783,7 @@ export const commits = [
     title: "vulkan-from-scratch",
     subject: "learn: Vulkan from scratch",
     summary:
-      "A C++ & Vulkan project showing and explaining the setup of a basics of a rendering engine with loading a textured object at the end that can be rotated around. The project was inspired by the lack of material I could find the time I have started the project, to help fellow adventureous souls to explore how Vulkan works and makes your hardware to draw something seeable onto the screen.",
+      "A walkthrough of building a basic renderer in C++ and Vulkan, from initial setup to loading and rotating a textured model. I wrote the guide I wished I’d had when starting out, for fellow adventurous souls who’d like their GPU to draw something before they lose their minds.",
     tag: "tutorial",
   },
   {
