@@ -23,9 +23,10 @@ export const stories = {
   "vulkan-engine": [
     {
       title: "Game engine development",
-      tools: "Vulkan · C++ · SDL · ImGui · Assimp",
+      tools:
+        "Vulkan · C++ · SDL · ImGui · Assimp · vcpkg · CMake · entt · jolt · miniaudio · glm · imguifiledialog",
       points: [
-        "Developing a custom game engine in my free time, with support for macOS and Windows.",
+        "The projects current state is: almost ready to start creating smaller games, a few smaller demo projects were already built.",
       ],
     },
   ],
@@ -56,7 +57,7 @@ export const stories = {
     {
       title: "Porsche Hackathon",
       date: "September 2023",
-      tools: "Machine learning · Parquet · Python · SQL · PostgreSQL",
+      tools: "Python · SQL · PostgreSQL",
       points: [
         "Working with a real dataset of over one billion rows collected from Taycan models during different campaigns.",
         "None of our team had previous data science experience. We prepared in the two weeks before the challenge after receiving the topics.",
@@ -93,7 +94,7 @@ export const stories = {
     {
       title: "Core curriculum: C projects",
       date: "October 2022 – May 2023",
-      tools: "C · Git · VS Code",
+      tools: "C · Git · VM · VS Code",
       points: [
         "libft: creating my first C library by recreating standard functions.",
         "get_next_line: reading and returning file contents.",
@@ -251,7 +252,7 @@ export const stories = {
   cabinetmaking: [
     {
       title: "Learning the craft",
-      tools: "Cabinetmaking · Fine woodworking",
+      tools: "Cabinetmaking · Fine woodworking · Marquetry",
       points: [
         "Learning woodworking techniques from marquetry and traditional pieces to modern furniture.",
         "Learning the importance of precise, quality work.",

@@ -32,7 +32,7 @@ export const commitPhotos = {
       "/images/races/leipzig-480.avif 480w, /images/races/leipzig-960.avif 960w, /images/races/leipzig-1440.avif 1440w",
     width: 4000,
     height: 2666,
-    alt: "Zsolt running through the illuminated Ironman 70.3 Leipzig finish area.",
+    alt: "Zsolt running through the illuminated Ironman 70.3 Leipzig finish line.",
     caption: "Ironman 70.3 Leipzig · August 2026",
   },
   "ironman-thun": {
@@ -98,7 +98,7 @@ export const commitPhotos = {
       "/images/travel/slovenia-group-480.avif 480w, /images/travel/slovenia-group-960.avif 960w, /images/travel/slovenia-group-1440.avif 1440w",
     width: 2560,
     height: 1707,
-    alt: "Zsolt and a group of hikers gathered on a rocky summit, holding a sign reading Hey mom, I’m fine!",
+    alt: "Zsolt and a group of hikers gathered on Triglav summit, holding a sign reading Hey mom, I’m fine!",
     caption: "Slovenia · 2018",
   },
   "travel-norway": {
@@ -188,7 +188,7 @@ export const commitPhotos = {
       "/images/travel/return-from-japan-terminal-480.avif 480w, /images/travel/return-from-japan-terminal-960.avif 960w, /images/travel/return-from-japan-terminal-1440.avif 1440w",
     width: 4000,
     height: 6000,
-    alt: "A long glass-roofed terminal passage photographed with motion blur during the journey home.",
+    alt: "A train track photographed from a moving train with motion blur during the journey home.",
     caption: "Return from Japan",
   },
 };

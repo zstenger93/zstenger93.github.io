@@ -14,13 +14,20 @@ test("spoken language labels reflect the supplied levels without inferred Japane
     { name: "German", level: "B1" },
   ]);
 });
-test("project stacks and the About groups share documented, deduplicated technology data", () => {
+test("project stacks remain documented and the curated About groups are deduplicated", () => {
   assert.deepEqual(technologiesFor(event("vulkan-engine")), [
     "Vulkan",
     "C++",
     "SDL",
     "ImGui",
     "Assimp",
+    "vcpkg",
+    "CMake",
+    "entt",
+    "jolt",
+    "miniaudio",
+    "glm",
+    "imguifiledialog",
   ]);
   assert.deepEqual(technologiesFor(event("vulkan-from-scratch")), [
     "C++",
@@ -28,7 +35,7 @@ test("project stacks and the About groups share documented, deduplicated technol
   ]);
   assert.deepEqual(technologiesFor(event("mapit")), []);
   assert.deepEqual(technologiesFor(event("photography")), []);
-  const groups = technologyGroups(commits);
+  const groups = technologyGroups();
   assert.ok(
     groups.find((group) => group.label === "Languages").items.includes("C++"),
   );

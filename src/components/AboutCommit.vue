@@ -1,8 +1,7 @@
 <script setup>
-import { commits } from "../timeline/data.js";
 import { spokenLanguages, technologyGroups } from "../timeline/technologies.js";
 import TechnologyBadges from "./TechnologyBadges.vue";
-const stackGroups = technologyGroups(commits);
+const stackGroups = technologyGroups();
 import { OnyxButton } from "sit-onyx";
 const emit = defineEmits(["close"]);
 const portrait = {

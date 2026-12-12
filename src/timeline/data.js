@@ -514,7 +514,7 @@ export const commits = [
     title: "Disenginerate",
     subject: "build: Disenginerate, a Vulkan engine",
     summary:
-      "Continuously developing Disenginerate since December 2024: a custom 3D game engine in C++ and Vulkan, with support for Windows, macOS and Linux. The projects current state is: almost ready to start creating smaller games, a few smaller demo projects were already built.",
+      "Continuously developing Disenginerate since December 2024: a custom 3D game engine in C++ and Vulkan, with support for Windows, macOS and Linux.",
   },
   {
     id: "athlete-start",
