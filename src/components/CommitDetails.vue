@@ -8,6 +8,7 @@ import {
   watch,
 } from "vue";
 import { commits, branchById, branchQuips } from "../timeline/data.js";
+import CommitLocation from "./CommitLocation.vue";
 import TechnologyBadges from "./TechnologyBadges.vue";
 import { technologiesFor } from "../timeline/technologies.js";
 import { detailsFor } from "../timeline/details.js";
@@ -117,6 +118,7 @@ watch(() => props.commit.id, resetContent);
           </h2>
           <p class="details-subject">{{ commit.subject }}</p>
           <p class="preview-date">{{ commit.date }}</p>
+          <CommitLocation v-if="commit.location" :key="commit.id" :location="commit.location" :commit-id="commit.id" />
           <TechnologyBadges :items="technologies" />
           <p v-if="copyNotice" class="details-share-notice" role="status">
             {{ copyNotice }}

@@ -1,4 +1,4 @@
-// Race photos are refreshed by scripts/prepare-race-photos.mjs. Other entries are maintained here.
+// Responsive images; maintained here or refreshed with scripts/prepare-media.mjs.
 // Photos load only inside an opened detail panel.
 export const commitPhotos = {
   "workshop-open": {
@@ -299,11 +299,11 @@ export const commitPhotos = {
   "ironman-erkner": {
     src: "/images/races/erkner-results-480.webp",
     srcset:
-      "/images/races/erkner-results-480.webp 480w, /images/races/erkner-results-960.webp 960w, /images/races/erkner-results-1117.webp 1117w",
+      "/images/races/erkner-results-480.webp 480w, /images/races/erkner-results-960.webp 960w, /images/races/erkner-results-1084.webp 1084w",
     avifSrcset:
-      "/images/races/erkner-results-480.avif 480w, /images/races/erkner-results-960.avif 960w, /images/races/erkner-results-1117.avif 1117w",
-    width: 1117,
-    height: 1538,
+      "/images/races/erkner-results-480.avif 480w, /images/races/erkner-results-960.avif 960w, /images/races/erkner-results-1084.avif 1084w",
+    width: 1084,
+    height: 1425,
     alt: "A personalized Ironman 70.3 Erkner results graphic over a photograph of swimmers entering the water.",
     caption: "Ironman 70.3 Erkner",
   },

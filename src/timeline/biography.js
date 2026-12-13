@@ -502,6 +502,14 @@ export const biographyCommits = [
   },
   {
     id: "ironman-thun",
+    location: {
+      label: "Thun, Switzerland",
+      venue: "Strandbad Thun · race area",
+      latitude: 46.73946,
+      longitude: 7.63205,
+      zoom: 13,
+      source: "https://datist.ch/en/entries/sportanlage/strandbad-thun-thun",
+    },
     quip: "Bragging rights: lifetime licence.",
     branch: "athlete",
     year: 2026,

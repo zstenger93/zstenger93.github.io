@@ -20,6 +20,21 @@ export function validateContent(
       errors.push(`${commit.id}: unknown branch '${commit.branch}'`);
     if (!Number.isFinite(commit.x))
       errors.push(`${commit.id}: missing or invalid graph position`);
+    if (commit.location) {
+      const { latitude, longitude, zoom = 13, label, venue } = commit.location;
+      if (
+        !Number.isFinite(latitude) ||
+        Math.abs(latitude) > 85.05112878 ||
+        !Number.isFinite(longitude) ||
+        Math.abs(longitude) > 180 ||
+        !Number.isInteger(zoom) ||
+        zoom < 0 ||
+        zoom > 19 ||
+        !label ||
+        !venue
+      )
+        errors.push(`${commit.id}: invalid map location`);
+    }
     for (const field of ["title", "date", "summary"])
       if (typeof commit[field] !== "string" || !commit[field].trim())
         errors.push(`${commit.id}: missing ${field}`);
