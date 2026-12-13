@@ -89,3 +89,26 @@ A single living heartbeat follows the graph, splits at forks, and rejoins at mer
 Open the life terminal with `>_` or Ctrl/Cmd+K. It supports browser-local commands, history, completion, and clickable log entries. Commands are allowlisted simulations: they do not execute system commands or access GitHub. Start with `help` or `man life`.
 
 Graph captions are measured after fonts load and placed around real curves and neighboring nodes by `src/timeline/layout.js`. Displaced captions receive dotted leaders. About and commit cards restore focus on dismissal without forcing a rectangle on the launching control; Tab and arrow-key navigation enable focus indicators again.
+
+## Preparing media
+
+Use `node scripts/prepare-media.mjs /path/to/manifest.json` to add or refresh photos, screenshots, or a PDF certificate. It requires `cwebp`, `dwebp`, `avifenc`, and macOS `sips`; PDF rendering also uses Swift and PDFKit. Keep originals and the input manifest outside the repository. Paths are relative to the manifest's `sourceDir` (itself relative to the manifest).
+
+```json
+{
+  "sourceDir": "./originals",
+  "photos": [
+    {
+      "id": "ironman-thun",
+      "file": "certificate.pdf",
+      "page": 1,
+      "folder": "races",
+      "name": "thun-certificate",
+      "alt": "Official Ironman Switzerland Thun finisher certificate.",
+      "caption": "Ironman Thun · Finisher certificate"
+    }
+  ]
+}
+```
+
+Reuse an image's existing `name` and `folder` to refresh it in place. A new name appends an image to that commit's gallery. Refreshing a race photo preserves its certificate and gallery order. Images retain their framing, are never enlarged, have metadata stripped, and are exported as responsive WebP and AVIF within the transfer budgets. The photos manifest is replaced only after every requested conversion succeeds. The older `prepare-race-photos.mjs` command remains a compatibility entry point for the original three race photos.

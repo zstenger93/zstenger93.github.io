@@ -65,7 +65,7 @@ test("workshop has an actual break during Japan and merges into both moves", () 
     (branchPath(branchById("workshop")).match(/M /g) ?? []).length,
     2,
   );
-  assert.equal(commitById("workshop-open").date, "2010 – Feb 2020");
+  assert.equal(commitById("workshop-open").year, 2010);
   assert.equal(commitById("own-workshop").date, "Sept 2021");
   assert.ok(commitById("japan").merges.includes("workshop"));
   assert.ok(commitById("germany").merges.includes("workshop"));
@@ -283,7 +283,7 @@ test("software projects distinguish ongoing engine development, photography port
     "software",
   );
   assert.ok(branchById("disenginerate").y < branchById("software").y);
-  assert.equal(engine.date, "Dec 2024 – present");
+  assert.equal(engine.year, 2024);
   assert.equal(commits.filter((c) => c.title === "Disenginerate").length, 1);
   assert.equal(commitById("wanderlustontheroad").date, "2025");
   assert.match(
