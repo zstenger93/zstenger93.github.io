@@ -11,6 +11,19 @@ const cabinetmakerWork = [
 ];
 
 export const stories = {
+  "heartbeat-ultra": [
+    {
+      title: "How 60 became 117",
+      collapsed: true,
+      prose: true,
+      points: [
+        "A 4 am alarm, a 6 am start, and a frozen track. Several runners fell badly enough to take the scenic route out in an ambulance. Before 30 km, my legs already felt wrong, which was encouraging given how much day remained.",
+        "My original target was at least 60 km. Reaching it mostly started an argument about whether I was actually allowed to stop. At 70 km, I changed shoes to play mind games with the mind games. Somehow, it worked. At 75 km, “only a marathon left” briefly sounded reassuring.",
+        "Darkness returned. The field thinned out. For the final laps, I ran on Coke, hopes, dreams, and increasingly unreliable feet. Then came Russian roulette, blister edition. With every step, the question was: will one pop or won’t it? Well, they sure did.",
+        "Before lap 19, my headlamp battery died. I continued anyway. After well over half a day, the negotiations finally ended at 117 km.",
+      ],
+    },
+  ],
   "burjan-butor": cabinetmakerWork,
   "pal-csaba": cabinetmakerWork,
   "nagy-es-tarsai": [

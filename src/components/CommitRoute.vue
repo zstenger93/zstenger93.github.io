@@ -78,6 +78,9 @@ const activeNote = computed(() =>
 );
 const seenNotes = new Set();
 let observer, controller, frame, noteTimer;
+function noteLocation(note) {
+  return `${note.lap ? `Lap ${note.lap}` : note.legName} · ${Number(note.km.toFixed(1))} km`;
+}
 function closeNote() {
   clearTimeout(noteTimer);
   activeNoteId.value = null;
@@ -332,7 +335,7 @@ onBeforeUnmount(() => {
               top: `${note.pin.y}px`,
               '--note-color': note.color,
             }"
-            :aria-label="`${note.text} — ${note.legName}, ${note.km} km (map)`"
+            :aria-label="`${note.text} — ${noteLocation(note)} (map)`"
             :aria-expanded="activeNoteId === note.id"
             @click="showNote(note)"
           >
@@ -352,7 +355,7 @@ onBeforeUnmount(() => {
             }"
           >
             <div class="annotation-meta">
-              <span>{{ activeNote.legName }} · {{ activeNote.km }} km</span><button
+              <span>{{ noteLocation(activeNote) }}</span><button
                 type="button"
                 aria-label="Close route annotation"
                 @click="closeNote"
@@ -428,7 +431,7 @@ onBeforeUnmount(() => {
               top: `${(note.profilePoint.y / 120) * 100}%`,
               '--note-color': note.color,
             }"
-            :aria-label="`${note.text} — ${note.legName}, ${note.km} km (elevation profile)`"
+            :aria-label="`${note.text} — ${noteLocation(note)} (elevation profile)`"
             :aria-expanded="activeNoteId === note.id"
             @click="showNote(note)"
           >

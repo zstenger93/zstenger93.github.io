@@ -558,14 +558,14 @@ export const biographyCommits = [
   },
   {
     id: "heartbeat-ultra",
-    quip: "Long-running process. Common sense timed out.",
+    quip: "The headlamp knew when to quit. I didn’t.",
     branch: "athlete",
     year: 2026,
     date: "Nov 2026",
     title: "Heartbeat Ultra",
     subject: "feat: keep-alive, keep-running",
     summary:
-      "117 km gives you plenty of time to question your sanity and life choices. My comfort zone filed a missing-person report.",
+      "A 6.2 km loop. Nineteen times. 117 km, supporting children born with half a heart. What started as “at least 60 km” became a shoe change, prolonged negotiations with myself, and a final lap without a working headlamp. My stopping point apparently needed external supervision.",
     tag: "ultra",
   },
   {

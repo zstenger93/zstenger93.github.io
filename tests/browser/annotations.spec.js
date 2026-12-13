@@ -82,3 +82,61 @@ test("phone annotations remain tappable on map and profile, respect reduced moti
   await expect(page.locator(".route-trace")).toHaveCount(3);
   await expect(page.locator(".annotation-pin")).toHaveCount(0);
 });
+
+test("Heartbeat expands the personal account and places Coke and headlamp notes on laps 16 and 19", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 667 });
+  await page.clock.install();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.route("https://tile.openstreetmap.org/**", (route) =>
+    route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#ddd"/></svg>',
+    }),
+  );
+  await page.goto("/?commit=heartbeat-ultra");
+  await expect(page.locator("#commit-details .preview-summary")).toContainText(
+    "supporting children born with half a heart",
+  );
+  const story = page.locator(".story-section");
+  await expect(story).not.toHaveAttribute("open");
+  await story.locator("summary").click();
+  await expect(story.locator(".story-narrative p")).toHaveCount(4);
+  await expect(story).toContainText("Before lap 19, my headlamp battery died.");
+  await story.locator("summary").click();
+  await expect(page.locator(".details-quip")).toContainText(
+    "The headlamp knew when to quit. I didn’t.",
+  );
+  await page.locator(".route-toggle").click();
+  await expect(page.locator(".route-trace")).toHaveCount(1);
+  const caption = page.locator(".annotation-caption");
+  await expect(caption).toContainText(
+    "6 am. Frozen track. Excellent life choices.",
+  );
+  await page.clock.runFor(12200);
+  await expect(page.locator(".lap-counter")).toContainText("Lap 16 / 19");
+  await expect(caption).toContainText(
+    "Running on Coke, hopes, and dreams. Mostly Coke.",
+  );
+  await expect(caption.locator(".annotation-meta")).toContainText("Lap 16");
+  await page.clock.runFor(2300);
+  await expect(page.locator(".lap-counter")).toContainText("Lap 19 / 19");
+  await expect(caption).toContainText(
+    "Headlamp died. Finally, something willing to quit.",
+  );
+  await expect(caption.locator(".annotation-meta")).toContainText("Lap 19");
+  await page.screenshot({
+    path: "/private/tmp/heartbeat-personal-annotations.png",
+  });
+  await page.clock.runFor(4000);
+  await expect(caption).toHaveCount(0);
+  await expect(page.locator(".map-annotation")).toHaveCount(6);
+  await expect(page.locator(".profile-annotation")).toHaveCount(6);
+  await page
+    .locator('.profile-annotation[data-note="heartbeat-shoes"]')
+    .click();
+  await expect(caption).toContainText(
+    "Changed shoes. Apparently that counts as a reboot.",
+  );
+});

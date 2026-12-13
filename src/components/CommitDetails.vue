@@ -240,13 +240,17 @@ watch(() => props.commit.id, resetContent);
           <section
             v-if="details.sections.length"
             class="details-stories"
-            aria-label="Projects and experience"
+            :aria-label="
+              commit.branch === 'athlete'
+                ? 'Race story'
+                : 'Projects and experience'
+            "
           >
             <details
               v-for="(section, index) in details.sections"
               :key="section.title"
               class="story-section"
-              :open="index === 0"
+              :open="index === 0 && !section.collapsed"
             >
               <summary>
                 <span>{{ section.title }}</span><small v-if="section.date">{{
@@ -259,7 +263,10 @@ watch(() => props.commit.id, resetContent);
               >
                 {{ section.tools }}
               </p>
-              <ul>
+              <div v-if="section.prose" class="story-narrative">
+                <p v-for="point in section.points" :key="point">{{ point }}</p>
+              </div>
+              <ul v-else>
                 <li v-for="point in section.points" :key="point">
                   {{ point }}
                 </li>
@@ -613,6 +620,11 @@ watch(() => props.commit.id, resetContent);
 }
 .story-section li + li {
   margin-top: 10px;
+}
+.story-narrative p {
+  margin: 12px 0 0;
+  color: #b7c1ce;
+  font: 13px/1.8 var(--sans);
 }
 .details-facts {
   margin: 0 0 24px;

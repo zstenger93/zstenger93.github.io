@@ -281,6 +281,47 @@
         "source": "https://www.komoot.com/tour/3368272063?share_token=ak827vBArKLCpHj9NVk6Jr2o5L7O368Dvx5YUSIQG3YQcdTtoa",
         "laps": 19
       }
+    ],
+    "annotations": [
+      {
+        "id": "heartbeat-start",
+        "leg": "run",
+        "km": 0,
+        "lap": 1,
+        "text": "6 am. Frozen track. Excellent life choices."
+      },
+      {
+        "id": "heartbeat-legs",
+        "leg": "run",
+        "km": 28,
+        "text": "Good legs apparently sold separately."
+      },
+      {
+        "id": "heartbeat-goal",
+        "leg": "run",
+        "km": 60,
+        "text": "Original goal reached. Unfortunately, negotiations reopened."
+      },
+      {
+        "id": "heartbeat-shoes",
+        "leg": "run",
+        "km": 70,
+        "text": "Changed shoes. Apparently that counts as a reboot."
+      },
+      {
+        "id": "heartbeat-coke",
+        "leg": "run",
+        "km": 92.37,
+        "lap": 16,
+        "text": "Running on Coke, hopes, and dreams. Mostly Coke."
+      },
+      {
+        "id": "heartbeat-headlamp",
+        "leg": "run",
+        "km": 110.84,
+        "lap": 19,
+        "text": "Headlamp died. Finally, something willing to quit."
+      }
     ]
   }
 ]

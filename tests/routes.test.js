@@ -151,3 +151,34 @@ test("Thun notes use distance within the selected leg and separate nearby map ta
     );
   }
 });
+
+test("Heartbeat annotations describe moments across the full 19-lap distance", async () => {
+  const { routeAnnotations } = await import("../src/maps/routes.js");
+  const heartbeat = JSON.parse(
+    readFileSync(
+      new URL("../public/routes/heartbeat-ultra.json", import.meta.url),
+    ),
+  );
+  for (const width of [280, 342]) {
+    const notes = routeAnnotations(
+      heartbeat,
+      routeView(heartbeat, "all", width),
+    );
+    assert.equal(notes.length, 6);
+    assert.deepEqual(
+      notes.map((note) => note.km),
+      [0, 28, 60, 70, 92.37, 110.84],
+    );
+    assert.equal(notes[4].lap, 16);
+    assert.equal(notes[5].lap, 19);
+    assert.match(notes[5].text, /willing to quit/);
+    for (let i = 0; i < notes.length; i++)
+      for (let j = i + 1; j < notes.length; j++)
+        assert.ok(
+          Math.hypot(
+            notes[i].pin.x - notes[j].pin.x,
+            notes[i].pin.y - notes[j].pin.y,
+          ) >= 36,
+        );
+  }
+});
