@@ -6,6 +6,8 @@ test.beforeEach(async ({ page }) => {
   );
 });
 import { branches, commits } from "../../src/timeline/data.js";
+import { technologiesFor } from "../../src/timeline/technologies.js";
+const eventById = (id) => commits.find((commit) => commit.id === id);
 
 test("terminal holds, graph draws on a bare background, then surrounding layout enters", async ({
   page,
@@ -254,11 +256,13 @@ test("workshop filters expose both periods; selected Japan roles and all seven r
   await expect(page.locator(".commit:not(.commit-filtered)")).toHaveCount(4);
   await page.locator('[data-commit="workshop-open"]').click();
   await expect(page.locator(".preview-date")).toHaveText(
-    "2010 – February 2020",
+    eventById("workshop-open").date,
   );
   await filter.selectOption("hospitality");
   await page.locator('[data-commit="peace-house"]').click();
-  await expect(page.locator(".preview-date")).toHaveText("February–April 2020");
+  await expect(page.locator(".preview-date")).toHaveText(
+    eventById("peace-house").date,
+  );
   await filter.selectOption("athlete");
   await expect(page.locator(".commit:not(.commit-filtered)")).toHaveCount(13);
   await expect(page.locator(".race-commit .commit-date")).toHaveCount(7);
@@ -614,7 +618,7 @@ test("athletics is above photography, travel merges in 2018 and graph tails stop
     .selectOption("workshop");
   await page.locator('[data-commit="own-workshop"]').click();
   await expect(page.locator(".preview-event-name")).toHaveText(
-    "Reopen the workshop",
+    eventById("own-workshop").title,
   );
   await expect(page.locator(".details-merge")).toContainText("cabinetmaker");
   await page.getByLabel("Filter branches", { exact: true }).selectOption("all");
@@ -712,15 +716,21 @@ test("travel destinations and software projects are reachable through graph and 
   await input.fill("git log");
   await input.press("Enter");
   await expect(page.locator(".shell-events").last().locator("li")).toHaveCount(
-    8,
+    commits.filter((commit) => commit.branch === "software").length,
   );
+  await input.fill("git checkout disenginerate");
+  await input.press("Enter");
+  await input.fill("git log");
+  await input.press("Enter");
   await page
-    .locator(".shell-events button")
-    .filter({ hasText: "Disenginerate" })
+    .locator(".shell-events")
+    .last()
+    .getByRole("button")
+    .filter({ hasText: "build: Disenginerate" })
     .click();
   await expect(page.locator(".preview-event-name")).toHaveText("Disenginerate");
   await expect(page.locator(".preview-date")).toHaveText(
-    "December 2024 – present",
+    eventById("vulkan-engine").date,
   );
   await page.getByRole("button", { name: "Close commit details" }).click();
   await page.getByLabel("Jump to year", { exact: true }).selectOption("2026");
@@ -1164,7 +1174,7 @@ test("About shows confirmed human languages and documented stacks also appear on
   await page.locator('[data-commit="vulkan-engine"]').hover();
   await expect(
     page.locator("#commit-preview .technology-badges"),
-  ).toContainText("+2");
+  ).toContainText(`+${technologiesFor(eventById("vulkan-engine")).length - 3}`);
   await page.locator('[data-commit="vulkan-engine"]').click();
   const badges = page.locator(
     "#commit-details .details-intro .technology-badges",
@@ -1179,7 +1189,7 @@ test("cabinetmaking rejoins the reopened workshop without duplicate pause storie
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/?commit=own-workshop");
   await expect(page.locator("#commit-details .preview-event-name")).toHaveText(
-    "Reopen the workshop",
+    eventById("own-workshop").title,
   );
   await expect(page.locator("#commit-details .details-merge")).toContainText(
     "cabinetmaker",

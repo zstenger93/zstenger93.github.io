@@ -29,14 +29,15 @@ Browser checks use Playwright with the locally installed Google Chrome and start
 | Path | Purpose |
 | --- | --- |
 | `src/main.js` | Vue and Onyx entry point |
-| `src/App.vue` | Page layout, graph interactions, and introduction |
-| `src/index.css` | Shared theme, graph styling, and animations |
+| `src/App.vue` | Page composition, viewport coordination, and interaction handlers |
+| `src/index.css` | Ordered stylesheet entry point |
+| `src/styles/` | Theme, graph, intro, layout, motion, and label styles |
 | `src/components/` | Commit cards, About, terminal, compact history, title effect, and technology badges |
 | `src/timeline/` | Biography, photos, project stories, graph topology, layout, and terminal commands |
 | `public/images/` | Responsive image variants used by the site |
 | `public/favicon.svg` | Branch-mark favicon |
 | `artwork/` | Full-size source artwork retained for future exports; excluded from the site build |
-| `scripts/` | Image preparation utilities |
+| `scripts/` | Media preparation and content validation |
 | `tests/` | Unit and browser checks |
 
 The former React application, Tailwind configuration, icon collections, and 3D scenes have been removed. Their original source and the previous portfolio text remain available in Git history. Migrated descriptions are maintained in `src/timeline/stories.js`.
@@ -118,3 +119,9 @@ Use `node scripts/prepare-media.mjs /path/to/manifest.json` to add or refresh ph
 Reuse an image's existing `name` and `folder` to refresh it in place. A new name appends an image to that commit's gallery. Refreshing a race photo preserves its certificate and gallery order. Images retain their framing, are never enlarged, have metadata stripped, and are exported as responsive WebP and AVIF within the transfer budgets. The photos manifest is replaced only after every requested conversion succeeds. The older `prepare-race-photos.mjs` command remains a compatibility entry point for the original three race photos.
 
 `npm run validate:content` checks duplicate IDs, missing branches and positions, merge targets, orphaned stories/photos, responsive image metadata, and referenced image files. Production builds run it automatically.
+
+## Runtime structure
+
+`App.vue` coordinates the page and viewport. `TimelineGraph.vue` renders the horizontal rails, commits, labels and effects; `TimelineOverview.vue` owns the overview pointer interaction and emits pan/zoom actions. `CompactLog.vue` projects the same history vertically. `IntroTerminal.vue` renders the intro dialog, while `useIntro.js` owns its playback clock and cleanup. `useCommitSelection.js` owns selected/hovered commits and browser history; `useHeartbeat.js` owns the shared network clock and ancestry traces.
+
+Styles remain global so the extracted components retain the same appearance. `src/index.css` imports the smaller stylesheets in their original cascade order; keep that order when editing responsive overrides.

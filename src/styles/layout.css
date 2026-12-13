@@ -1,0 +1,328 @@
+/* A fixed application frame: history moves inside the canvas, not the page. */
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+.portfolio-shell {
+  height: 100svh;
+  min-height: 0;
+  overflow: hidden;
+}
+.site-header {
+  position: relative;
+  flex: 0 0 64px;
+  min-height: 64px;
+  border-bottom-color: transparent;
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #2b323c;
+  transform-origin: left;
+}
+main {
+  min-height: 0;
+}
+.introduction {
+  flex-shrink: 0;
+  padding: 18px 0;
+}
+h1 {
+  font-size: clamp(29px, 2.8vw, 40px);
+}
+.graph-panel {
+  position: relative;
+  min-height: 0;
+  border-color: transparent;
+  translate: 0 0;
+}
+.graph-toolbar {
+  flex-shrink: 0;
+  border-bottom-color: transparent;
+}
+.graph-legend {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  min-height: 43px;
+  padding-block: 10px;
+  scrollbar-width: none;
+  border-bottom-color: transparent;
+}
+.graph-legend::-webkit-scrollbar {
+  display: none;
+}
+.graph-legend button {
+  flex-shrink: 0;
+}
+.graph-stage {
+  min-height: 0;
+}
+.graph-scroll {
+  inset: 34px 0 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.graph-canvas {
+  min-height: 0;
+}
+.graph-hint {
+  padding-top: 11px;
+  height: 30px;
+}
+.timeline-navigation {
+  flex: 0 0 56px;
+  padding-block: 9px;
+  border-top-color: transparent;
+}
+.overview {
+  height: 37px;
+}
+.overview-window {
+  bottom: auto;
+  min-height: 5px;
+}
+.graph-status {
+  flex: 0 0 33px;
+  border-top-color: transparent;
+}
+.site-footer {
+  flex: 0 0 43px;
+  padding-block: 12px;
+}
+.commit-preview {
+  max-height: calc(100% - 24px);
+  overflow: auto;
+}
+.portfolio-shell[data-intro-phase="terminal"] .graph-panel,
+.portfolio-shell[data-intro-phase="graph"] .graph-panel {
+  translate: 0 0;
+}
+
+/* The perimeter and separators are plotted into place like another branch. */
+.panel-drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+.divider-stroke {
+  fill: none;
+  stroke: #3a434f;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.divider-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.divider-stroke {
+  stroke: #2b333e;
+}
+.portfolio-shell[data-intro-phase="terminal"] .panel-drawing,
+.portfolio-shell[data-intro-phase="graph"] .panel-drawing {
+  visibility: hidden;
+}
+.portfolio-shell[data-intro-phase="terminal"] .divider-stroke,
+.portfolio-shell[data-intro-phase="graph"] .divider-stroke {
+  stroke-dashoffset: 1;
+}
+.portfolio-shell[data-intro-phase="layout"] .divider-stroke {
+  animation: draw-panel 0.65s cubic-bezier(0.45, 0.05, 0.25, 1)
+    var(--draw-delay) both;
+}
+.portfolio-shell[data-intro-phase="terminal"] .site-header::after,
+.portfolio-shell[data-intro-phase="graph"] .site-header::after {
+  transform: scaleX(0);
+}
+.portfolio-shell[data-intro-phase="layout"] .site-header::after {
+  animation: draw-rule 0.8s 0.35s ease both;
+}
+.portfolio-shell[data-intro-phase="layout"] .graph-legend button {
+  animation: assemble-piece 0.5s calc(0.25s + var(--piece-order) * 0.045s) both;
+}
+.portfolio-shell[data-intro-phase="layout"] .toolbar-actions > * {
+  animation: assemble-piece 0.5s 0.2s both;
+}
+.portfolio-shell[data-intro-phase="layout"] .toolbar-actions > :nth-child(2) {
+  animation-delay: 0.32s;
+}
+.portfolio-shell[data-intro-phase="layout"] .toolbar-actions > :nth-child(3) {
+  animation-delay: 0.42s;
+}
+.portfolio-shell[data-intro-phase="layout"] .main-navigation > * {
+  animation: assemble-piece 0.5s 0.4s both;
+}
+.portfolio-shell[data-intro-phase="layout"] .main-navigation > :nth-child(2) {
+  animation-delay: 0.5s;
+}
+.portfolio-shell[data-intro-phase="layout"] .main-navigation > :nth-child(3) {
+  animation-delay: 0.6s;
+}
+.portfolio-shell[data-intro-phase="layout"] .main-navigation > :nth-child(4) {
+  animation-delay: 0.7s;
+}
+@keyframes draw-panel {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes draw-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes assemble-piece {
+  from {
+    opacity: 0;
+    translate: 0 5px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.branch-path {
+  filter: drop-shadow(
+    0 0 2px color-mix(in srgb, currentColor, transparent 80%)
+  );
+}
+.heartbeat-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  font: 10px var(--mono);
+  color: var(--mint);
+}
+.heartbeat-toggle[aria-pressed="false"] {
+  color: #929eaf;
+}
+.commit-quip {
+  margin: 0 0 14px;
+  padding: 9px 0 0;
+  border-top: 1px solid #ffffff0a;
+  color: var(--branch-color);
+  font: 10px/1.7 var(--mono);
+}
+
+@media (max-width: 1050px) {
+  .heartbeat-toggle {
+    font-size: 9px;
+  }
+}
+@media (max-width: 700px) {
+  .site-header {
+    flex-basis: 58px;
+    min-height: 58px;
+  }
+  .main-navigation > a,
+  .main-navigation > button {
+    padding-block: 19px;
+  }
+  .introduction {
+    padding: 13px 1px 14px;
+  }
+  .introduction .eyebrow,
+  .introduction > div > p {
+    display: none;
+  }
+  h1 {
+    margin: 2px 0 3px;
+    font-size: 29px;
+  }
+  .graph-toolbar {
+    padding: 9px 12px;
+    gap: 7px;
+  }
+  .repository-label {
+    height: 22px;
+  }
+  .graph-legend {
+    min-height: 39px;
+    padding: 10px 12px;
+  }
+  .graph-legend button {
+    font-size: 11px;
+  }
+  .timeline-navigation {
+    flex-basis: 51px;
+    padding: 7px 12px;
+  }
+  .graph-status {
+    flex-basis: 32px;
+    padding-inline: 12px;
+  }
+  .graph-status > span:first-of-type {
+    gap: 3px;
+    font-size: 8px;
+  }
+  .graph-status .status-dot,
+  .graph-status .status-divider {
+    display: none;
+  }
+  .heartbeat-toggle {
+    font-size: 8px;
+  }
+  .heartbeat-toggle > span:first-child {
+    display: none;
+  }
+  .site-footer {
+    flex-basis: 30px;
+    align-items: center;
+    flex-direction: row;
+    padding-block: 8px;
+  }
+  .site-footer p {
+    font-size: 9px;
+  }
+  .footer-signature {
+    display: none;
+  }
+  .portfolio-shell[data-intro-phase="terminal"] .graph-panel,
+  .portfolio-shell[data-intro-phase="graph"] .graph-panel {
+    translate: 0 0;
+  }
+}
+@media (max-height: 650px) {
+  .site-header {
+    flex-basis: 52px;
+    min-height: 52px;
+  }
+  .introduction {
+    padding-block: 9px;
+  }
+  .introduction .eyebrow,
+  .introduction > div > p,
+  .intro-note {
+    display: none;
+  }
+  h1 {
+    font-size: 27px;
+    margin-block: 2px;
+  }
+  .site-footer {
+    flex-basis: 27px;
+    padding-block: 6px;
+  }
+}
+

@@ -1,0 +1,221 @@
+/* A single chronological heartbeat shares its clock across every connected rail. */
+.heartbeat-layer,
+.ancestry-layer {
+  pointer-events: none;
+}
+.heart-core {
+  filter: drop-shadow(0 0 2px currentColor);
+}
+.heart-aura {
+  opacity: 0.14;
+  filter: blur(2px);
+}
+.ancestry-path {
+  fill: none;
+  stroke-width: 4;
+  opacity: 0.28;
+  stroke-linecap: round;
+}
+.beat-hit .commit-dot {
+  background: var(--branch-color);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--branch-color), transparent 84%),
+    0 0 14px color-mix(in srgb, var(--branch-color), transparent 45%);
+}
+.living-head .commit-dot::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 1px solid var(--branch-color);
+  border-radius: 50%;
+  animation: head-heartbeat 2.4s ease-out infinite;
+}
+@keyframes head-heartbeat {
+  0%,
+  38%,
+  100% {
+    opacity: 0;
+    scale: 0.8;
+  }
+  8% {
+    opacity: 0.6;
+    scale: 1;
+  }
+  20% {
+    opacity: 0.1;
+    scale: 1.3;
+  }
+  27% {
+    opacity: 0.35;
+    scale: 1;
+  }
+  38% {
+    opacity: 0;
+    scale: 1.65;
+  }
+}
+.merge-bloom {
+  position: absolute;
+  left: -12px;
+  top: -12px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  mask: radial-gradient(transparent 46%, black 49%, black 58%, transparent 62%);
+  pointer-events: none;
+  animation: merge-reunion 1.2s ease-out both;
+}
+@keyframes merge-reunion {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+    rotate: -65deg;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  65% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.45;
+    rotate: 55deg;
+  }
+}
+.personality-effect {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 70px;
+  height: 70px;
+  pointer-events: none;
+  color: var(--branch-color);
+}
+.personality-effect svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  animation: reaction-fade 1.25s both;
+}
+.shutter-icon circle {
+  opacity: 0.45;
+}
+.shutter-icon g {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: shutter-snap 0.85s both;
+}
+.shutter-icon path {
+  fill: currentColor;
+  fill-opacity: 0.55;
+  stroke-width: 0.8;
+}
+.toolpath-icon path,
+.ecg-icon path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: local-trace 1s ease both;
+}
+.compile-icon .compile-scanner {
+  fill: currentColor;
+  fill-opacity: 0.25;
+  stroke: none;
+  animation: compile-sweep 0.9s ease both;
+}
+.ecg-icon path {
+  stroke-width: 2;
+  animation-duration: 0.8s;
+}
+@keyframes reaction-fade {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  65% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes shutter-snap {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  35% {
+    transform: scale(0.3) rotate(35deg);
+  }
+  75%,
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes local-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes compile-sweep {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    translate: 76px 0;
+    opacity: 0;
+  }
+}
+.preview-event-name {
+  margin: 12px 0 -7px;
+  color: var(--branch-color);
+  font: 10px/1.6 var(--mono);
+}
+.language-pack {
+  padding: 8px 10px;
+  margin: 0 0 12px;
+  border: 1px solid #8096b02e;
+  border-radius: 4px;
+  background: #99c5bb08;
+  color: #b7d6ca;
+  font: 10px/1.7 var(--mono);
+}
+.trace-button {
+  border: 1px solid #465267;
+  border-radius: 4px;
+  padding: 6px 9px;
+  margin: 0 0 12px;
+  background: transparent;
+  color: #b7c8db;
+  font: 10px var(--mono);
+}
+.trace-button:hover {
+  background: #2a3848;
+  color: #eef4fa;
+}
+.main-navigation > .terminal-launch {
+  color: var(--mint);
+  font: 17px var(--mono);
+}
+@media (max-width: 700px) {
+  .main-navigation {
+    gap: 12px;
+  }
+  .wordmark {
+    font-size: 16px;
+  }
+  .main-navigation > .terminal-launch {
+    font-size: 15px;
+  }
+}

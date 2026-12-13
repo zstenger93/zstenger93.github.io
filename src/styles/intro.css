@@ -1,0 +1,346 @@
+/* The terminal is the prologue; the full 6.4-second graph reveal follows it. */
+.terminal-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 28px;
+  border: 0;
+  background: #101216;
+  color: var(--text);
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+.terminal-intro::backdrop {
+  background: #101216;
+}
+.terminal-intro[open] {
+  display: grid;
+  place-items: center;
+}
+.terminal-intro.terminal-leaving {
+  opacity: 0;
+}
+.terminal-scene {
+  width: min(680px, 100%);
+}
+.terminal-kicker {
+  font: 10px var(--mono);
+  letter-spacing: 2px;
+  color: #8d98a9;
+  margin: 0 0 22px;
+  text-align: center;
+}
+.terminal-window {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #39424f;
+  border-radius: 10px;
+  background: #0c0f13;
+  box-shadow: 0 20px 100px #0005;
+  animation: terminal-arrive 0.6s ease both;
+}
+.terminal-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 43px;
+  padding: 0 17px;
+  background: #1b2028;
+  border-bottom: 1px solid #303844;
+}
+.terminal-titlebar h2 {
+  font: 11px var(--mono);
+  font-weight: 400;
+  color: #a9b3c2;
+  margin: 0;
+}
+.terminal-lights {
+  display: flex;
+  gap: 7px;
+}
+.terminal-lights i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e68e70;
+  opacity: 0.8;
+}
+.terminal-lights i:nth-child(2) {
+  background: #e6b564;
+}
+.terminal-lights i:nth-child(3) {
+  background: #85d6b3;
+}
+.terminal-shell-name {
+  font: 10px var(--mono);
+  color: #798596;
+}
+.terminal-body {
+  min-height: 340px;
+  padding: 25px;
+  font: 12px/1.9 var(--mono);
+}
+.terminal-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #a7b3c5;
+}
+.terminal-prompt > span:first-child {
+  color: var(--mint);
+}
+.terminal-directory {
+  color: #8eaff0;
+}
+.terminal-branch {
+  color: #ba9bf1;
+}
+.terminal-command,
+.terminal-finish {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 20px;
+  min-height: 23px;
+  white-space: pre;
+}
+.prompt-chevron {
+  color: var(--mint);
+}
+.typed-command {
+  color: #edf0f5;
+}
+.terminal-caret {
+  display: inline-block;
+  height: 15px;
+  width: 7px;
+  background: #d3dae5;
+  animation: terminal-blink 0.8s step-end infinite;
+  margin-left: -5px;
+}
+.terminal-output {
+  color: #929eaf;
+  font-size: 11px;
+  line-height: 1.8;
+  min-height: 178px;
+}
+.terminal-output > div {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.terminal-output > .terminal-success {
+  color: var(--mint);
+}
+.terminal-finish {
+  margin: 10px 0 0;
+}
+.terminal-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: #85d6b3aa;
+}
+.terminal-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 16px;
+}
+.terminal-bottom > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 10px var(--mono);
+  color: #8b97a8;
+}
+.terminal-year-line {
+  display: inline-block;
+  width: 30px;
+  height: 1px;
+  background: #46505e;
+}
+.terminal-bottom .onyx-button {
+  font-family: var(--mono);
+}
+@keyframes terminal-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes terminal-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 700px) {
+  .terminal-intro {
+    padding: 18px;
+  }
+  .terminal-kicker {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .terminal-titlebar {
+    padding: 0 12px;
+    gap: 9px;
+  }
+  .terminal-titlebar h2 {
+    font-size: 9px;
+  }
+  .terminal-shell-name {
+    display: none;
+  }
+  .terminal-lights {
+    gap: 5px;
+  }
+  .terminal-lights i {
+    width: 7px;
+    height: 7px;
+  }
+  .terminal-body {
+    min-height: 360px;
+    padding: 18px 14px;
+    font-size: 11px;
+  }
+  .terminal-output {
+    font-size: 10px;
+    min-height: 210px;
+  }
+  .terminal-bottom > span {
+    font-size: 9px;
+    gap: 7px;
+  }
+  .terminal-year-line {
+    width: 20px;
+  }
+}
+.commit-caption > .head-tag {
+  display: none;
+}
+
+/* The graph is drawn on the bare page before its frame and navigation arrive. */
+.graph-stage {
+  min-height: 690px;
+}
+.graph-canvas {
+  min-height: 645px;
+}
+.graph-panel {
+  transition:
+    background-color 1.1s ease,
+    border-color 1.1s ease,
+    box-shadow 1.1s ease,
+    translate 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.graph-stage {
+  transition: background-color 1.1s ease;
+}
+.intro-chrome {
+  opacity: 1;
+  translate: 0 0;
+  filter: blur(0);
+  transition:
+    opacity 0.7s ease,
+    translate 0.85s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.7s ease;
+}
+.graph-decoration {
+  transition: opacity 0.9s ease;
+}
+.portfolio-shell[data-intro-phase="terminal"] .intro-chrome,
+.portfolio-shell[data-intro-phase="graph"] .intro-chrome {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  translate: 0 10px;
+  filter: blur(3px);
+  transition: none;
+}
+.portfolio-shell[data-intro-phase="terminal"] .graph-panel,
+.portfolio-shell[data-intro-phase="graph"] .graph-panel {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  translate: 0 -115px;
+  transition: none;
+}
+.portfolio-shell[data-intro-phase="terminal"] .graph-stage,
+.portfolio-shell[data-intro-phase="graph"] .graph-stage {
+  background: transparent;
+}
+.portfolio-shell[data-intro-phase="terminal"] .graph-decoration,
+.portfolio-shell[data-intro-phase="graph"] .graph-decoration {
+  opacity: 0;
+}
+.portfolio-shell[data-intro-phase="layout"] .intro-chrome {
+  transition-delay: calc(var(--reveal-order, 0) * 120ms);
+}
+.portfolio-shell[data-intro-phase="terminal"] .graph-scroll,
+.portfolio-shell[data-intro-phase="graph"] .graph-scroll {
+  scrollbar-width: none;
+}
+.portfolio-shell[data-intro-phase="terminal"] .graph-scroll::-webkit-scrollbar,
+.portfolio-shell[data-intro-phase="graph"] .graph-scroll::-webkit-scrollbar {
+  display: none;
+}
+.intro-controls {
+  position: fixed;
+  right: clamp(18px, 3.2vw, 64px);
+  bottom: 20px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 12px 8px 18px;
+  border: 1px solid #303944;
+  border-radius: 8px;
+  background: #101216ed;
+  backdrop-filter: blur(12px);
+}
+.intro-controls > span {
+  font: 11px var(--mono);
+  color: #a4afbe;
+}
+@media (max-width: 700px) {
+  .portfolio-shell[data-intro-phase="terminal"] .graph-panel,
+  .portfolio-shell[data-intro-phase="graph"] .graph-panel {
+    translate: 0 -145px;
+  }
+  .intro-controls {
+    gap: 8px;
+    right: 12px;
+    left: 12px;
+    justify-content: space-between;
+    padding-left: 12px;
+  }
+  .intro-controls > span {
+    font-size: 9px;
+  }
+}
+.graph-stage {
+  background: transparent;
+}
+/* Selected races show their month directly; other event dates stay in previews. */
+.race-commit .commit-caption {
+  top: 28px;
+  bottom: auto;
+}
+.race-commit .commit-date {
+  display: block;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
