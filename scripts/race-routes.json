@@ -29,6 +29,26 @@
         "color": "#87d2b2",
         "source": "https://www.ironman.com/sites/default/files/2025-07/IRONMAN%20Switzerland%20Thun%20-%20Run%2042.2.gpx"
       }
+    ],
+    "annotations": [
+      {
+        "id": "swim-doubts",
+        "leg": "swim",
+        "km": 0.2,
+        "text": "what am I doing here?"
+      },
+      {
+        "id": "bike-confidence",
+        "leg": "bike",
+        "km": 80,
+        "text": "confidence left the chat here"
+      },
+      {
+        "id": "run-marathon",
+        "leg": "run",
+        "km": 1,
+        "text": "aight, only a marathon left to run"
+      }
     ]
   },
   {

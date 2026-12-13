@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
@@ -124,4 +125,24 @@ test("cabinetmaking stays connected through a paused structural rail into reopen
   const history = ancestorsOf(network, "own-workshop");
   assert.ok(history.nodeIds.has(network.commitNodes.get("pal-csaba")));
   assert.ok(history.nodeIds.has(network.commitNodes.get("return-from-japan")));
+});
+
+test("small edits to the high-school position keep the fork and network valid", () => {
+  for (const x of [1100, 1105, 1110]) {
+    const script = `
+      import assert from "node:assert/strict";
+      import { commitPositions } from "./src/timeline/positions.js";
+      commitPositions["high-school"] = ${x};
+      const { createNetwork } = await import("./src/timeline/network.js");
+      const { branchById } = await import("./src/timeline/data.js");
+      const network = createNetwork();
+      assert.equal(branchById("education").segments[0].join, ${x});
+      assert.ok(network.nodes.has(network.commitNodes.get("high-school")));
+    `;
+    assert.doesNotThrow(() =>
+      execFileSync(process.execPath, ["--input-type=module", "-e", script], {
+        cwd: new URL("../", import.meta.url),
+      }),
+    );
+  }
 });

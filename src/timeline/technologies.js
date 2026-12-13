@@ -33,6 +33,10 @@ export const aboutTechnologyOrder = {
   ],
 };
 const projectStacks = {
+  mapit: ["Python", "JavaScript", "CSS"],
+  paincave: ["Python", "Vue.js", "TypeScript", "CSS"],
+  wanderlustontheroad: ["Vue.js", "TypeScript", "JavaScript", "CSS"],
+  "portfolio-website": ["Vue.js", "JavaScript", "CSS", "SVG"],
   "vulkan-from-scratch": ["C++", "Vulkan"],
 };
 export function sectionTechnologies(section) {

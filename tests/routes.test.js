@@ -109,3 +109,45 @@ test("every race except the unmeasured Hockenheim event has a usable local cours
   assert.equal(heartbeat.legs[0].distance, 117);
   assert.ok(heartbeat.legs[0].points.at(-1)[3] > 117000);
 });
+
+test("Thun notes use distance within the selected leg and separate nearby map targets", async () => {
+  const { routeAnnotations } = await import("../src/maps/routes.js");
+  for (const width of [280, 342, 440]) {
+    const view = routeView(data, "all", width);
+    const notes = routeAnnotations(data, view);
+    assert.deepEqual(
+      notes.map((note) => [note.leg, note.km]),
+      [
+        ["swim", 0.2],
+        ["bike", 80],
+        ["run", 1],
+      ],
+    );
+    assert.equal(notes[1].fraction, 80 / 180);
+    for (const note of notes) {
+      assert.deepEqual(
+        note.profilePoint,
+        pointAt(
+          view.legs.find((leg) => leg.id === note.leg).profilePoints,
+          note.fraction,
+        ),
+      );
+      assert.ok(note.pin.x >= 18 && note.pin.x <= width - 18);
+      assert.ok(note.pin.y >= 18 && note.pin.y <= 204);
+    }
+    for (let i = 0; i < notes.length; i++)
+      for (let j = i + 1; j < notes.length; j++)
+        assert.ok(
+          Math.hypot(
+            notes[i].pin.x - notes[j].pin.x,
+            notes[i].pin.y - notes[j].pin.y,
+          ) >= 36,
+        );
+    assert.deepEqual(
+      routeAnnotations(data, routeView(data, "bike", width)).map(
+        (note) => note.id,
+      ),
+      ["bike-confidence"],
+    );
+  }
+});

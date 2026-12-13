@@ -79,7 +79,58 @@ export function routeView(data, selected, width, height = 240) {
       profilePath: path(profilePoints),
     };
   });
-  return { legs: views, location, minElevation, maxElevation, totalDistance };
+  return {
+    legs: views,
+    location,
+    minElevation,
+    maxElevation,
+    totalDistance,
+    width,
+    height,
+  };
+}
+
+// Position notes by distance within their own leg, keeping nearby map targets tappable.
+export function routeAnnotations(data, view) {
+  const placed = [];
+  for (const note of data.annotations ?? []) {
+    const leg = view.legs.find((leg) => leg.id === note.leg);
+    if (!leg) continue;
+    const fraction = Math.max(0, Math.min(1, note.km / leg.distance));
+    const mapPoint = pointAt(leg.mapPoints, fraction);
+    const profilePoint = pointAt(leg.profilePoints, fraction);
+    const candidates = [0, -38, 38, -76, 76]
+      .flatMap((dx) =>
+        [0, -38, 38].map((dy) => ({
+          x: Math.max(18, Math.min(view.width - 18, mapPoint.x + dx)),
+          y: Math.max(18, Math.min(view.height - 36, mapPoint.y + dy)),
+        })),
+      )
+      .sort(
+        (a, b) =>
+          Math.hypot(a.x - mapPoint.x, a.y - mapPoint.y) -
+          Math.hypot(b.x - mapPoint.x, b.y - mapPoint.y),
+      );
+    const pin =
+      candidates.find((candidate) =>
+        placed.every(
+          (other) =>
+            Math.hypot(candidate.x - other.pin.x, candidate.y - other.pin.y) >=
+            36,
+        ),
+      ) ?? candidates[0];
+    placed.push({
+      ...note,
+      number: (data.annotations ?? []).indexOf(note) + 1,
+      fraction,
+      color: leg.color,
+      legName: leg.name,
+      mapPoint,
+      profilePoint,
+      pin,
+    });
+  }
+  return placed;
 }
 export function legProgress(progress, id, selected) {
   if (selected !== "all") return progress;

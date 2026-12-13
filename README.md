@@ -45,7 +45,7 @@ The former React application, Tailwind configuration, icon collections, and 3D s
 ## Editing content
 
 - `src/timeline/biography.js`: commit titles, dates, summaries, links, and individual or branch comments.
-- `src/timeline/positions.js`: horizontal positions for every biography and travel commit. Coordinates give busy chapters more room; they do not represent a linear time scale.
+- `src/timeline/positions.js`: horizontal positions for every biography and travel commit. Coordinates give busy chapters more room; they do not represent a linear time scale. The high-school fork endpoint follows the `high-school` position, so small left/right edits keep its first commit on the rail.
 - `src/timeline/graph.js`: branch definitions, year markers, merge connections, dimensions, and SVG path helpers.
 - `src/timeline/data.js`: combines content and positions and exposes the public timeline API.
 - `src/timeline/travel.js`: travel text and dates. Quiet commits remain selectable even when their graph labels are hidden.
@@ -53,7 +53,7 @@ The former React application, Tailwind configuration, icon collections, and 3D s
 - `src/timeline/places.js`: card locations. Use a documented place name; only add map coordinates for a verified venue. Thun’s expandable map lives inside the bottom Location section. City and regional reference coordinates are in `src/maps/places.js` and displayed at lower coordinate precision; exact venue coordinates take precedence. Clicking the place expands its map, with a Google Maps link below.
 - `src/timeline/races.js`: athlete event formats and distances. Every athlete card shows Event, Distance (or Swim / bike / run), and Location.
 - `src/timeline/photos.js`: image sources, responsive variants, dimensions, alt text, and captions. An ordered array creates a manual gallery; a single object displays one photo.
-- `src/timeline/technologies.js`: spoken languages, curated About technologies, and project technologies. Reorder `aboutTechnologyOrder` arrays to arrange the About badges, move names between arrays to change their group, or reorder the object keys to arrange groups. The About list displays exactly the configured names, independently of project stacks; project-card badges continue to follow the project descriptions.
+- `src/timeline/technologies.js`: explicit project stacks (`projectStacks`), spoken languages, curated About technologies, and project technologies. Reorder `aboutTechnologyOrder` arrays to arrange the About badges, move names between arrays to change their group, or reorder the object keys to arrange groups. The About list displays exactly the configured names, independently of project stacks; project-card badges continue to follow the project descriptions.
 - `src/components/AboutCommit.vue`: biography, portrait, and About presentation.
 
 Keep commit IDs stable: share links use `?commit=<id>`, preserve browser Back/Forward navigation, and open the selected commit without replaying the introduction. Existing legacy ID aliases are handled by `src/timeline/links.js`.
@@ -137,7 +137,7 @@ Every athlete card except the Hockenheim event expands its distance row into an 
 
 Each `public/routes/*.json` snapshot loads only when opened. Tiles keep OpenStreetMap attribution; course geometry and elevation still work when tiles fail. Heartbeat repeats the organizer’s loop 19 times, with the distance axis scaled to the supplied 117 km. The map marker tracks each lap while the elevation profile reveals the full sequence. Repeated-lap previews allow 800 ms per lap and show a lap counter. The latest published Erkner and full Trollinger courses are 2026 versions and are labelled accordingly. Third-party Budapest, Rome and ebm-papst sources are labelled “Course source” rather than “Official course”.
 
-`scripts/race-routes.json` records source links, checked dates, input filenames, distances and any repeated laps. Source GPX downloads stay outside the repository. JSON source files contain ordered `[latitude, longitude, elevation]` points converted from the organizers’ shared Komoot/Strava routes. The ebm-papst half uses the public course polyline with elevations interpolated from its published distance/elevation samples. The organizer’s Kraichgau run track is one lap; preparation repeats it twice for the documented two-lap race.
+`scripts/race-routes.json` records source links, checked dates, input filenames, distances and any repeated laps. Thun also defines personal `annotations` with stable IDs, a leg (`swim`, `bike` or `run`), kilometres within that leg, and caption text. Captions appear for three seconds when the drawing reaches them; numbered map/profile markers remain available to reopen them. Leg filtering and Replay reset the captions. Reduced motion shows the markers immediately without automatic popups. Source GPX downloads stay outside the repository. JSON source files contain ordered `[latitude, longitude, elevation]` points converted from the organizers’ shared Komoot/Strava routes. The ebm-papst half uses the public course polyline with elevations interpolated from its published distance/elevation samples. The organizer’s Kraichgau run track is one lap; preparation repeats it twice for the documented two-lap race.
 
 To regenerate snapshots after reviewing source updates:
 

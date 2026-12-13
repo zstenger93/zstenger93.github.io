@@ -88,7 +88,7 @@ export const biographyCommits = [
     summary:
       "Finishing high school in 2015, before beginning the next chapter of professional woodworking.",
     tag: "milestone",
-    below: true,
+    labelPlacement: "above",
   },
   {
     id: "school-life",
@@ -617,6 +617,20 @@ export const biographyCommits = [
       "A walkthrough of building a basic renderer in C++ and Vulkan, from initial setup to loading and rotating a textured model. I wrote the guide I wished I’d had when starting out, for fellow adventurous souls who’d like their GPU to draw something before they lose their minds.",
     tag: "tutorial",
     merges: ["disenginerate"],
+  },
+  {
+    id: "portfolio-website",
+    branch: "software",
+    year: 2026,
+    date: "Dec 2026",
+    title: "A life in branches",
+    label: "Portfolio",
+    subject: "build: a life in branches",
+    summary:
+      "A personal portfolio presented as an interactive Git history, with branching chapters, a terminal, and animated race routes. Apparently even the portfolio needed its own commit.",
+    quip: "We have Git at home. Git at home:",
+    tag: "personal project",
+    below: true,
   },
   {
     id: "still-becoming",

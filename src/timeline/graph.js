@@ -1,3 +1,5 @@
+import { commitPositions } from "./positions.js";
+
 // Branch topology and presentation geometry. Biography wording lives in biography.js.
 // This is a chapter-spaced chronology: the busy months in Japan have more room.
 export const GRAPH_WIDTH = 7250;
@@ -44,7 +46,15 @@ export const branches = [
     color: "#dd9eba",
     y: 445,
     start: 1010,
-    segments: [{ start: 1010, join: 1110, end: 1270, parent: "life" }],
+    // Keep the first school commit on the straight rail when its position is edited.
+    segments: [
+      {
+        start: 1010,
+        join: commitPositions["high-school"],
+        end: 1270,
+        parent: "life",
+      },
+    ],
   },
   {
     id: "athlete",
@@ -207,7 +217,7 @@ export const merges = [
     from: "disenginerate",
     to: "software",
     x1: 5940,
-    x2: 6100,
+    x2: commitPositions["vulkan-from-scratch"],
     continuing: true,
   },
   { id: "athlete-life", from: "athlete", to: "life", x1: 6340, x2: GRAPH_END },

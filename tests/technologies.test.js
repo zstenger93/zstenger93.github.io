@@ -33,7 +33,29 @@ test("project stacks remain documented and the curated About groups are deduplic
     "C++",
     "Vulkan",
   ]);
-  assert.deepEqual(technologiesFor(event("mapit")), []);
+  assert.deepEqual(technologiesFor(event("mapit")), [
+    "Python",
+    "JavaScript",
+    "CSS",
+  ]);
+  assert.deepEqual(technologiesFor(event("paincave")), [
+    "Python",
+    "Vue.js",
+    "TypeScript",
+    "CSS",
+  ]);
+  assert.deepEqual(technologiesFor(event("wanderlustontheroad")), [
+    "Vue.js",
+    "TypeScript",
+    "JavaScript",
+    "CSS",
+  ]);
+  assert.deepEqual(technologiesFor(event("portfolio-website")), [
+    "Vue.js",
+    "JavaScript",
+    "CSS",
+    "SVG",
+  ]);
   assert.deepEqual(technologiesFor(event("photography")), []);
   const groups = technologyGroups();
   assert.ok(
