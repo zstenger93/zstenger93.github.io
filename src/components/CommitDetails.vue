@@ -1,4 +1,5 @@
 <script setup>
+import { assetURL, assetSrcset } from "../timeline/assets.js";
 import CloseIcon from "./CloseIcon.vue";
 import {
   computed,
@@ -100,7 +101,10 @@ const content = ref(null);
 const branch = computed(() => branchById(props.commit.branch));
 const details = computed(() => detailsFor(props.commit));
 const photoIndex = ref(0);
-const photo = computed(() => details.value.photos[photoIndex.value]);
+const photo = computed(() => {
+  const selected = details.value.photos[photoIndex.value];
+  return selected ? { ...selected, src: assetURL(selected.src), srcset: assetSrcset(selected.srcset), avifSrcset: assetSrcset(selected.avifSrcset) } : null;
+});
 const branchHistory = computed(() =>
   commits
     .filter((commit) => commit.branch === props.commit.branch)

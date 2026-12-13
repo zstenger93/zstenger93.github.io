@@ -1,4 +1,5 @@
 <script setup>
+import { assetURL, assetSrcset } from "../timeline/assets.js";
 import CloseIcon from "./CloseIcon.vue";
 import { spokenLanguages, technologyGroups } from "../timeline/technologies.js";
 import TechnologyBadges from "./TechnologyBadges.vue";
@@ -6,9 +7,8 @@ const stackGroups = technologyGroups();
 import { OnyxButton } from "sit-onyx";
 const emit = defineEmits(["close"]);
 const portrait = {
-  src: "/images/about/heartbeat-glitch-warm-480.webp",
-  srcset:
-    "/images/about/heartbeat-glitch-warm-480.webp 480w, /images/about/heartbeat-glitch-warm-960.webp 960w",
+  src: assetURL("/images/about/heartbeat-glitch-warm-480.webp"),
+  srcset: assetSrcset("/images/about/heartbeat-glitch-warm-480.webp 480w, /images/about/heartbeat-glitch-warm-960.webp 960w"),
 };
 </script>
 

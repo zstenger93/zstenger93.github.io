@@ -24,6 +24,32 @@ npm run test:browser
 
 Browser checks use Playwright with the locally installed Google Chrome and start a local Vite server when needed. Build output goes to `dist/`; it is generated and ignored by Git.
 
+## GitHub Pages deployment
+
+The existing live destination is `https://zstenger93.github.io/portfolio_website/`, published from the `gh-pages` branch. Builds run on your laptop. GitHub handles the final Pages deployment; no custom Actions build workflow is needed.
+
+To preview the production build at the project URL prefix:
+
+```sh
+npm run build:pages
+npm run test:pages
+```
+
+To publish, commit your source changes and push them, then deploy:
+
+```sh
+git push origin master
+npm run deploy
+```
+
+The deploy script builds the site, updates an isolated temporary worktree of `gh-pages`, and pushes a normal commit. It never force-pushes or switches the source checkout. The previous website stays in branch history. Any existing `CNAME` is preserved, and a custom domain selects a root-level build. Otherwise it builds for `/portfolio_website/`. The `.nojekyll` marker tells Pages to serve the prebuilt files directly.
+
+Public images and responsive candidates follow the build prefix, while source photo paths remain independent of hosting. The deployment smoke tests can also check the live site:
+
+```sh
+PORTFOLIO_TEST_URL=https://zstenger93.github.io/portfolio_website/ npm run test:pages
+```
+
 ## Repository structure
 
 | Path | Purpose |
