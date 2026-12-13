@@ -752,7 +752,7 @@ export const commits = [
     date: "2025",
     title: "wanderlustontheroad",
     subject: "build: a home for photography",
-    summary: "My photography portfolio, wanderlustontheroad.",
+    summary: "My photography portfolio. Updates pending a small administrative task involving tens of thousands of photographs.",
     tag: "personal project",
   },
   {
