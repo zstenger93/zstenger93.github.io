@@ -13,7 +13,10 @@ function sawBlade(radius, teeth) {
   }
   return path + "Z";
 }
-const props = defineProps({ elapsed: { type: Number, required: true } });
+const props = defineProps({
+  elapsed: { type: Number, required: true },
+  orientation: { type: String, default: "horizontal" },
+});
 const svg = ref(null);
 const width = window.innerWidth,
   height = window.innerHeight;
@@ -21,30 +24,63 @@ const smooth = (value) => {
   const t = Math.max(0, Math.min(1, value));
   return t * t * (3 - 2 * t);
 };
-let targets;
+const vertical = computed(() => props.orientation === "vertical");
+const patternTransform = computed(() =>
+  vertical.value
+    ? `matrix(0 ${-height / 1600} ${width / 900} 0 0 ${height})`
+    : `scale(${width / 1600} ${height / 900})`,
+);
+const bladeAspect = computed(() =>
+  vertical.value
+    ? height / 1600 / (width / 900)
+    : width / 1600 / (height / 900),
+);
+function project(point) {
+  return vertical.value
+    ? { x: (point.y * width) / 900, y: ((1600 - point.x) * height) / 1600 }
+    : { x: (point.x * width) / 1600, y: (point.y * height) / 900 };
+}
+let targets,
+  targetScroll = 0;
 function readTargets() {
   const paths = [
     ...document.querySelectorAll(
-      ".graph-lines .branch-path, .graph-lines .merge-path",
+      vertical.value
+        ? ".log-rails .log-rail"
+        : ".graph-lines .branch-path, .graph-lines .merge-path",
     ),
-  ];
+  ].filter((path) => {
+    if (!vertical.value) return true;
+    const rect = path.getBoundingClientRect();
+    return rect.bottom >= -80 && rect.top <= height + 80;
+  });
   if (!paths.length) return null;
   return paths.map((path) => {
     const matrix = path.getScreenCTM();
     const length = path.getTotalLength();
-    function boundary(x) {
+    const axis = vertical.value ? "y" : "x";
+    const first = path.getPointAtLength(0).matrixTransform(matrix)[axis];
+    const last = path.getPointAtLength(length).matrixTransform(matrix)[axis];
+    const direction = last >= first ? 1 : -1;
+    function boundary(value) {
       let low = 0,
         high = length;
       for (let i = 0; i < 18; i++) {
         const middle = (low + high) / 2;
-        if (path.getPointAtLength(middle).matrixTransform(matrix).x < x)
+        if (
+          direction *
+            (path.getPointAtLength(middle).matrixTransform(matrix)[axis] -
+              value) <
+          0
+        )
           low = middle;
         else high = middle;
       }
       return (low + high) / 2;
     }
-    const start = boundary(-80),
-      end = boundary(width + 80);
+    const limit = vertical.value ? height : width;
+    const start = boundary(direction > 0 ? -80 : limit + 80);
+    const end = boundary(direction > 0 ? limit + 80 : -80);
     return {
       element: path,
       color: getComputedStyle(path).stroke,
@@ -57,7 +93,15 @@ function readTargets() {
 const frame = computed(() => {
   const base = materialFrame(props.elapsed);
   const merge = smooth((props.elapsed - 3600) / 2100);
-  if (merge && !targets) targets = readTargets();
+  const scroll = document.querySelector(".compact-log")?.scrollTop ?? 0;
+  if (
+    merge &&
+    (!targets ||
+      (vertical.value && Math.abs(scroll - targetScroll) > height / 3))
+  ) {
+    targets = readTargets();
+    targetScroll = scroll;
+  }
   const matrices = targets?.map((target) => target.element.getScreenCTM());
   return {
     ...base,
@@ -73,9 +117,8 @@ const frame = computed(() => {
             const end =
               target && matrix
                 ? target.points[i].matrixTransform(matrix)
-                : { x: (point.x * width) / 1600, y: (point.y * height) / 900 };
-            const x = (point.x * width) / 1600,
-              y = (point.y * height) / 900;
+                : project(point);
+            const { x, y } = project(point);
             return `${i ? "L" : "M"}${(x + (end.x - x) * merge).toFixed(1)},${(y + (end.y - y) * merge).toFixed(1)}`;
           })
           .join(" "),
@@ -98,6 +141,7 @@ const fade = computed(() => 1 - smooth((props.elapsed - 5500) / 1000));
       :viewBox="`0 0 ${width} ${height}`"
       preserveAspectRatio="none"
       :data-material-phase="frame.phase"
+      :data-material-layout="orientation"
     >
       <g
         fill="none"
@@ -112,7 +156,7 @@ const fade = computed(() => 1 - smooth((props.elapsed - 5500) / 1000));
           :stroke="path.color"
         />
       </g>
-      <g :transform="`scale(${width / 1600} ${height / 900})`" fill="none">
+      <g :transform="patternTransform" fill="none">
         <g stroke="#cba069" :opacity="frame.knotOpacity">
           <g
             v-for="(blade, index) in [
@@ -120,7 +164,7 @@ const fade = computed(() => 1 - smooth((props.elapsed - 5500) / 1000));
               { x: 1310, y: 180, r: 67 },
             ]"
             :key="index"
-            :transform="`translate(${blade.x} ${blade.y}) scale(1 ${(width / 1600) / (height / 900)}) rotate(${elapsed / (index ? -45 : 55)})`"
+            :transform="`translate(${blade.x} ${blade.y}) scale(1 ${bladeAspect}) rotate(${elapsed / (index ? -45 : 55)})`"
           >
             <path
               :d="sawBlade(blade.r, index ? 18 : 28)"
@@ -176,8 +220,8 @@ const fade = computed(() => 1 - smooth((props.elapsed - 5500) / 1000));
       </g>
       <circle
         v-if="frame.merge > 0.5"
-        :cx="width * (0.5 + frame.merge * 0.42)"
-        :cy="height * 0.5"
+        :cx="vertical ? width * 0.16 : width * (0.5 + frame.merge * 0.42)"
+        :cy="vertical ? height * (0.85 - frame.merge * 0.6) : height * 0.5"
         r="5"
         fill="#b9ffde"
         :opacity="Math.sin(frame.merge * Math.PI)"

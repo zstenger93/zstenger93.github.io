@@ -620,7 +620,7 @@ onBeforeUnmount(() => {
       @click="completeIntro"
     />
   </div>
-  <IntroBackdrop v-if="playing && (terminalVisible || progress < 0.3)" :elapsed="introElapsed" />
+  <IntroBackdrop v-if="playing && (terminalVisible || progress < 0.3)" :elapsed="introElapsed" :orientation="timelineView === 'log' ? 'vertical' : 'horizontal'" />
   <IntroTerminal
     v-if="terminalVisible"
     :terminal-elapsed="terminalElapsed"

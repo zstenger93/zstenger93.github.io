@@ -183,3 +183,30 @@ test("desktop graph fits every rail vertically with readable flexible branch lab
     });
   }
 });
+
+test("phone material follows vertical grain into the compact log rails", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.clock.install();
+  await page.goto("/");
+  const material = page.locator(".intro-material");
+  await expect(material).toHaveAttribute("data-material-layout", "vertical");
+  await page.clock.runFor(700);
+  const coordinates = await material.locator(":scope > g > path").first().getAttribute("d");
+  const numbers = coordinates.match(/-?\d+(?:\.\d+)?/g).map(Number);
+  expect(Math.abs(numbers.at(-1) - numbers[1])).toBeGreaterThan(800);
+  expect(Math.abs(numbers.at(-2) - numbers[0])).toBeLessThan(30);
+  await page.screenshot({ path: "/private/tmp/portfolio-phone-vertical-wood.png" });
+  await page.clock.runFor(2000);
+  await page.screenshot({ path: "/private/tmp/portfolio-phone-vertical-circuit.png" });
+  await page.clock.runFor(3000);
+  const railX = await material.locator(":scope > g > path").evaluateAll(paths => Math.max(...paths.flatMap(path => path.getAttribute('d').match(/-?\d+(?:\.\d+)?/g).map(Number).filter((_, i) => i % 2 === 0))));
+  expect(railX).toBeLessThan(195);
+  await page.screenshot({ path: "/private/tmp/portfolio-phone-vertical-handoff.png" });
+  await page.clock.runFor(8000);
+  await expect(material).toHaveCount(0);
+  await expect(page.locator(".compact-log")).toBeVisible();
+  await expect(page.locator(".portfolio-shell")).toHaveAttribute("data-intro-phase", "ready");
+  expect(errors).toEqual([]);
+});

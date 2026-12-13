@@ -11,7 +11,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "test:browser": "playwright test",
     "validate:content": "node scripts/validate-content.mjs",
-    "build:pages": "npm run build -- --base=/portfolio_website/",
+    "build:pages": "npm run build -- --base=/",
     "deploy": "node scripts/deploy-pages.mjs",
     "test:pages": "playwright test --config playwright.pages.config.js"
   },

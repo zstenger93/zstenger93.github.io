@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 const live = process.env.PORTFOLIO_TEST_URL;
-const baseURL = live ?? "http://127.0.0.1:5175/portfolio_website/";
+const baseURL = live ?? "http://127.0.0.1:5175/";
 export default defineConfig({
   testDir: "./tests/deployment",
   outputDir: "/private/tmp/portfolio-pages-test-results",
@@ -16,7 +16,7 @@ export default defineConfig({
     ? undefined
     : {
         command:
-          "npm run preview -- --port 5175 --strictPort --base=/portfolio_website/",
+          "npm run preview -- --port 5175 --strictPort --base=/",
         url: baseURL,
         reuseExistingServer: false,
       },

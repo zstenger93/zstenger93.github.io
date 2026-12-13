@@ -23,16 +23,25 @@ if (run("git", ["status", "--porcelain"], root, true)) {
     "Commit your source changes before deploying so the published build is reproducible.",
   );
 }
-run("git", ["fetch", "origin", "gh-pages"]);
-const previous = run("git", ["rev-parse", "origin/gh-pages"], root, true);
+const destination = "https://github.com/zstenger93/zstenger93.github.io.git";
+const remote = "pages";
+if (!run("git", ["remote"], root, true).split("\n").includes(remote)) {
+  run("git", ["remote", "add", remote, destination]);
+}
+if (run("git", ["remote", "get-url", remote], root, true) !== destination) {
+  throw new Error(
+    "The pages remote must point to zstenger93/zstenger93.github.io. Refusing to publish elsewhere.",
+  );
+}
+run("git", ["fetch", remote, "gh-pages"]);
+const previous = run("git", ["rev-parse", `${remote}/gh-pages`], root, true);
 const revision = run("git", ["rev-parse", "--short", "HEAD"], root, true);
-const domain = spawnSync("git", ["show", "origin/gh-pages:CNAME"], {
+const domain = spawnSync("git", ["show", `${remote}/gh-pages:CNAME`], {
   cwd: root,
   encoding: "utf8",
 });
 const cname = domain.status === 0 ? domain.stdout.trim() : "";
-const base = cname ? "/" : "/portfolio_website/";
-run("npm", ["run", "build", "--", `--base=${base}`]);
+run("npm", ["run", "build", "--", "--base=/"]);
 const directory = await mkdtemp(join(tmpdir(), "portfolio-pages-"));
 let attached = false;
 try {
@@ -44,6 +53,7 @@ try {
       await rm(join(directory, name), { recursive: true, force: true });
   }
   await cp(join(root, "dist"), directory, { recursive: true });
+  await writeFile(join(directory, "README.md"), "# Zsolt — Life in branches\n");
   if (cname) await writeFile(join(directory, "CNAME"), `${cname}\n`);
   run("git", ["add", "-A"], directory);
   const changed = spawnSync("git", ["diff", "--cached", "--quiet"], {
@@ -64,13 +74,13 @@ try {
         "-c",
         "http.version=HTTP/1.1",
         "push",
-        "origin",
+        remote,
         "HEAD:gh-pages",
       ],
       directory,
     );
     console.log(
-      `Published ${revision} to ${cname ? `https://${cname}/` : "https://zstenger93.github.io/portfolio_website/"}. GitHub Pages will deploy the branch.`,
+      `Published ${revision} to ${cname ? `https://${cname}/` : "https://zstenger93.github.io/"}. GitHub Pages will deploy the branch.`,
     );
   }
 } finally {
