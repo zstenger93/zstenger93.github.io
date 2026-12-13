@@ -190,14 +190,14 @@ test("athletics sits above the other three lower tracks and the six minor races 
   );
 });
 
-test("all merged rails stop where their merge curves begin and life ends at HEAD", () => {
+test("completed rails stop where their merge curves begin and life ends at HEAD", () => {
   const head = commitById("still-becoming");
   assert.equal(GRAPH_END, head.x);
   assert.deepEqual(
     new Set(head.merges),
-    new Set(["athlete", "photography", "travel", "software"]),
+    new Set(["athlete", "photography", "travel", "software", "disenginerate"]),
   );
-  for (const merge of merges) {
+  for (const merge of merges.filter((merge) => !merge.continuing)) {
     const segments = branchSegments(branchById(merge.from));
     assert.ok(
       segments.some((segment) => segment.end === merge.x1),

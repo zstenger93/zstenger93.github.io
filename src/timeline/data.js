@@ -785,6 +785,7 @@ export const commits = [
     summary:
       "A walkthrough of building a basic renderer in C++ and Vulkan, from initial setup to loading and rotating a textured model. I wrote the guide I wished I’d had when starting out, for fellow adventurous souls who’d like their GPU to draw something before they lose their minds.",
     tag: "tutorial",
+    merges: ["disenginerate"],
   },
   {
     id: "still-becoming",
@@ -849,7 +850,7 @@ export function branchPath(branch) {
     .join(" ");
 }
 
-// A merged rail ends at x1 and its merge curve joins the target at x2.
+// A merge joins the target at x2. Its source ends at x1 unless continuing is true.
 // Continuing pursuits rebranch from a later merge, as photography does in Japan.
 export const merges = [
   {
@@ -884,6 +885,14 @@ export const merges = [
     x2: 3560,
   },
   { id: "workshop-germany", from: "workshop", to: "life", x1: 3700, x2: 3800 },
+  {
+    id: "disenginerate-tutorial",
+    from: "disenginerate",
+    to: "software",
+    x1: 5940,
+    x2: 6100,
+    continuing: true,
+  },
   { id: "athlete-life", from: "athlete", to: "life", x1: 6340, x2: GRAPH_END },
   {
     id: "photography-head",
