@@ -583,29 +583,6 @@
   min-width: 48px;
   border-inline: 1px solid #353d49;
 }
-.graph-status {
-  min-height: 37px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 6px 22px;
-  border-top: 1px solid #2b313b;
-  font-family: var(--mono);
-  color: #8f99a9;
-  font-size: 9px;
-}
-.graph-status > span:first-child {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-.status-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--mint);
-}
 .status-divider {
   color: #556171;
   padding: 0 3px;
@@ -624,16 +601,6 @@
 }
 .site-footer p > span {
   color: #747e8c;
-}
-.footer-signature {
-  color: #737e8d;
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 1.2px;
-}
-.footer-signature > span {
-  padding: 0 10px;
-  color: #4a5665;
 }
 @keyframes commit-appear {
   from {
@@ -688,9 +655,6 @@
     font-size: 10px;
   }
   .intro-note {
-    display: none;
-  }
-  .scale-note {
     display: none;
   }
 }
@@ -817,26 +781,7 @@
   .zoom-controls .zoom-value {
     min-width: 43px;
   }
-  .graph-status {
-    padding: 7px 14px;
-    font-size: 8px;
-    gap: 5px;
-  }
-  .graph-status > span:first-child {
-    gap: 4px;
-  }
-  .site-footer {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-    padding: 23px 2px;
-  }
-  .site-footer p {
-    font-size: 11px;
-  }
-  .footer-signature {
-    font-size: 8px;
-  }
+
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -854,9 +799,7 @@
 .commit-date {
   font-size: 10px;
 }
-.overview-label,
-.graph-status,
-.footer-signature {
+.overview-label {
   font-size: 10px;
 }
 /* Alternate captions around a rail to keep nearby commits readable. */

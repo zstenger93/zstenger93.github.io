@@ -40,7 +40,6 @@ import IntroTerminal from "./components/IntroTerminal.vue";
 const panel = ref(null);
 const panelSize = ref({ width: 1200, height: 600 });
 const panelDividers = ref([]);
-const signalsEnabled = ref(true);
 const commandTerminalOpen = ref(false);
 const personality = ref(null);
 const mergeReaction = ref(null);
@@ -166,7 +165,6 @@ const currentBranch = computed(() =>
 const heartbeatEnabled = computed(
   () =>
     introPhase.value === "ready" &&
-    signalsEnabled.value &&
     !reducedMotion.value,
 );
 const {
@@ -524,7 +522,6 @@ function measurePanel() {
     [".graph-toolbar", "bottom"],
     [".graph-legend", "bottom"],
     [".timeline-navigation", "top"],
-    [".graph-status", "top"],
   ].flatMap(([selector, edge]) => {
     const node = panel.value.querySelector(selector);
     return node?.getClientRects().length
@@ -980,46 +977,17 @@ onBeforeUnmount(() => {
           @zoom="changeZoom"
           @reset="resetView"
         />
-        <div class="graph-status intro-chrome" style="--reveal-order: 5">
-          <button
-            type="button"
-            class="heartbeat-toggle"
-            :disabled="reducedMotion"
-            :aria-pressed="signalsEnabled && !reducedMotion"
-            :aria-label="
-              signalsEnabled ? 'Pause heartbeat' : 'Resume heartbeat'
-            "
-            @click="signalsEnabled = !signalsEnabled"
-          >
-            <span aria-hidden="true">{{
-              signalsEnabled && !reducedMotion ? "◉" : "○"
-            }}</span><span>{{
-              reducedMotion
-                ? "Motion off"
-                : signalsEnabled
-                  ? "Heartbeat on"
-                  : "Heartbeat off"
-            }}</span>
-          </button>
-          <span><span class="status-dot"></span>{{ visibleCount }} commits
+      </section>
+      <footer class="site-footer intro-chrome" style="--reveal-order: 5">
+        <p>A few different lives. <span>All of them mine.</span></p>
+        <div class="footer-meta">
+          <span class="footer-counts">{{ visibleCount }} commits
             <span class="status-divider">/</span>
-            {{
-              filter === "all"
-                ? `${branches.length} branches`
-                : branchById(filter).name
-            }}
+            {{ filter === "all" ? `${branches.length} branches` : branchById(filter).name }}
             <span class="status-divider">/</span> one life</span>
-          <span class="scale-note">{{
-                                     timelineView === "log"
-                                       ? "Newest first"
-                                       : "Chapter-spaced timeline"
-                                   }}
+          <span class="footer-timeline">{{ timelineView === "log" ? "Newest first" : "Chapter-spaced timeline" }}
             <span class="status-divider">·</span> 1993–2026</span>
         </div>
-      </section>
-      <footer class="site-footer intro-chrome" style="--reveal-order: 6">
-        <p>A few different lives. <span>All of them mine.</span></p>
-        <span class="footer-signature">ZS <span>/</span> ALWAYS A WORK IN PROGRESS</span>
       </footer>
     </main>
 

@@ -33,6 +33,12 @@ export const aboutTechnologyOrder = {
   ],
 };
 const projectStacks = {
+  "disenginerate-macos-build": ["C++", "Vulkan"],
+  "disenginerate-windows-build": ["C++", "Vulkan"],
+  "disenginerate-first-ui": ["C++", "Vulkan"],
+  "disenginerate-model-types": ["C++", "Vulkan"],
+  "disenginerate-setup-script": ["C++", "Vulkan"],
+  "disenginerate-complex-demos": ["C++", "Vulkan"],
   mapit: ["Python", "JavaScript", "CSS"],
   paincave: ["Python", "Vue.js", "TypeScript", "CSS"],
   wanderlustontheroad: ["Vue.js", "TypeScript", "JavaScript", "CSS"],

@@ -1,9 +1,6 @@
 <script setup>
 import {
-  branches,
   branchById,
-  branchSegments,
-  segmentPath,
   commits,
   years,
   merges,
@@ -14,6 +11,14 @@ import {
   GRAPH_END,
   INTRO_DURATION,
 } from "../timeline/data.js";
+import ConnectionGradients from "./ConnectionGradients.vue";
+import {
+  renderedRails,
+  connectionGradients,
+  gradientId,
+  edgeGradient,
+  edgeStroke,
+} from "../timeline/railGradients.js";
 const props = defineProps({
   graphWidth: { type: Number, required: true },
   graphHeight: { type: Number, required: true },
@@ -33,14 +38,6 @@ const props = defineProps({
   reducedMotion: Boolean,
 });
 const emit = defineEmits(["hover", "leave", "focus", "select"]);
-const renderedRails = branches.flatMap((branch) =>
-  branchSegments(branch).map((segment, index) => ({
-    key: branch.id + "-" + index,
-    branch,
-    path: segmentPath(branch, segment),
-    paused: Boolean(segment.paused),
-  })),
-);
 function branchVisible(id) {
   return props.filter === "all" || props.filter === id;
 }
@@ -87,6 +84,14 @@ function captionStyle(commit) {
       preserveAspectRatio="none"
       aria-hidden="true"
     >
+      <ConnectionGradients
+        prefix="timeline"
+        :connections="connectionGradients"
+      />
+      <ConnectionGradients
+        prefix="ancestry"
+        :connections="ancestryEdges.map(edgeGradient)"
+      />
       <defs>
         <clipPath id="timeline-reveal">
           <rect
@@ -117,7 +122,11 @@ function captionStyle(commit) {
           v-for="rail in renderedRails"
           :key="rail.key"
           :d="rail.path"
-          :stroke="rail.branch.color"
+          :stroke="
+            rail.gradient
+              ? `url(#${gradientId('timeline', `fork-${rail.key}`)})`
+              : rail.branch.color
+          "
           :stroke-dasharray="rail.paused ? '5 7' : undefined"
           class="branch-path"
           :class="{ 'branch-dimmed': !branchVisible(rail.branch.id) }"
@@ -134,7 +143,7 @@ function captionStyle(commit) {
         >
           <path
             :d="mergePath(merge)"
-            :stroke="branchById(merge.from).color"
+            :stroke="`url(#${gradientId('timeline', `merge-${merge.id}`)})`"
             class="merge-path"
             vector-effect="non-scaling-stroke"
           />
@@ -145,7 +154,7 @@ function captionStyle(commit) {
           v-for="edge in ancestryEdges"
           :key="edge.id"
           :d="edge.path"
-          :stroke="edge.color"
+          :stroke="edgeStroke(edge, 'ancestry')"
           class="ancestry-path"
           :stroke-dasharray="edge.paused ? '5 7' : undefined"
           vector-effect="non-scaling-stroke"

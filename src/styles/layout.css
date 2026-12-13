@@ -90,13 +90,27 @@ h1 {
   bottom: auto;
   min-height: 5px;
 }
-.graph-status {
-  flex: 0 0 33px;
-  border-top-color: transparent;
-}
 .site-footer {
-  flex: 0 0 43px;
-  padding-block: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  flex: 0 0 auto;
+  min-height: 43px;
+  padding-block: 8px;
+}
+.footer-meta {
+  display: contents;
+  color: #8f99a9;
+  font: 10px/1.5 var(--mono);
+}
+.footer-counts {
+  justify-self: center;
+}
+.footer-timeline {
+  justify-self: end;
+}
+.footer-counts,
+.footer-timeline {
+  white-space: nowrap;
 }
 .commit-preview {
   max-height: calc(100% - 24px);
@@ -205,23 +219,12 @@ h1 {
     0 0 2px color-mix(in srgb, currentColor, transparent 80%)
   );
 }
-.heartbeat-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 0;
-  border: 0;
-  background: none;
-  font: 10px var(--mono);
-  color: var(--mint);
-}
-.heartbeat-toggle[aria-pressed="false"] {
-  color: #929eaf;
-}
-
-
 @media (max-width: 1050px) {
-  .heartbeat-toggle {
+  .site-footer {
+    gap: 12px;
+  }
+  .site-footer p,
+  .footer-meta {
     font-size: 9px;
   }
 }
@@ -263,35 +266,24 @@ h1 {
     flex-basis: 51px;
     padding: 7px 12px;
   }
-  .graph-status {
-    flex-basis: 32px;
-    padding-inline: 12px;
-  }
-  .graph-status > span:first-of-type {
-    gap: 3px;
-    font-size: 8px;
-  }
-  .graph-status .status-dot,
-  .graph-status .status-divider {
-    display: none;
-  }
-  .heartbeat-toggle {
-    font-size: 8px;
-  }
-  .heartbeat-toggle > span:first-child {
-    display: none;
-  }
   .site-footer {
-    flex-basis: 30px;
-    align-items: center;
-    flex-direction: row;
-    padding-block: 8px;
+    display: flex;
+    min-height: 0;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+    padding-block: 7px;
   }
   .site-footer p {
-    font-size: 9px;
+    font-size: 10px;
   }
-  .footer-signature {
-    display: none;
+  .footer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    font-size: 8px;
   }
   .portfolio-shell[data-intro-phase="terminal"] .graph-panel,
   .portfolio-shell[data-intro-phase="graph"] .graph-panel {
@@ -316,8 +308,7 @@ h1 {
     margin-block: 2px;
   }
   .site-footer {
-    flex-basis: 27px;
-    padding-block: 6px;
+    padding-block: 5px;
   }
 }
 

@@ -350,9 +350,9 @@ test("a connected heartbeat replaces independent signals; clicks trace ancestors
     start,
   );
   await expect(page.locator(".signal-packet")).toHaveCount(0);
-  await page.getByRole("button", { name: "Pause heartbeat" }).click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator(".heartbeat-layer")).toHaveCount(0);
-  await page.getByRole("button", { name: "Resume heartbeat" }).click();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(page.locator(".heartbeat-layer")).toHaveCount(1);
   await selectBranch(page, "photography");
   await page.locator('[data-commit="photography"]').click();

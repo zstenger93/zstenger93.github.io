@@ -20,6 +20,8 @@ import {
 } from "../timeline/compact.js";
 import { technologiesFor } from "../timeline/technologies.js";
 import TechnologyBadges from "./TechnologyBadges.vue";
+import ConnectionGradients from "./ConnectionGradients.vue";
+import { edgeGradient, edgeStroke } from "../timeline/railGradients.js";
 const props = defineProps({
   network: { type: Object, required: true },
   commits: { type: Array, required: true },
@@ -187,6 +189,14 @@ defineExpose({ locate, focusCommit, jumpToYear, anchorId, reset });
         :viewBox="`0 0 ${LOG_RAIL_WIDTH} ${layout.height}`"
         aria-hidden="true"
       >
+        <ConnectionGradients
+          prefix="compact"
+          :connections="
+            layout.edges
+              .filter((edge) => edge.kind === 'fork' || edge.kind === 'merge')
+              .map(edgeGradient)
+          "
+        />
         <defs>
           <clipPath id="log-reveal">
             <rect
@@ -202,7 +212,7 @@ defineExpose({ locate, focusCommit, jumpToYear, anchorId, reset });
             v-for="edge in layout.edges"
             :key="edge.id"
             :d="edge.path"
-            :stroke="edge.color"
+            :stroke="edgeStroke(edge, 'compact')"
             class="log-rail"
             :stroke-dasharray="edge.paused ? '3 5' : undefined"
             :class="{ 'log-ancestor': ancestryIds.has(edge.id) }"

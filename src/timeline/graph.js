@@ -142,7 +142,7 @@ export const branches = [
     segments: [
       {
         start: 4490,
-        join: 4620,
+        join: commitPositions["vulkan-engine"] - 20,
         end: 6340,
         parent: "software",
       },

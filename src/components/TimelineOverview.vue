@@ -1,14 +1,17 @@
 <script setup>
 import { computed, ref } from "vue";
 import {
-  branches,
-  branchPath,
   merges,
   mergePath,
-  branchById,
   GRAPH_WIDTH,
   GRAPH_HEIGHT,
 } from "../timeline/data.js";
+import ConnectionGradients from "./ConnectionGradients.vue";
+import {
+  renderedRails,
+  connectionGradients,
+  gradientId,
+} from "../timeline/railGradients.js";
 const props = defineProps({
   graphWidth: { type: Number, required: true },
   graphHeight: { type: Number, required: true },
@@ -97,21 +100,29 @@ function setOverview(event) {
         :viewBox="`0 0 ${GRAPH_WIDTH} ${GRAPH_HEIGHT}`"
         preserveAspectRatio="none"
       >
+        <ConnectionGradients
+          prefix="overview"
+          :connections="connectionGradients"
+        />
         <path
-          v-for="branch in branches"
-          :key="branch.id"
-          :d="branchPath(branch)"
-          :stroke="branch.color"
+          v-for="rail in renderedRails"
+          :key="rail.key"
+          :d="rail.path"
+          :stroke="
+            rail.gradient
+              ? `url(#${gradientId('overview', `fork-${rail.key}`)})`
+              : rail.branch.color
+          "
           fill="none"
           stroke-width="1.4"
           vector-effect="non-scaling-stroke"
-          :opacity="branchVisible(branch.id) ? 0.65 : 0.12"
+          :opacity="branchVisible(rail.branch.id) ? 0.65 : 0.12"
         />
         <path
           v-for="merge in merges"
           :key="merge.id"
           :d="mergePath(merge)"
-          :stroke="branchById(merge.from).color"
+          :stroke="`url(#${gradientId('overview', `merge-${merge.id}`)})`"
           fill="none"
           stroke-width="1"
           vector-effect="non-scaling-stroke"
