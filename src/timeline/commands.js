@@ -128,7 +128,7 @@ export function executeCommand(input, context = {}) {
           line(`# ${description}`, "muted"),
           line(command, "accent"),
         ]),
-        line("Security through obscurity. Defeated by reading.", "muted"),
+        line("Congratulations. You’ve bypassed a security system consisting entirely of optimism.", "muted"),
       ],
     };
   }
