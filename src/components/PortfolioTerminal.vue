@@ -1,4 +1,5 @@
 <script setup>
+import CloseIcon from "./CloseIcon.vue";
 import { nextTick, onActivated, onDeactivated, onBeforeUnmount, ref } from "vue";
 import { completeCommand, executeCommand } from "../timeline/commands.js";
 
@@ -140,7 +141,7 @@ onBeforeUnmount(unwatchViewport);
         aria-label="Close terminal"
         @click="emit('close')"
       >
-        ×
+        <CloseIcon />
       </button>
     </header>
     <div
@@ -250,6 +251,10 @@ h2 {
   color: #94a2b6;
 }
 .shell-close {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  flex: 0 0 auto;
   border: 0;
   background: none;
   color: #bac6d6;

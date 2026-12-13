@@ -1,4 +1,5 @@
 <script setup>
+import CloseIcon from "./components/CloseIcon.vue";
 import {
   computed,
   nextTick,
@@ -14,8 +15,7 @@ import ConflictTitle from "./components/ConflictTitle.vue";
 import CompactLog from "./components/CompactLog.vue";
 import TimelineGraph from "./components/TimelineGraph.vue";
 import TimelineOverview from "./components/TimelineOverview.vue";
-import TechnologyBadges from "./components/TechnologyBadges.vue";
-import { technologiesFor } from "./timeline/technologies.js";
+import { previewSummary } from "./timeline/previews.js";
 import AboutCommit from "./components/AboutCommit.vue";
 import { linkedCommit } from "./timeline/links.js";
 import { placeLabels, sampleRails } from "./timeline/layout.js";
@@ -23,7 +23,6 @@ import { useHeartbeat } from "./timeline/useHeartbeat.js";
 import {
   branches,
   branchById,
-  branchQuips,
   commits,
   GRAPH_HEIGHT,
   GRAPH_END,
@@ -160,11 +159,6 @@ const graphHeight = computed(
 const visibleCount = computed(
   () => commits.filter((commit) => branchVisible(commit.branch)).length,
 );
-const currentYear = computed(() => {
-  const x =
-    ((scrollLeft.value + viewWidth.value / 2) / graphWidth.value) * GRAPH_WIDTH;
-  return [...years].reverse().find((item) => item.x <= x)?.year ?? 1993;
-});
 const currentBranch = computed(() =>
   activeCommit.value ? branchById(activeCommit.value.branch) : null,
 );
@@ -380,9 +374,6 @@ function leavePreview() {
     hovered.value = null;
     nextTick(updatePreview);
   }, 160);
-}
-function tracePreview(commit) {
-  openCommit(commit);
 }
 function toggleCommit(commit) {
   if (pinned.value === commit.id) closePreview();
@@ -773,7 +764,7 @@ onBeforeUnmount(() => {
             </button>
           </div>
           <div class="toolbar-actions">
-            <div class="select-control">
+            <div v-if="smallScreen" class="select-control">
               <label class="sr-only" for="branch-filter">Filter branches</label><select
                 id="branch-filter"
                 :value="filter"
@@ -789,9 +780,9 @@ onBeforeUnmount(() => {
                 </option>
               </select><span aria-hidden="true">⌄</span>
             </div>
-            <div class="select-control year-select">
+            <div v-if="smallScreen" class="select-control year-select">
               <label class="sr-only" for="year-jump">Jump to year</label><select id="year-jump" v-model="jumpYear" @change="jumpToYear">
-                <option value="">Jump to year</option>
+                <option value="">Year</option>
                 <option
                   v-for="year in years"
                   :key="year.year"
@@ -801,7 +792,6 @@ onBeforeUnmount(() => {
                 </option>
               </select><span aria-hidden="true">⌄</span>
             </div>
-            <div class="toolbar-divider"></div>
             <OnyxButton
               v-if="playing"
               :inert="true"
@@ -823,6 +813,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div
+          v-if="!smallScreen"
           class="graph-legend intro-chrome"
           style="--reveal-order: 1"
           aria-label="Timeline branches"
@@ -837,6 +828,12 @@ onBeforeUnmount(() => {
               selected: filter === branch.id,
             }"
             :aria-pressed="filter === branch.id"
+            :data-branch="branch.id"
+            :title="
+              filter === branch.id
+                ? 'Show all branches'
+                : `Filter to ${branch.name}`
+            "
             @click="changeFilter(filter === branch.id ? 'all' : branch.id)"
           >
             <span class="legend-rail" aria-hidden="true"></span>{{ branch.name
@@ -936,7 +933,7 @@ onBeforeUnmount(() => {
                 aria-label="Close commit preview"
                 @click="closePreview"
               >
-                ×
+                <CloseIcon />
               </button>
             </div>
             <p class="preview-event-name">
@@ -944,53 +941,14 @@ onBeforeUnmount(() => {
             </p>
             <h2>{{ activeCommit.subject }}</h2>
             <p class="preview-date">{{ activeCommit.date }}</p>
-            <TechnologyBadges
-              :items="technologiesFor(activeCommit)"
-              :limit="3"
-            />
-            <p class="preview-summary">{{ activeCommit.summary }}</p>
-            <p class="commit-quip">
-              // {{ activeCommit.quip ?? branchQuips[activeCommit.branch] }}
+            <p class="preview-summary">
+              {{ previewSummary(activeCommit.summary) }}
             </p>
-            <p
-              v-if="activeCommit.id === 'japan'"
-              class="language-pack"
-              role="status"
-            >
-              {{
-                mergeReaction?.id === "japan"
-                  ? "Installing language pack: 日本語…"
-                  : "Language pack ready: 日本語"
-              }}
-            </p>
-            <button
-              type="button"
-              class="trace-button"
-              @click="tracePreview(activeCommit)"
-            >
-              {{ heartTracing ? "Tracing parents…" : "Trace history" }}
-            </button>
-            <div v-if="activeCommit.merges" class="preview-merge">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 14 14"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3 2v10m8-10c0 5-8 3-8 8"
-                  stroke="currentColor"
-                  fill="none"
-                /></svg>{{
-                activeCommit.merges.map((id) => branchById(id).name).join(", ")
-              }}
-              + {{ currentBranch.name }}
-            </div>
             <div class="preview-footer">
               <button
                 type="button"
                 class="open-details"
-                @click="tracePreview(activeCommit)"
+                @click="openCommit(activeCommit)"
               >
                 Open commit
               </button><span v-if="activeCommit.tag === 'HEAD'" class="head-tag">HEAD</span><span v-else class="preview-event-type">{{
@@ -1058,23 +1016,6 @@ onBeforeUnmount(() => {
                 : branchById(filter).name
             }}
             <span class="status-divider">/</span> one life</span>
-          <div v-show="timelineView === 'graph'" class="pan-controls">
-            <button
-              type="button"
-              aria-label="Pan timeline earlier"
-              :disabled="scrollLeft < 2"
-              @click="pan(-1)"
-            >
-              ‹
-            </button><span>{{ currentYear }}</span><button
-              type="button"
-              aria-label="Pan timeline later"
-              :disabled="scrollLeft + viewWidth >= graphWidth - 2"
-              @click="pan(1)"
-            >
-              ›
-            </button>
-          </div>
           <span class="scale-note">{{
                                      timelineView === "log"
                                        ? "Newest first"

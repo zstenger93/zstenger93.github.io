@@ -48,10 +48,11 @@ h1 {
 }
 .graph-legend {
   flex-shrink: 0;
-  flex-wrap: nowrap;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  overflow-x: visible;
   min-height: 43px;
   padding-block: 10px;
+  row-gap: 6px;
   scrollbar-width: none;
   border-bottom-color: transparent;
 }
@@ -217,13 +218,7 @@ h1 {
 .heartbeat-toggle[aria-pressed="false"] {
   color: #929eaf;
 }
-.commit-quip {
-  margin: 0 0 14px;
-  padding: 9px 0 0;
-  border-top: 1px solid #ffffff0a;
-  color: var(--branch-color);
-  font: 10px/1.7 var(--mono);
-}
+
 
 @media (max-width: 1050px) {
   .heartbeat-toggle {

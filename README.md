@@ -50,6 +50,8 @@ The former React application, Tailwind configuration, icon collections, and 3D s
 - `src/timeline/data.js`: combines content and positions and exposes the public timeline API.
 - `src/timeline/travel.js`: travel text and dates. Quiet commits remain selectable even when their graph labels are hidden.
 - `src/timeline/stories.js`: longer project and experience sections inside commit cards.
+- `src/timeline/places.js`: card locations. Use a documented place name; only add map coordinates for a verified venue. Thun’s expandable map lives inside the bottom Location section. City and regional reference coordinates are in `src/maps/places.js` and displayed at lower coordinate precision; exact venue coordinates take precedence. Clicking the place expands its map, with a Google Maps link below.
+- `src/timeline/races.js`: athlete event formats and distances. Every athlete card shows Event, Distance (or Swim / bike / run), and Location.
 - `src/timeline/photos.js`: image sources, responsive variants, dimensions, alt text, and captions. An ordered array creates a manual gallery; a single object displays one photo.
 - `src/timeline/technologies.js`: spoken languages, curated About technologies, and project technologies. Reorder `aboutTechnologyOrder` arrays to arrange the About badges, move names between arrays to change their group, or reorder the object keys to arrange groups. The About list displays exactly the configured names, independently of project stacks; project-card badges continue to follow the project descriptions.
 - `src/components/AboutCommit.vue`: biography, portrait, and About presentation.
@@ -87,13 +89,13 @@ The script expects `763740853.JPG`, `profpic.jpg`, and `hbf.jpeg`. It preserves 
 
 The first visit in a browser tab plays a terminal `git push`, followed by a chronological graph reveal and traced dividers with staggered controls. Replay and skip are available; reduced-motion preferences immediately show the completed page.
 
-Desktop defaults to the horizontal graph. Phones default to a compact vertical Git history with collapsible years and can switch to Graph. Both views share filters, commit data, selection, and ancestry. The draggable overview navigates the horizontal graph while native scrolling and keyboard navigation remain available.
+Desktop defaults to the horizontal graph. Phones default to a compact vertical Git history with collapsible years and can switch to Graph. Both views share filters, commit data, selection, and ancestry. Desktop filters branches through the clickable legend; clicking the selected branch again shows all branches. The legend wraps so every branch stays visible. Phones use the branch and year dropdowns without a duplicate legend. The draggable overview navigates the horizontal graph while native scrolling and keyboard navigation remain available. Earlier/later buttons and the desktop year dropdown have been removed.
 
-A single living heartbeat follows the graph, splits at forks, and rejoins at merges. Selecting a commit traces its ancestors. Branch reactions include shutter, toolpath, compilation, and ECG effects. The title briefly resolves a merge conflict on hover, focus, or tap, with a 16-second cooldown. Motion respects reduced-motion preferences.
+A single living heartbeat follows the graph, splits at forks, and rejoins at merges. Hover previews show the opening sentence, shortened at a word boundary when needed, with an ellipsis when more follows. They offer one Open commit action; clicking the timeline commit also opens it. Full descriptions, technologies and comments live in the opened card. Selecting a commit traces its ancestors. Branch reactions include shutter, toolpath, compilation, and ECG effects. The title briefly resolves a merge conflict on hover, focus, or tap, with a 16-second cooldown. Motion respects reduced-motion preferences.
 
 Open the life terminal with `>_` or Ctrl/Cmd+K. It supports browser-local commands, history, completion, and clickable log entries. Commands are allowlisted simulations: they do not execute system commands or access GitHub. Start with `help` or `man life`.
 
-Graph captions are measured after fonts load and placed around real curves and neighboring nodes by `src/timeline/layout.js`. Displaced captions receive dotted leaders. About and commit cards restore focus on dismissal without forcing a rectangle on the launching control; Tab and arrow-key navigation enable focus indicators again.
+Graph captions are measured after fonts load and placed around real curves and neighboring nodes by `src/timeline/layout.js`. Displaced captions receive dotted leaders. Mobile commit cards use nearly the full viewport, leaving a small area above for dismissal. A tap or click outside closes the commit card and consumes that click; dragging outside and interacting inside keep it open. Timeline commit buttons, branch filtering and main navigation remain directly usable while a card is open. About and commit cards restore focus on dismissal without forcing a rectangle on the launching control; Tab and arrow-key navigation enable focus indicators again.
 
 ## Preparing media
 
@@ -126,4 +128,25 @@ Reuse an image's existing `name` and `folder` to refresh it in place. A new name
 
 Styles remain global so the extracted components retain the same appearance. `src/index.css` imports the smaller stylesheets in their original cascade order; keep that order when editing responsive overrides.
 
-The Thun card demonstrates optional `location` metadata (`label`, `venue`, `latitude`, `longitude`, and `zoom`) in `biography.js`. `CommitLocation.vue` expands a read-only 210px map only on request, uses the branch colour for its pin, and offers an OpenStreetMap link. Visible tiles are loaded directly from OpenStreetMap with attribution and standard browser caching; the rest of the portfolio does not depend on map availability. Tile source and Mercator placement live in `src/maps/coordinates.js`. Venue coordinates mark the race area, not an asserted exact finish-line position.
+The Thun card demonstrates optional `location` metadata (`label`, `venue`, `latitude`, `longitude`, and `zoom`) in `biography.js`. `CommitLocation.vue` expands a read-only 210px map only on request, uses the branch colour for its pin, and offers a Google Maps link. Visible tiles are loaded directly from OpenStreetMap with attribution and standard browser caching; the rest of the portfolio does not depend on map availability. Tile source and Mercator placement live in `src/maps/coordinates.js`. Venue coordinates mark the race area, not an asserted exact finish-line position.
+
+
+## Race route previews
+
+Every athlete card except the Hockenheim event expands its distance row into an animated course and synchronised elevation profile. Triathlons offer All/Swim/Bike/Run controls; single-leg races have one run trace. Replay redraws once, and reduced motion reveals the completed route immediately. Opening a location or course scrolls only the card’s reading area to reveal it where space permits. Route fitting uses fractional zoom with native OpenStreetMap tiles for tight framing.
+
+Each `public/routes/*.json` snapshot loads only when opened. Tiles keep OpenStreetMap attribution; course geometry and elevation still work when tiles fail. Heartbeat repeats the organizer’s loop 19 times, with the distance axis scaled to the supplied 117 km. The map marker tracks each lap while the elevation profile reveals the full sequence. Repeated-lap previews allow 800 ms per lap and show a lap counter. The latest published Erkner and full Trollinger courses are 2026 versions and are labelled accordingly. Third-party Budapest, Rome and ebm-papst sources are labelled “Course source” rather than “Official course”.
+
+`scripts/race-routes.json` records source links, checked dates, input filenames, distances and any repeated laps. Source GPX downloads stay outside the repository. JSON source files contain ordered `[latitude, longitude, elevation]` points converted from the organizers’ shared Komoot/Strava routes. The ebm-papst half uses the public course polyline with elevations interpolated from its published distance/elevation samples. The organizer’s Kraichgau run track is one lap; preparation repeats it twice for the documented two-lap race.
+
+To regenerate snapshots after reviewing source updates:
+
+```sh
+node scripts/prepare-routes.mjs /path/to/downloads
+```
+
+The preparation helper preserves route bends and elevation changes while reducing point count. `src/maps/routes.js` reveals map and profile geometry using the same distance fraction. Chart distances use advertised leg distances; elevations come from source samples. The Thun-only compatibility command remains available:
+
+```sh
+node scripts/prepare-thun-route.mjs /path/to/GPX YYYY-MM-DD
+```

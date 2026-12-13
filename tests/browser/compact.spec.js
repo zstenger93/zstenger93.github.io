@@ -1,3 +1,4 @@
+import { selectBranch, navigateToYear } from "./navigation.js";
 import { expect, test } from "@playwright/test";
 
 test("phones default to compact history, preserve topology, fold years and remember the graph option", async ({
@@ -62,7 +63,7 @@ test("compact selection supports shared details, Back/Forward, year jumps, filte
   await expect(
     log.locator('[data-log-commit="ironman-thun"]'),
   ).toBeInViewport();
-  await page.getByLabel("Jump to year", { exact: true }).selectOption("2018");
+  await navigateToYear(page, "2018");
   await expect(log.locator('[data-log-year="2018"]')).toBeInViewport();
   await log.locator('[data-log-commit="photography"]').click();
   await expect(page).toHaveURL(/commit=photography/);
@@ -74,14 +75,10 @@ test("compact selection supports shared details, Back/Forward, year jumps, filte
   await page.goForward();
   await expect(page.locator("#commit-details")).toBeVisible();
   await page.getByRole("button", { name: "Close commit details" }).click();
-  await page
-    .getByLabel("Filter branches", { exact: true })
-    .selectOption("software");
+  await selectBranch(page, "software");
   await expect(log.locator(".log-row")).toHaveCount(10);
   await expect(log.locator(".technology-badges").first()).toContainText("C++");
-  await page
-    .getByLabel("Filter branches", { exact: true })
-    .selectOption("disenginerate");
+  await selectBranch(page, "disenginerate");
   await expect(log.locator(".log-row")).toHaveCount(1);
   await expect(log.locator(".technology-badges").first()).toContainText(
     "Vulkan",
@@ -91,9 +88,7 @@ test("compact selection supports shared details, Back/Forward, year jumps, filte
     "Disenginerate",
   );
   await page.getByRole("button", { name: "Close commit details" }).click();
-  await page
-    .getByLabel("Filter branches", { exact: true })
-    .selectOption("software");
+  await selectBranch(page, "software");
   await log.locator('[data-log-commit="disenginerate-start"]').focus();
   await page.keyboard.press("ArrowDown");
   await expect(log.locator('[data-log-commit="schwarz-it"]')).toBeFocused();
@@ -115,9 +110,7 @@ test("desktop keeps the horizontal default and compact layout fits very short ph
         document.documentElement.scrollHeight <= innerHeight,
     ),
   ).toBe(true);
-  await page
-    .getByLabel("Filter branches", { exact: true })
-    .selectOption("software");
+  await selectBranch(page, "software");
   const overlaps = await page
     .locator(".log-row")
     .evaluateAll((nodes) =>

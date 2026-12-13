@@ -1,0 +1,266 @@
+[
+  {
+    "id": "thun",
+    "title": "IRONMAN Switzerland Thun",
+    "source": "https://www.ironman.com/races/im-switzerland/course",
+    "checked": "2026-12-13",
+    "legs": [
+      {
+        "id": "swim",
+        "name": "Swim",
+        "file": "thun-swim.gpx",
+        "distance": 3.8,
+        "color": "#78bff0",
+        "source": "https://www.ironman.com/sites/default/files/2025-03/IRONMAN%20Switzerland%20Thun%20-%20Swim%203.8.gpx"
+      },
+      {
+        "id": "bike",
+        "name": "Bike",
+        "file": "thun-bike.gpx",
+        "distance": 180,
+        "color": "#e4bc75",
+        "source": "https://www.ironman.com/sites/default/files/2025-03/IRONMAN%20Switzerland%20Thun%20-%20Bike%20Course%20180.gpx"
+      },
+      {
+        "id": "run",
+        "name": "Run",
+        "file": "thun-run.gpx",
+        "distance": 42.2,
+        "color": "#87d2b2",
+        "source": "https://www.ironman.com/sites/default/files/2025-07/IRONMAN%20Switzerland%20Thun%20-%20Run%2042.2.gpx"
+      }
+    ]
+  },
+  {
+    "id": "trollinger-marathon",
+    "title": "Trollinger Marathon",
+    "source": "https://www.trollinger-marathon.de/infocenter/tipps-zur-vorbereitung/laufstrecke/",
+    "checked": "2026-12-13",
+    "note": "2026 course",
+    "legs": [
+      {
+        "id": "run",
+        "name": "Run",
+        "file": "trollinger-0.gpx",
+        "distance": 42.195,
+        "color": "#87d2b2",
+        "source": "https://www.trollinger-marathon.de/wp-content/uploads/2026/03/HTM_Trollinger_Marathon_2026.gpx"
+      }
+    ]
+  },
+  {
+    "id": "trollinger-half",
+    "title": "Trollinger Half Marathon",
+    "source": "https://www.trollinger-marathon.de/infocenter/tipps-zur-vorbereitung/laufstrecke/",
+    "checked": "2026-12-13",
+    "legs": [
+      {
+        "id": "run",
+        "name": "Run",
+        "file": "trollinger-1.gpx",
+        "distance": 21.1,
+        "color": "#87d2b2",
+        "source": "https://www.trollinger-marathon.de/wp-content/uploads/2025/02/Trollinger-Halbmarathon-2025.gpx"
+      }
+    ]
+  },
+  {
+    "id": "metzinger-half",
+    "title": "Metzinger Half Marathon",
+    "source": "https://www.ermstal-marathon.de/mehr/streckenverlauf",
+    "checked": "2026-12-13",
+    "legs": [
+      {
+        "id": "run",
+        "name": "Run",
+        "file": "metz-points.json",
+        "distance": 21.1,
+        "color": "#87d2b2",
+        "source": "https://www.komoot.com/tour/708478514?share_token=acNOA8VRAwgE8anF63mDGOlX9547us17c9ABQVjHFBZdQQJhN1"
+      }
+    ]
+  },
+  {
+    "id": "ironman-erkner",
+    "title": "IRONMAN 70.3 Erkner",
+    "source": "https://www.ironman.com/races/im703-erkner/course",
+    "checked": "2026-12-13",
+    "note": "2026 course",
+    "legs": [
+      {
+        "id": "swim",
+        "name": "Swim",
+        "file": "erkner-swim-points.json",
+        "distance": 1.9,
+        "color": "#78bff0",
+        "source": "https://www.strava.com/routes/3302289445200552732"
+      },
+      {
+        "id": "bike",
+        "name": "Bike",
+        "file": "erkner-0.gpx",
+        "distance": 90,
+        "color": "#e4bc75",
+        "source": "https://www.ironman.com/sites/default/files/2026-08/70.3%20Erkner%20Bike%202026.gpx"
+      },
+      {
+        "id": "run",
+        "name": "Run",
+        "file": "erkner-1.gpx",
+        "distance": 21.1,
+        "color": "#87d2b2",
+        "source": "https://www.ironman.com/sites/default/files/2026-08/70.3%20Erkner%20Run%20alle%20Runden_0.gpx"
+      }
+    ]
+  },
+  {
+    "id": "budapest-marathon",
+    "title": "SPAR Budapest Marathon 2025",
+    "source": "https://www.goandrace.com/en/map/2025/spar-budapest-marathon-2025-course-map-1.php",
+    "checked": "2026-12-13",
+    "sourceLabel": "Course source",
+    "legs": [
+      {
+        "id": "run",
+        "name": "Run",
+        "file": "budapest-0.gpx",
+        "distance": 42.195,
+        "color": "#87d2b2",
+        "source": "https://www.goandrace.com/gpx/2025/10/12/spar-budapest-marathon-2025-budapest-2025-track.gpx?t=1797159934"
+      }
+    ]
+  },
+  {
+    "id": "rome-marathon",
+    "title": "Run Rome The Marathon 2026",
+    "source": "https://www.goandrace.com/it/mappa/2026/maratona-di-roma-2026-percorso-di-gara-1.php",
+    "checked": "2026-12-13",
+    "sourceLabel": "Course source",
+    "legs": [
+      {
+        "id": "run",
+        "name": "Run",
+        "file": "rome-0.gpx",
+        "distance": 42.195,
+        "color": "#87d2b2",
+        "source": "https://www.goandrace.com/gpx/2026/03/22/run-rome-the-marathon-2026-roma-2026-percorso.gpx?t=1797159934"
+      }
+    ]
+  },
+  {
+    "id": "kraichgau-5150",
+    "title": "5150 Kraichgau",
+    "source": "https://www.ironman.com/races/5150-kraichgau/course",
+    "checked": "2026-12-13",
+    "legs": [
+      {
+        "id": "swim",
+        "name": "Swim",
+        "file": "kraichgau-0.gpx",
+        "distance": 1.5,
+        "color": "#78bff0",
+        "source": "https://www.ironman.com/sites/default/files/2026-03/Schwimmstrecke%205150Kra2026.gpx"
+      },
+      {
+        "id": "bike",
+        "name": "Bike",
+        "file": "kraichgau-1.gpx",
+        "distance": 40,
+        "color": "#e4bc75",
+        "source": "https://www.ironman.com/sites/default/files/2026-03/Radstrecke%205150Kra2026_0.gpx"
+      },
+      {
+        "id": "run",
+        "name": "Run",
+        "file": "kraichgau-2.gpx",
+        "distance": 10,
+        "color": "#87d2b2",
+        "source": "https://www.ironman.com/sites/default/files/2026-03/Laufstrecke%205150Kra2026.gpx",
+        "laps": 2
+      }
+    ]
+  },
+  {
+    "id": "ironman-leipzig",
+    "title": "IRONMAN 70.3 Leipzig",
+    "source": "https://www.ironman.com/races/im703-leipzig/course",
+    "checked": "2026-12-13",
+    "legs": [
+      {
+        "id": "swim",
+        "name": "Swim",
+        "file": "leipzig-0.gpx",
+        "distance": 1.9,
+        "color": "#78bff0",
+        "source": "https://www.ironman.com/sites/default/files/2026-05/Swim%20Course%20IM703Leipzig2026_1Loop.gpx"
+      },
+      {
+        "id": "bike",
+        "name": "Bike",
+        "file": "leipzig-1.gpx",
+        "distance": 90,
+        "color": "#e4bc75",
+        "source": "https://www.ironman.com/sites/default/files/2026-05/Bike%20Course_B2_IM703Leipzig2026_1Loop.gpx"
+      },
+      {
+        "id": "run",
+        "name": "Run",
+        "file": "leipzig-2.gpx",
+        "distance": 21.1,
+        "color": "#87d2b2",
+        "source": "https://www.ironman.com/sites/default/files/2026-07/Run%20Course%20IM703Leipzig2026_3loops_new.gpx"
+      }
+    ]
+  },
+  {
+    "id": "ebm-papst-half",
+    "title": "ebm-papst Half Marathon",
+    "source": "https://youb.app/de/races/ebm-papst-marathon/",
+    "checked": "2026-12-13",
+    "sourceLabel": "Course source",
+    "elevationSource": "Public downsampled elevation profile interpolated along the published course polyline.",
+    "legs": [
+      {
+        "id": "run",
+        "name": "Run",
+        "file": "ebm-points.json",
+        "distance": 21.097,
+        "color": "#87d2b2",
+        "source": "https://youb.app/de/races/ebm-papst-marathon/"
+      }
+    ]
+  },
+  {
+    "id": "gaffenberglauf",
+    "title": "Gaffenberglauf",
+    "source": "https://absolute-run-kaufmann.de/gaffenberglauf/",
+    "checked": "2026-12-13",
+    "legs": [
+      {
+        "id": "run",
+        "name": "Run",
+        "file": "gaffen-points.json",
+        "distance": 13,
+        "color": "#87d2b2",
+        "source": "https://www.komoot.com/tour/1989441273?share_token=aSW1kdPBu1sLlTWUwWB4pLaUlyiO7AsoLQy1J25fTUemfFUEG8"
+      }
+    ]
+  },
+  {
+    "id": "heartbeat-ultra",
+    "title": "Heartbeat Ultra",
+    "source": "https://www.heartbeat-ultra.de/das-event",
+    "checked": "2026-12-13",
+    "legs": [
+      {
+        "id": "run",
+        "name": "Run",
+        "file": "heartbeat-points.json",
+        "distance": 117,
+        "color": "#87d2b2",
+        "source": "https://www.komoot.com/tour/3368272063?share_token=ak827vBArKLCpHj9NVk6Jr2o5L7O368Dvx5YUSIQG3YQcdTtoa",
+        "laps": 19
+      }
+    ]
+  }
+]

@@ -56,7 +56,7 @@ export const commitPhotos = {
       avifSrcset:
         "/images/races/thun-480.avif 480w, /images/races/thun-960.avif 960w, /images/races/thun-1440.avif 1440w",
       width: 1922,
-      height: 3408,
+      height: 2928,
       alt: "Zsolt beside the water in Thun, holding his Ironman Switzerland finisher medal.",
       caption: "Ironman Thun · July 2026",
     },

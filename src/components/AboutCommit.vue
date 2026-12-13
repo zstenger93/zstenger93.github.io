@@ -1,4 +1,5 @@
 <script setup>
+import CloseIcon from "./CloseIcon.vue";
 import { spokenLanguages, technologyGroups } from "../timeline/technologies.js";
 import TechnologyBadges from "./TechnologyBadges.vue";
 const stackGroups = technologyGroups();
@@ -31,7 +32,7 @@ const portrait = {
         autofocus
         @click="emit('close')"
       >
-        ×
+        <CloseIcon />
       </button>
     </header>
     <div class="about-commit-scroll">
@@ -202,6 +203,7 @@ const portrait = {
   color: #d7dfe9;
 }
 .about-close {
+  padding: 0;
   width: 36px;
   height: 36px;
   display: grid;

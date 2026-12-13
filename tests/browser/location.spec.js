@@ -15,6 +15,8 @@ test("Thun map loads only on expansion, shows a pin and resets with commit navig
   await page.goto("/?commit=ironman-thun");
   const panel = page.locator("#commit-details");
   const toggle = panel.locator(".location-toggle");
+  await expect(panel.locator(".details-intro .commit-location")).toHaveCount(0);
+  await expect(panel.locator(".details-facts .commit-location")).toHaveCount(1);
   await expect(toggle).toContainText("46.7395° N");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   expect(requests).toEqual([]);
@@ -22,13 +24,14 @@ test("Thun map loads only on expansion, shows a pin and resets with commit navig
   await expect(panel.locator(".map-pin")).toBeVisible();
   await expect.poll(() => requests.length).toBeGreaterThan(0);
   await expect(
-    panel.getByRole("link", { name: /Open larger map/ }),
-  ).toHaveAttribute("href", /mlat=46.73946/);
+    panel.getByRole("link", { name: /Open in Google Maps/ }),
+  ).toHaveAttribute("href", /google.com\/maps\/search.*46.73946%2C7.63205/);
   await expect(
     panel.getByRole("link", { name: "© OpenStreetMap contributors" }),
   ).toBeVisible();
   await panel.getByRole("button", { name: /Next commit/ }).click();
-  await expect(panel.locator(".commit-location")).toHaveCount(0);
+  await expect(panel.locator(".chapter-map")).toHaveCount(0);
+  await expect(toggle).toContainText("Leipzig");
   await panel.getByRole("button", { name: /Previous commit/ }).click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
@@ -53,4 +56,38 @@ test("the phone map fits the card and retains coordinates when tile loading fail
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+});
+
+test("photos round their visible edges and close icons are centred on desktop and phone", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const id of ["ironman-erkner", "audi-kreathon"]) {
+      await page.goto(`/?commit=${id}`);
+      const image = page.locator(".details-photo img");
+      await expect
+        .poll(() =>
+          image.evaluate((img) => img.complete && img.naturalWidth > 0),
+        )
+        .toBe(true);
+      await expect(image).toHaveCSS("border-radius", "9px");
+      const ratioError = await image.evaluate((img) =>
+        Math.abs(img.width / img.height - img.naturalWidth / img.naturalHeight),
+      );
+      expect(ratioError).toBeLessThan(0.01);
+      const button = await page.locator(".details-close").boundingBox();
+      const icon = await page.locator(".details-close svg").boundingBox();
+      expect(
+        Math.abs(button.x + button.width / 2 - icon.x - icon.width / 2),
+      ).toBeLessThan(1);
+      expect(
+        Math.abs(button.y + button.height / 2 - icon.y - icon.height / 2),
+      ).toBeLessThan(1);
+      await expect(
+        page.locator(".details-facts .location-toggle"),
+      ).toContainText("°");
+    }
+  }
 });

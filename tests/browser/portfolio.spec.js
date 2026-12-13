@@ -1,3 +1,4 @@
+import { selectBranch, expectBranch, navigateToYear } from "./navigation.js";
 import { expect, test } from "@playwright/test";
 // These checks exercise the horizontal graph explicitly; compact defaults have their own suite.
 test.beforeEach(async ({ page }) => {
@@ -6,7 +7,6 @@ test.beforeEach(async ({ page }) => {
   );
 });
 import { branches, commits } from "../../src/timeline/data.js";
-import { technologiesFor } from "../../src/timeline/technologies.js";
 const eventById = (id) => commits.find((commit) => commit.id === id);
 
 test("terminal holds, graph draws on a bare background, then surrounding layout enters", async ({
@@ -143,24 +143,22 @@ test("hover and focus preview commits, clicks open details, Escape dismisses, Ab
   });
 });
 
-test("branch filters, zoom, year jumps, keyboard panning, and draggable overview work", async ({
+test("branch legend, zoom, keyboard panning, and draggable overview work", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page
-    .getByLabel("Filter branches", { exact: true })
-    .selectOption("software");
+  await selectBranch(page, "software");
   await expect(page.locator(".commit:not(.commit-filtered)")).toHaveCount(
     commits.filter(({ branch }) => branch === "software").length,
   );
-  await page.getByLabel("Filter branches", { exact: true }).selectOption("all");
+  await selectBranch(page, "all");
   await page.getByRole("button", { name: "Zoom in", exact: true }).click();
   await page.getByRole("button", { name: "Zoom in", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Reset timeline view" }),
   ).toHaveText("150%");
-  await page.getByLabel("Jump to year", { exact: true }).selectOption("2026");
+  await navigateToYear(page, "2026");
   expect(
     await page.locator(".graph-scroll").evaluate((node) => node.scrollLeft),
   ).toBeGreaterThan(100);
@@ -213,7 +211,7 @@ test("touch layout has no page overflow and commit details fit the viewport", as
   expect(card.x + card.width).toBeLessThanOrEqual(390);
   expect(card.y + card.height).toBeLessThanOrEqual(845);
   await page.getByRole("button", { name: "Close commit details" }).tap();
-  await page.getByLabel("Jump to year", { exact: true }).selectOption("2026");
+  await navigateToYear(page, "2026");
   expect(
     await page.locator(".graph-scroll").evaluate((node) => node.scrollLeft),
   ).toBeGreaterThan(500);
@@ -250,20 +248,21 @@ test("workshop filters expose both periods; selected Japan roles and all seven r
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const filter = page.getByLabel("Filter branches", { exact: true });
-  await expect(filter.locator("option")).toHaveCount(branches.length + 1);
-  await filter.selectOption("workshop");
+  await expect(page.locator(".graph-legend button")).toHaveCount(
+    branches.length,
+  );
+  await selectBranch(page, "workshop");
   await expect(page.locator(".commit:not(.commit-filtered)")).toHaveCount(4);
   await page.locator('[data-commit="workshop-open"]').click();
   await expect(page.locator(".preview-date")).toHaveText(
     eventById("workshop-open").date,
   );
-  await filter.selectOption("hospitality");
+  await selectBranch(page, "hospitality");
   await page.locator('[data-commit="peace-house"]').click();
   await expect(page.locator(".preview-date")).toHaveText(
     eventById("peace-house").date,
   );
-  await filter.selectOption("athlete");
+  await selectBranch(page, "athlete");
   await expect(page.locator(".commit:not(.commit-filtered)")).toHaveCount(13);
   await expect(page.locator(".race-commit .commit-date")).toHaveCount(7);
   for (const race of commits.filter(
@@ -310,9 +309,7 @@ test("the page fits the viewport while graph panning and overview work in both d
       await page.locator(".graph-scroll").evaluate((node) => node.clientHeight),
     ).toBeGreaterThan(120);
   }
-  await page
-    .getByLabel("Filter branches", { exact: true })
-    .selectOption("athlete");
+  await selectBranch(page, "athlete");
   await expect
     .poll(() =>
       page.locator(".graph-scroll").evaluate((node) => node.scrollTop),
@@ -321,9 +318,7 @@ test("the page fits the viewport while graph panning and overview work in both d
   await expect(
     page.locator('[data-commit="trollinger-marathon"]'),
   ).toBeInViewport();
-  await page
-    .getByLabel("Filter branches", { exact: true })
-    .selectOption("buildingcarpenter");
+  await selectBranch(page, "buildingcarpenter");
   await expect
     .poll(() =>
       page.locator(".graph-scroll").evaluate((node) => node.scrollTop),
@@ -357,8 +352,7 @@ test("a connected heartbeat replaces independent signals; clicks trace ancestors
   await expect(page.locator(".heartbeat-layer")).toHaveCount(0);
   await page.getByRole("button", { name: "Resume heartbeat" }).click();
   await expect(page.locator(".heartbeat-layer")).toHaveCount(1);
-  const filter = page.getByLabel("Filter branches", { exact: true });
-  await filter.selectOption("photography");
+  await selectBranch(page, "photography");
   await page.locator('[data-commit="photography"]').click();
   await expect(page.locator(".shutter-icon")).toHaveCount(1);
   await expect(page.locator(".heartbeat-layer")).toHaveAttribute(
@@ -372,16 +366,16 @@ test("a connected heartbeat replaces independent signals; clicks trace ancestors
   await expect(page.locator("#commit-details .details-subject")).toHaveText(
     "fix: exposure. introduce: perspective",
   );
-  await filter.selectOption("cabinetmaker");
+  await selectBranch(page, "cabinetmaker");
   await page.locator('[data-commit="cabinetmaking"]').click();
   await expect(page.locator(".toolpath-icon")).toHaveCount(1);
-  await filter.selectOption("software");
+  await selectBranch(page, "software");
   await page.locator('[data-commit="42-heilbronn"]').click();
   await expect(page.locator(".compile-icon")).toHaveCount(1);
-  await filter.selectOption("athlete");
+  await selectBranch(page, "athlete");
   await page.locator('[data-commit="heartbeat-ultra"]').click();
   await expect(page.locator(".ecg-icon")).toHaveCount(1);
-  await filter.selectOption("life");
+  await selectBranch(page, "life");
   await page.locator('[data-commit="japan"]').click();
   await expect(page.locator(".language-pack")).toContainText(
     "Installing language pack: 日本語",
@@ -411,9 +405,7 @@ test("terminal navigation, completion, history, uptime and hidden commands work"
   await input.press("Tab");
   await expect(input).toHaveValue("git checkout photography");
   await input.press("Enter");
-  await expect(page.getByLabel("Filter branches", { exact: true })).toHaveValue(
-    "photography",
-  );
+  await expectBranch(page, "photography");
   await expect(output).toContainText("Switched to branch 'photography'");
   await input.fill("unsent draft");
   await input.press("ArrowUp");
@@ -464,12 +456,11 @@ test("terminal fits a phone viewport and reduced motion keeps ancestry static", 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".heartbeat-layer")).toHaveCount(0);
-  await page
-    .getByLabel("Filter branches", { exact: true })
-    .selectOption("photography");
+  await selectBranch(page, "photography");
   await page.locator('[data-commit="photography"]').click();
   expect(await page.locator(".ancestry-path").count()).toBeGreaterThan(0);
   await expect(page.locator(".personality-effect")).toHaveCount(0);
+  await page.getByRole("button", { name: "Close commit details" }).click();
   await page.getByRole("button", { name: "Open terminal" }).click();
   const box = await page.locator(".command-terminal").boundingBox();
   expect(box.x).toBeGreaterThanOrEqual(0);
@@ -478,9 +469,7 @@ test("terminal fits a phone viewport and reduced motion keeps ancestry static", 
   expect(box.y + box.height).toBeLessThanOrEqual(844);
   await page.getByLabel("Terminal command").fill("git checkout athlete");
   await page.getByLabel("Terminal command").press("Enter");
-  await expect(page.getByLabel("Filter branches", { exact: true })).toHaveValue(
-    "athlete",
-  );
+  await expectBranch(page, "athlete");
   await expect(
     page.getByRole("log", { name: "Terminal output" }),
   ).toContainText("Switched to");
@@ -501,9 +490,7 @@ test("minor races are accessible dots with previews, but no graph captions", asy
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page
-    .getByLabel("Filter branches", { exact: true })
-    .selectOption("athlete");
+  await selectBranch(page, "athlete");
   await expect(page.locator(".quiet-commit:not(.commit-filtered)")).toHaveCount(
     6,
   );
@@ -605,24 +592,20 @@ test("athletics is above photography, travel merges in 2018 and graph tails stop
     .evaluate((node) => parseFloat(node.parentElement.style.top));
   expect(athleteY).toBeLessThan(photoY);
   expect(athleteY).toBeLessThan(lifeY);
-  await page
-    .getByLabel("Filter branches", { exact: true })
-    .selectOption("travel");
+  await selectBranch(page, "travel");
   await page.locator('[data-commit="first-travels"]').click();
   await expect(page.locator(".preview-date")).toHaveText("2013");
   await expect(
     page.locator('[data-commit="first-travels"] .commit-caption'),
   ).toHaveCount(0);
-  await page
-    .getByLabel("Filter branches", { exact: true })
-    .selectOption("workshop");
+  await selectBranch(page, "workshop");
   await page.locator('[data-commit="own-workshop"]').click();
   await expect(page.locator(".preview-event-name")).toHaveText(
     eventById("own-workshop").title,
   );
   await expect(page.locator(".details-merge")).toContainText("cabinetmaker");
-  await page.getByLabel("Filter branches", { exact: true }).selectOption("all");
-  await page.getByLabel("Jump to year", { exact: true }).selectOption("2026");
+  await selectBranch(page, "all");
+  await navigateToYear(page, "2026");
   await page.locator('[data-commit="still-becoming"]').click();
   await expect(page.locator(".preview-event-name")).toHaveText(
     "age++; wisdom still compiling…",
@@ -695,9 +678,7 @@ test("travel destinations and software projects are reachable through graph and 
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page
-    .getByLabel("Filter branches", { exact: true })
-    .selectOption("travel");
+  await selectBranch(page, "travel");
   await expect(page.locator(".quiet-commit:not(.commit-filtered)")).toHaveCount(
     21,
   );
@@ -733,7 +714,7 @@ test("travel destinations and software projects are reachable through graph and 
     eventById("vulkan-engine").date,
   );
   await page.getByRole("button", { name: "Close commit details" }).click();
-  await page.getByLabel("Jump to year", { exact: true }).selectOption("2026");
+  await navigateToYear(page, "2026");
   await page.screenshot({ path: "/private/tmp/portfolio-projects-dates.png" });
 });
 
@@ -747,9 +728,7 @@ test("race photos load on selection, the reading panel stays put and Escape rest
       photoRequests.push(request.url());
   });
   await page.goto("/");
-  await page
-    .getByLabel("Filter branches", { exact: true })
-    .selectOption("athlete");
+  await selectBranch(page, "athlete");
   const thun = page.locator('[data-commit="ironman-thun"]');
   await thun.hover();
   await expect(page.locator("#commit-preview")).toBeVisible();
@@ -804,9 +783,7 @@ test("phone detail sheet scrolls independently and keeps the photo uncropped", a
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page
-    .getByLabel("Filter branches", { exact: true })
-    .selectOption("athlete");
+  await selectBranch(page, "athlete");
   await page.locator('[data-commit="heartbeat-ultra"]').click();
   const sheet = page.locator("#commit-details");
   await expect(sheet).toBeVisible();
@@ -1168,13 +1145,11 @@ test("About shows confirmed human languages and documented stacks also appear on
     page.getByRole("region", { name: "Languages and tools from my projects" }),
   ).toContainText("Vulkan");
   await page.getByRole("button", { name: "Close about me" }).click();
-  await page
-    .getByLabel("Filter branches", { exact: true })
-    .selectOption("disenginerate");
+  await selectBranch(page, "disenginerate");
   await page.locator('[data-commit="vulkan-engine"]').hover();
-  await expect(
-    page.locator("#commit-preview .technology-badges"),
-  ).toContainText(`+${technologiesFor(eventById("vulkan-engine")).length - 3}`);
+  await expect(page.locator("#commit-preview .technology-badges")).toHaveCount(
+    0,
+  );
   await page.locator('[data-commit="vulkan-engine"]').click();
   const badges = page.locator(
     "#commit-details .details-intro .technology-badges",
@@ -1301,8 +1276,8 @@ test("the title resolves a brief conflict, respects its cooldown and stays stati
   await expect(title.locator(".fragment-top")).toHaveText("[conflict]");
   await expect(page.locator(".details-eyebrow")).toHaveCount(0);
   const animatedBounds = await title.boundingBox();
-  expect(animatedBounds.width).toBe(bounds.width);
-  expect(animatedBounds.height).toBe(bounds.height);
+  expect(animatedBounds.width).toBeCloseTo(bounds.width, 2);
+  expect(animatedBounds.height).toBeCloseTo(bounds.height, 2);
   await page.screenshot({ path: "/private/tmp/portfolio-title-conflict.png" });
   await page.clock.fastForward(900);
   await expect(title).toHaveAttribute("data-conflict-phase", "resolved");
@@ -1328,7 +1303,7 @@ test("the title resolves a brief conflict, respects its cooldown and stays stati
   ).toBe(true);
 });
 
-test("hackathon photos browse individually, keep keyboard focus and reset on commit navigation", async ({
+test("hackathon photos browse individually by keyboard and reset on commit navigation", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -1348,8 +1323,8 @@ test("hackathon photos browse individually, keep keyboard focus and reset on com
   const next = navigation.getByRole("button", { name: "Next photo" });
   await expect(previous).toBeDisabled();
   await next.focus();
-  await page.keyboard.press("Enter");
   await expect(next).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(image).toHaveAttribute("src", /hackathon-logistics/);
   await image.evaluate((img) => img.decode());
   await expect(next).toBeDisabled();

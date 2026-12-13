@@ -191,19 +191,7 @@
   color: #b7d6ca;
   font: 10px/1.7 var(--mono);
 }
-.trace-button {
-  border: 1px solid #465267;
-  border-radius: 4px;
-  padding: 6px 9px;
-  margin: 0 0 12px;
-  background: transparent;
-  color: #b7c8db;
-  font: 10px var(--mono);
-}
-.trace-button:hover {
-  background: #2a3848;
-  color: #eef4fa;
-}
+
 .main-navigation > .terminal-launch {
   color: var(--mint);
   font: 17px var(--mono);

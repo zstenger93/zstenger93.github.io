@@ -133,3 +133,50 @@ test("previous portfolio stories map to real commits and preserve distinct proje
     0,
   );
 });
+
+test("every race has event, distance and exactly one location fact", () => {
+  for (const commit of commits.filter((item) => item.branch === "athlete")) {
+    const facts = detailsFor(commit).facts;
+    assert.equal(facts.length, 3, commit.id);
+    assert.equal(facts[0].label, "Event", commit.id);
+    assert.ok(["Distance", "Swim / bike / run"].includes(facts[1].label));
+    assert.equal(facts[2].label, "Location", commit.id);
+    assert.ok(facts[2].location.label, commit.id);
+  }
+  assert.equal(
+    detailsFor(commits.find((item) => item.id === "hockenheim-secret")).facts[1]
+      .value,
+    "Not specified",
+  );
+});
+
+test("travel, schools, hackathons and workplaces have a location", () => {
+  const ids = [
+    "42-heilbronn",
+    "high-school",
+    "cabinetmaking",
+    "buildingcarpentry",
+    "porsche-hackathon",
+    "audi-kreathon",
+    "leanspace-hackathon",
+    "schwarz-it",
+    "burjan-butor",
+    "nagy-es-tarsai",
+    "pal-csaba",
+    "english-club",
+    "peace-house",
+    "downtown-kyoto",
+    "nature-resort",
+    "evergreen-hostel",
+  ];
+  for (const commit of commits.filter(
+    (item) => item.branch === "travel" || ids.includes(item.id),
+  )) {
+    assert.equal(
+      detailsFor(commit).facts.filter((fact) => fact.label === "Location")
+        .length,
+      1,
+      commit.id,
+    );
+  }
+});

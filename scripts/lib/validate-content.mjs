@@ -1,5 +1,14 @@
 export function validateContent(
-  { branches, commits, merges, stories, photos, positions },
+  {
+    branches,
+    commits,
+    merges,
+    stories,
+    photos,
+    positions,
+    places = {},
+    races = {},
+  },
   assetExists = () => true,
 ) {
   const errors = [];
@@ -61,6 +70,8 @@ export function validateContent(
     ["Story", stories],
     ["Photo", photos],
     ["Position", positions],
+    ["Place", places],
+    ["Race", races],
   ])
     for (const id of Object.keys(entries))
       if (!commitIds.has(id)) errors.push(`${label}: orphan entry '${id}'`);

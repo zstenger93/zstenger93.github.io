@@ -1,4 +1,5 @@
 <script setup>
+import CloseIcon from "./CloseIcon.vue";
 import {
   computed,
   nextTick,
@@ -9,6 +10,7 @@ import {
 } from "vue";
 import { commits, branchById, branchQuips } from "../timeline/data.js";
 import CommitLocation from "./CommitLocation.vue";
+import CommitRoute from "./CommitRoute.vue";
 import TechnologyBadges from "./TechnologyBadges.vue";
 import { technologiesFor } from "../timeline/technologies.js";
 import { detailsFor } from "../timeline/details.js";
@@ -41,6 +43,41 @@ async function copyLink() {
   }
 }
 
+let pointerStart;
+function rememberPointer(event) {
+  pointerStart =
+    event.button === 0
+      ? {
+          x: event.clientX,
+          y: event.clientY,
+          outside: !root.value?.contains(event.target),
+        }
+      : null;
+}
+function dismissOutside(event) {
+  const start = pointerStart;
+  pointerStart = null;
+  if (
+    !start?.outside ||
+    event.detail === 0 ||
+    event.button !== 0 ||
+    root.value?.contains(event.target) ||
+    document.querySelector("dialog[open]") ||
+    Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8
+  )
+    return;
+  // Deliberate navigation remains usable while a card is open.
+  if (
+    event.target.closest(
+      ".graph-legend, [data-commit], [data-log-commit], .main-navigation",
+    )
+  )
+    return;
+  // Consume the dismissing click so the control behind the card does not activate.
+  event.preventDefault();
+  event.stopPropagation();
+  emit("close");
+}
 const mobile = ref(false);
 let mobileQuery;
 function onScreenChange() {
@@ -50,10 +87,14 @@ onMounted(() => {
   mobileQuery = window.matchMedia("(max-width: 700px)");
   onScreenChange();
   mobileQuery.addEventListener("change", onScreenChange);
+  document.addEventListener("pointerdown", rememberPointer, true);
+  document.addEventListener("click", dismissOutside, true);
 });
-onBeforeUnmount(() =>
-  mobileQuery?.removeEventListener("change", onScreenChange),
-);
+onBeforeUnmount(() => {
+  mobileQuery?.removeEventListener("change", onScreenChange);
+  document.removeEventListener("pointerdown", rememberPointer, true);
+  document.removeEventListener("click", dismissOutside, true);
+});
 const content = ref(null);
 const branch = computed(() => branchById(props.commit.branch));
 const details = computed(() => detailsFor(props.commit));
@@ -108,7 +149,7 @@ watch(() => props.commit.id, resetContent);
           aria-label="Close commit details"
           @click="emit('close')"
         >
-          ×
+          <CloseIcon />
         </button>
       </header>
       <div ref="content" :key="commit.id" class="details-content">
@@ -118,7 +159,6 @@ watch(() => props.commit.id, resetContent);
           </h2>
           <p class="details-subject">{{ commit.subject }}</p>
           <p class="preview-date">{{ commit.date }}</p>
-          <CommitLocation v-if="commit.location" :key="commit.id" :location="commit.location" :commit-id="commit.id" />
           <TechnologyBadges :items="technologies" />
           <p v-if="copyNotice" class="details-share-notice" role="status">
             {{ copyNotice }}
@@ -213,7 +253,10 @@ watch(() => props.commit.id, resetContent);
                   section.date
                 }}</small>
               </summary>
-              <p v-if="section.tools && !technologies.length" class="story-tools">
+              <p
+                v-if="section.tools && !technologies.length"
+                class="story-tools"
+              >
                 {{ section.tools }}
               </p>
               <ul>
@@ -224,9 +267,31 @@ watch(() => props.commit.id, resetContent);
             </details>
           </section>
           <dl v-if="details.facts.length" class="details-facts">
-            <div v-for="fact in details.facts" :key="fact.label">
-              <dt>{{ fact.label }}</dt>
-              <dd>{{ fact.value }}</dd>
+            <div
+              v-for="fact in details.facts"
+              :key="fact.label"
+              :class="{
+                'fact-location': fact.location,
+                'fact-route': fact.route,
+              }"
+            >
+              <dt :class="{ 'fact-hidden-label': fact.location || fact.route }">
+                {{ fact.label }}
+              </dt>
+              <dd>
+                <CommitLocation
+                  v-if="fact.location"
+                  :key="commit.id"
+                  :location="fact.location"
+                  :commit-id="commit.id"
+                /><CommitRoute
+                  v-else-if="fact.route"
+                  :key="commit.id"
+                  :src="fact.route"
+                  :label="fact.label"
+                  :distance="fact.value"
+                /><template v-else>{{ fact.value }}</template>
+              </dd>
             </div>
           </dl>
           <div v-if="commit.merges || commit.forks" class="details-merge">
@@ -247,7 +312,9 @@ watch(() => props.commit.id, resetContent);
                 : "Language pack ready: 日本語"
             }}
           </p>
-          <p class="details-quip">// {{ commit.quip ?? branchQuips[commit.branch] }}</p>
+          <p class="details-quip">
+            // {{ commit.quip ?? branchQuips[commit.branch] }}
+          </p>
         </div>
       </div>
       <footer class="details-actions" aria-label="Commits on this branch">
@@ -332,6 +399,9 @@ watch(() => props.commit.id, resetContent);
   background: currentColor;
 }
 .details-close {
+  padding: 0;
+  flex: 0 0 auto;
+  line-height: 1;
   display: grid;
   place-items: center;
   width: 32px;
@@ -414,25 +484,31 @@ watch(() => props.commit.id, resetContent);
 .details-photo {
   margin: 0 22px 22px;
 }
+.details-photo picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .details-photo img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
   max-height: 48vh;
   object-fit: contain;
   background: transparent;
-  border-radius: 6px;
+  border-radius: 9px;
 }
 .details-photo.photo-cutout img {
   background: transparent;
   border-radius: 0;
 }
 .photo-gallery picture {
-  display: block;
   height: min(34dvh, 300px);
 }
-.photo-gallery img {
-  height: 100%;
+.details-photo.photo-gallery img {
+  width: auto;
+  height: auto;
   max-height: 100%;
   background: transparent;
 }
@@ -550,6 +626,25 @@ watch(() => props.commit.id, resetContent);
   border-bottom: 1px solid #ffffff10;
   font-size: 14px;
 }
+.details-facts > .fact-location {
+  display: block;
+}
+.details-facts > .fact-route {
+  display: block;
+}
+.fact-hidden-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.details-facts .fact-location dd,
+.details-facts .fact-route dd {
+  text-align: left;
+}
 .details-facts dt {
   color: #8f9cab;
 }
@@ -630,9 +725,9 @@ a:focus-visible {
 @media (max-width: 700px) {
   .commit-details {
     position: fixed;
-    inset: auto 0 0;
+    inset: max(24px, 6dvh, env(safe-area-inset-top)) 0 0;
     width: 100%;
-    height: min(78dvh, 760px);
+    height: auto;
     border: 1px solid #46515f;
     border-bottom: 0;
     border-radius: 16px 16px 0 0;

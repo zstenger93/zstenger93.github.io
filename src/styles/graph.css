@@ -79,12 +79,7 @@
 .year-select select {
   width: 127px;
 }
-.toolbar-divider {
-  width: 1px;
-  height: 20px;
-  background: #343a44;
-  margin: 0 2px;
-}
+
 .toolbar-actions .onyx-button {
   font-family: inherit;
   font-size: 12px;
@@ -443,6 +438,7 @@
   background: var(--branch-color);
 }
 .close-preview {
+  padding: 0;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -482,16 +478,7 @@
   line-height: 1.8;
   margin: 0 0 15px;
 }
-.preview-merge {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--branch-color);
-  font-family: var(--mono);
-  font-size: 9px;
-  padding: 9px 0;
-  border-top: 1px solid #ffffff0a;
-}
+
 .preview-footer {
   margin: 0 -19px;
   padding: 11px 19px;
@@ -622,20 +609,6 @@
 .status-divider {
   color: #556171;
   padding: 0 3px;
-}
-.pan-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.pan-controls button {
-  border: 0;
-  background: none;
-  font-size: 19px;
-  line-height: 20px;
-  height: 23px;
-  width: 24px;
-  color: #b7c1d0;
 }
 .site-footer {
   display: flex;
@@ -796,9 +769,6 @@
   .year-select {
     flex: 0.9;
   }
-  .toolbar-divider {
-    display: none;
-  }
   .toolbar-actions .onyx-button {
     font-size: 10px;
     min-width: 0;
@@ -854,12 +824,6 @@
   }
   .graph-status > span:first-child {
     gap: 4px;
-  }
-  .pan-controls {
-    gap: 4px;
-  }
-  .pan-controls button {
-    width: 20px;
   }
   .site-footer {
     align-items: flex-start;
