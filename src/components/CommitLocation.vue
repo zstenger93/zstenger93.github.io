@@ -1,7 +1,12 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch, nextTick } from "vue";
 import { revealInCard } from "../maps/reveal.js";
-import { formatCoordinates, mapTiles, mapURL } from "../maps/coordinates.js";
+import {
+  formatCoordinates,
+  mapTiles,
+  mapURL,
+  placeMapView,
+} from "../maps/coordinates.js";
 const props = defineProps({
   location: { type: Object, required: true },
   commitId: { type: String, required: true },
@@ -15,11 +20,20 @@ const hasMap = computed(
     Number.isFinite(props.location.latitude) &&
     Number.isFinite(props.location.longitude),
 );
-const coordinates = computed(() =>
-  hasMap.value ? formatCoordinates(props.location) : "",
+const coordinates = computed(
+  () =>
+    props.location.mapCaption ??
+    (props.location.points?.length
+      ? `${props.location.points.length} places`
+      : props.location.regional
+        ? "Regional overview"
+        : hasMap.value
+          ? formatCoordinates(props.location)
+          : ""),
 );
+const view = computed(() => placeMapView(props.location, width.value, 210));
 const tiles = computed(() =>
-  hasMap.value ? mapTiles(props.location, width.value, 210) : [],
+  hasMap.value ? mapTiles(view.value.center, width.value, 210) : [],
 );
 const unavailable = computed(
   () =>
@@ -45,8 +59,14 @@ onBeforeUnmount(() => observer?.disconnect());
 
 <template>
   <div class="commit-location">
+    <div v-if="location.virtual" class="location-virtual">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m8 6-5 6 5 6m8-12 5 6-5 6m-2-15-4 18" />
+      </svg>
+      <span class="location-place">{{ location.label }}</span>
+    </div>
     <button
-      v-if="hasMap"
+      v-else-if="hasMap"
       type="button"
       class="location-toggle"
       :aria-expanded="expanded"
@@ -92,7 +112,12 @@ onBeforeUnmount(() => observer?.disconnect());
             v-for="tile in tiles"
             :key="tile.key"
             :src="tile.src"
-            :style="{ left: `${tile.left}px`, top: `${tile.top}px` }"
+            :style="{
+              left: `${tile.left}px`,
+              top: `${tile.top}px`,
+              width: `${tile.size}px`,
+              height: `${tile.size}px`,
+            }"
             width="256"
             height="256"
             alt=""
@@ -101,15 +126,61 @@ onBeforeUnmount(() => observer?.disconnect());
           />
         </div>
         <span class="map-north" aria-hidden="true">↑ N</span>
-        <svg class="map-pin" viewBox="0 0 24 32" aria-hidden="true">
+        <svg
+          v-if="view.pins.length"
+          class="map-leaders"
+          :viewBox="`0 0 ${width} 210`"
+          aria-hidden="true"
+        >
+          <g v-for="pin in view.pins" :key="pin.label">
+            <line
+              :x1="pin.anchorLeft"
+              :y1="pin.anchorTop"
+              :x2="pin.left"
+              :y2="pin.top"
+            />
+            <circle
+              v-if="pin.left !== pin.anchorLeft || pin.top !== pin.anchorTop"
+              :cx="pin.anchorLeft"
+              :cy="pin.anchorTop"
+              r="2"
+            />
+          </g>
+        </svg>
+        <span
+          v-for="(pin, index) in view.pins"
+          :key="pin.label"
+          class="map-stop"
+          :style="{ left: `${pin.left}px`, top: `${pin.top}px` }"
+          aria-hidden="true"
+        >{{ index + 1 }}</span>
+        <svg
+          v-if="!location.points && !location.regional"
+          class="map-pin"
+          viewBox="0 0 24 32"
+          aria-hidden="true"
+        >
           <path d="M12 31S1 18 1 12a11 11 0 1 1 22 0c0 6-11 19-11 19Z" />
           <circle cx="12" cy="12" r="3.5" />
         </svg>
-        <span class="map-venue">{{ location.venue ?? location.label }}</span>
-        <span v-if="unavailable" class="map-unavailable">Map unavailable. Coordinates are shown above.</span>
+        <span v-if="!location.points" class="map-venue">{{
+          location.venue ?? location.label
+        }}</span>
+        <span v-if="unavailable" class="map-unavailable">Map unavailable. Open this location in Google Maps below.</span>
       </div>
+      <ol v-if="location.points" class="map-stops">
+        <li v-for="point in location.points" :key="point.label">
+          <a :href="mapURL(point)" target="_blank" rel="noopener noreferrer">{{
+            point.label
+          }}</a>
+        </li>
+      </ol>
       <div class="map-footer">
-        <a :href="mapURL(location)" target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a>
+        <a
+          :href="mapURL(location.points ? view.center : location)"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Open in Google Maps <span aria-hidden="true">↗</span></a>
         <a
           href="https://www.openstreetmap.org/copyright"
           target="_blank"
@@ -124,7 +195,8 @@ onBeforeUnmount(() => observer?.disconnect());
 .commit-location {
   margin: 0;
 }
-.location-toggle {
+.location-toggle,
+.location-virtual {
   display: flex;
   align-items: flex-start;
   gap: 9px;
@@ -138,13 +210,24 @@ onBeforeUnmount(() => observer?.disconnect());
   color: #b6c2d0;
   cursor: pointer;
 }
-.location-toggle > svg {
+.location-toggle > svg,
+.location-virtual > svg {
   width: 15px;
   height: 20px;
   margin-top: 1px;
   flex: 0 0 auto;
   stroke: var(--branch-color);
   stroke-width: 1.5;
+}
+.location-virtual {
+  cursor: default;
+}
+.location-virtual > svg {
+  stroke: #85d6b3;
+}
+.location-virtual .location-place {
+  color: #85d6b3;
+  font-family: var(--mono);
 }
 .location-place {
   min-width: 0;
@@ -236,6 +319,40 @@ onBeforeUnmount(() => observer?.disconnect());
   color: #d3dce8;
   background: #10151be8;
   font: 10px/1.5 var(--mono);
+}
+.map-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--branch-color);
+  fill: var(--branch-color);
+  stroke-width: 1;
+}
+.map-stop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #111820;
+  border-radius: 50%;
+  background: var(--branch-color);
+  color: #111820;
+  font: bold 11px var(--mono);
+  box-shadow: 0 2px 3px #0009;
+}
+.map-stops {
+  margin: 0;
+  padding: 10px 12px 2px 32px;
+  background: #141b22;
+  color: var(--branch-color);
+  font: 11px/1.8 var(--mono);
+}
+.map-stops a {
+  color: #b6c2d0;
+  text-underline-offset: 3px;
 }
 .map-footer {
   display: flex;

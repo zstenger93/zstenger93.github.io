@@ -91,3 +91,70 @@ test("photos round their visible edges and close icons are centred on desktop an
     }
   }
 });
+
+test("supplied hometowns map correctly while software locations stay fictional", async ({
+  page,
+}) => {
+  const requests = [];
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route("https://tile.openstreetmap.org/**", (route) => {
+    requests.push(route.request().url());
+    return route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#ddd"/></svg>',
+    });
+  });
+  await page.goto("/?commit=workshop-open");
+  await expect(page.locator(".location-toggle")).toContainText("Ajka, Hungary");
+  await page.goto("/?commit=english-club");
+  await expect(page.locator(".location-toggle")).toContainText(
+    "Hinasecho Hinase",
+  );
+  await page.locator(".location-toggle").click();
+  await expect(
+    page.getByRole("link", { name: "Hinasecho Hinase, Japan", exact: true }),
+  ).toHaveAttribute("href", /34.7333%2C134.2667/);
+  await page.goto("/?commit=mapit");
+  requests.length = 0;
+  const location = page.locator(".location-virtual");
+  await expect(location).toHaveText("In the Matrix");
+  await expect(location.locator("a, button")).toHaveCount(0);
+  await expect(page.locator(".location-toggle, .chapter-map")).toHaveCount(0);
+  await location.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "/private/tmp/portfolio-matrix-location.png" });
+  expect(requests).toEqual([]);
+});
+
+test("chapter maps show all named stops without clipping pins on phones", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("https://tile.openstreetmap.org/**", (route) =>
+    route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"/>',
+    }),
+  );
+  for (const [id, count] of [
+    ["travel-jordan", 5],
+    ["travel-egypt", 7],
+    ["peace-house", 6],
+    ["evergreen-hostel", 9],
+    ["germany", 8],
+  ]) {
+    await page.goto(`/?commit=${id}`);
+    await page.locator(".location-toggle").click();
+    await expect(page.locator(".map-stop")).toHaveCount(count);
+    await expect(page.locator(".map-stops a")).toHaveCount(count);
+    const map = await page.locator(".chapter-map").boundingBox();
+    for (const pin of await page.locator(".map-stop").all()) {
+      const bounds = await pin.boundingBox();
+      expect(bounds.x).toBeGreaterThan(map.x);
+      expect(bounds.x + bounds.width).toBeLessThan(map.x + map.width);
+      expect(bounds.y).toBeGreaterThan(map.y);
+      expect(bounds.y + bounds.height).toBeLessThan(map.y + map.height);
+    }
+    await page.screenshot({ path: `/private/tmp/${id}-location.png` });
+  }
+});

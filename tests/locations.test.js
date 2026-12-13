@@ -4,6 +4,7 @@ import {
   formatCoordinates,
   mapTiles,
   mapURL,
+  placeMapView,
 } from "../src/maps/coordinates.js";
 test("coordinates retain hemisphere and link to the same pinned location", () => {
   const location = { latitude: -46.73946, longitude: 7.63205, zoom: 13 };
@@ -45,12 +46,18 @@ test("tile requests stay valid across the dateline and at polar limits", () => {
   }
 });
 
-test("approximate place references show rounded coordinates and all located commits can expand a map", async () => {
+test("real places expand maps while fictional software locations remain unmapped", async () => {
   const { commits } = await import("../src/timeline/data.js");
   const { placeFor } = await import("../src/timeline/places.js");
   for (const commit of commits) {
     const place = placeFor(commit);
     if (!place) continue;
+    if (place.virtual) {
+      assert.equal(place.label, "In the Matrix");
+      assert.equal(place.latitude, undefined);
+      assert.equal(place.longitude, undefined);
+      continue;
+    }
     assert.ok(
       Number.isFinite(place.latitude) && Number.isFinite(place.longitude),
       commit.id,
@@ -76,4 +83,50 @@ test("fractional map zoom keeps native tile requests integral and positions them
     assert.match(new URL(tile.src).pathname, /^\/10\/\d+\/\d+\.png$/);
     assert.ok(Math.abs(tile.size - 256 * 2 ** (zoom - 10)) < 1e-8);
   }
+});
+
+test("multi-stop travel maps fit every named destination on phone and desktop", async () => {
+  const { placeFor } = await import("../src/timeline/places.js");
+  for (const [id, count] of [
+    ["travel-jordan", 5],
+    ["travel-egypt", 7],
+    ["first-travels", 3],
+    ["travel-norway", 2],
+    ["peace-house", 6],
+    ["downtown-kyoto", 2],
+    ["english-club", 3],
+    ["nature-resort", 3],
+    ["evergreen-hostel", 9],
+    ["living-in-tokyo", 2],
+    ["germany", 8],
+    ["travel-croatia", 2],
+    ["travel-morocco-2019", 2],
+    ["travel-morocco-2024", 2],
+  ]) {
+    const place = placeFor({ id });
+    assert.equal(place.points.length, count);
+    for (const width of [280, 640]) {
+      const view = placeMapView(place, width, 210);
+      assert.equal(view.pins.length, count);
+      assert.ok(view.center.zoom > 0);
+      for (let i = 0; i < view.pins.length; i++)
+        for (let j = i + 1; j < view.pins.length; j++)
+          assert.ok(
+            Math.hypot(
+              view.pins[i].left - view.pins[j].left,
+              view.pins[i].top - view.pins[j].top,
+            ) >= 27.99,
+          );
+      for (const pin of view.pins) {
+        assert.ok(pin.left >= 35.99 && pin.left <= width - 35.99);
+        assert.ok(pin.top >= 43.9 && pin.top <= 166.1);
+        assert.equal(
+          new URL(mapURL(pin)).searchParams.get("query"),
+          `${pin.latitude},${pin.longitude}`,
+        );
+      }
+    }
+  }
+  const desert = placeFor({ id: "travel-morocco-2019" });
+  assert.equal(new URL(mapURL(desert)).searchParams.get("query"), "Morocco");
 });

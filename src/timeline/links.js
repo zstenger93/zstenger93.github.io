@@ -11,6 +11,7 @@ export function commitURL(id, href) {
 export function linkedCommit(href) {
   const requested = new URL(href).searchParams.get("commit");
   const aliases = {
+    "travel-middle-east": "travel-jordan",
     hackathons: "porsche-hackathon",
     "buildingcarpentry-end": "pal-csaba",
     "cabinetmaking-pause": "workshop-pause",

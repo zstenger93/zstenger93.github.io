@@ -81,6 +81,9 @@ const portrait = {
                 own excuses for avoiding them.
               </p>
             </div>
+            <blockquote class="about-quote">
+              “The comfort zone is a beautiful place… but nothing grows there.”
+            </blockquote>
             <div class="about-message-line">
               <span class="about-diff-sign" aria-hidden="true">+</span>
               <p>
@@ -311,6 +314,15 @@ const portrait = {
   color: #b9c3cf;
   font-size: 16px;
   line-height: 1.7;
+}
+.about-quote {
+  margin: 2px 0 2px 24px;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid #85d6b34d;
+  color: #99a8b8;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.75;
 }
 .about-languages,
 .about-stack {

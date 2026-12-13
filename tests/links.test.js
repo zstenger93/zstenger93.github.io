@@ -39,3 +39,10 @@ test("the old building-carpentry endpoint link opens its cabinetmaking merge", (
     "pal-csaba",
   );
 });
+
+test("the former Middle East trip link opens Jordan after the country split", () => {
+  assert.equal(
+    linkedCommit("https://portfolio.example/?commit=travel-middle-east").id,
+    "travel-jordan",
+  );
+});

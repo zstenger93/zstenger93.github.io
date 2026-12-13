@@ -273,7 +273,9 @@ test("workshop filters expose both periods; selected Japan roles and all seven r
     ).toHaveText(race.date);
     await page.locator(`[data-commit="${race.id}"]`).click();
     await expect(page.locator(".preview-date")).toHaveText(race.date);
-    await expect(page.locator(".preview-summary")).toHaveText(race.summary, { useInnerText: true });
+    await expect(page.locator(".preview-summary")).toHaveText(race.summary, {
+      useInnerText: true,
+    });
     await page.getByRole("button", { name: "Close commit details" }).click();
   }
   await page.screenshot({
@@ -681,18 +683,18 @@ test("travel destinations and software projects are reachable through graph and 
   await page.goto("/");
   await selectBranch(page, "travel");
   await expect(page.locator(".quiet-commit:not(.commit-filtered)")).toHaveCount(
-    21,
+    23,
   );
-  await page.locator('[data-commit="travel-middle-east"]').click();
+  await page.locator('[data-commit="travel-jordan"]').click();
   await expect(page.locator(".preview-date")).toHaveText("2019");
   await expect(page.locator(".preview-summary")).toContainText(
-    "Jordan, Israel and Egypt",
+    "Amman, Petra, Wadi Rum, Aqaba and the Dead Sea",
   );
   await page.getByRole("button", { name: "Open terminal" }).click();
   const input = page.getByLabel("Terminal command");
   await input.fill("git log");
   await input.press("Enter");
-  await expect(page.locator(".shell-events li")).toHaveCount(21);
+  await expect(page.locator(".shell-events li")).toHaveCount(23);
   await input.fill("git checkout software");
   await input.press("Enter");
   await input.fill("git log");
@@ -876,14 +878,16 @@ test("a shared commit skips the intro, selects a quiet dot and can be copied on 
     "ready",
   );
   await expect(page.locator("#commit-details .preview-event-name")).toHaveText(
-    "Middle East backpacking",
+    "Jordan",
   );
-  await expect(
-    page.locator('[data-commit="travel-middle-east"]'),
-  ).toBeInViewport();
+  await expect(page.locator('[data-commit="travel-jordan"]')).toBeInViewport();
   await page.getByRole("button", { name: "Share commit", exact: true }).click();
   await expect(page.getByText("Link copied.", { exact: true })).toBeVisible();
-  expect(await page.evaluate(() => window.copiedCommitLink)).toBe(page.url());
+  const sharedURL = new URL(page.url());
+  sharedURL.searchParams.set("commit", "travel-jordan");
+  expect(await page.evaluate(() => window.copiedCommitLink)).toBe(
+    sharedURL.href,
+  );
   await page.evaluate(() => {
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
@@ -892,7 +896,7 @@ test("a shared commit skips the intro, selects a quiet dot and can be copied on 
   });
   await page.getByRole("button", { name: "Share commit", exact: true }).click();
   await expect(page.getByLabel("Commit link", { exact: true })).toHaveValue(
-    page.url(),
+    sharedURL.href,
   );
   await expect(page.getByLabel("Commit link", { exact: true })).toBeFocused();
   await page.setViewportSize({ width: 390, height: 844 });

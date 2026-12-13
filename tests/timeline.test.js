@@ -258,7 +258,9 @@ test("travel preserves supplied years, repeat visits and the backpacking route w
       ["Norway", "2018"],
       ["Morocco", "2019"],
       ["Slovakia", "2019"],
-      ["Middle East backpacking", "2019"],
+      ["Jordan", "2019"],
+      ["Israel", "2019"],
+      ["Egypt", "2019"],
       ["Japan", "2020–2021"],
       ["Morocco", "2024"],
       ["Portugal", "2024"],
@@ -271,8 +273,8 @@ test("travel preserves supplied years, repeat visits and the backpacking route w
   );
   assert.ok(trips.every((trip) => trip.showLabel === false));
   assert.match(
-    commitById("travel-middle-east").summary,
-    /Jordan, Israel and Egypt/,
+    commitById("travel-jordan").summary,
+    /Amman, Petra, Wadi Rum, Aqaba and the Dead Sea/,
   );
   const resumed = branchSegments(branchById("travel"))[1];
   assert.equal(resumed.parent, "photography");

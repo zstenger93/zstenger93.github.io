@@ -15,9 +15,9 @@ export function formatCoordinates({ latitude, longitude, approximate }) {
     : coordinateNumber;
   return `${formatter.format(Math.abs(latitude))}° ${latitude < 0 ? "S" : "N"} · ${formatter.format(Math.abs(longitude))}° ${longitude < 0 ? "W" : "E"}`;
 }
-export function mapURL({ latitude, longitude, query, label }) {
+export function mapURL({ latitude, longitude, query, label, regional }) {
   const place =
-    Number.isFinite(latitude) && Number.isFinite(longitude)
+    !regional && Number.isFinite(latitude) && Number.isFinite(longitude)
       ? `${latitude},${longitude}`
       : (query ?? label);
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
@@ -59,4 +59,70 @@ export function mapTiles({ latitude, longitude, zoom = 13 }, width, height) {
     }
   }
   return tiles;
+}
+
+// Fit named travel stops together without implying a route between them.
+export function placeMapView(location, width, height) {
+  const points = location.points;
+  if (!points?.length) return { center: location, pins: [] };
+  const projected = points.map((point) => ({
+    ...point,
+    x: (point.longitude + 180) / 360,
+    y:
+      (1 - Math.asinh(Math.tan((point.latitude * Math.PI) / 180)) / Math.PI) /
+      2,
+  }));
+  const xs = projected.map((point) => point.x);
+  const ys = projected.map((point) => point.y);
+  const minX = Math.min(...xs),
+    maxX = Math.max(...xs);
+  const minY = Math.min(...ys),
+    maxY = Math.max(...ys);
+  const x = (minX + maxX) / 2,
+    y = (minY + maxY) / 2;
+  const zoom = Math.max(
+    0,
+    Math.min(
+      14,
+      Math.log2(Math.max(1, width - 72) / (256 * Math.max(maxX - minX, 1e-8))),
+      Math.log2(Math.max(1, height - 88) / (256 * Math.max(maxY - minY, 1e-8))),
+    ),
+  );
+  const scale = 256 * 2 ** zoom;
+  const pins = [];
+  for (const point of projected) {
+    const anchorLeft = width / 2 + (point.x - x) * scale;
+    const anchorTop = height / 2 + (point.y - y) * scale;
+    // Offset crowded labels, retaining the real position with a leader line.
+    const shifts = [0, 28, -28, 56, -56, 84, -84, 112, -112];
+    const candidates = shifts
+      .flatMap((dx) => shifts.map((dy) => ({ dx, dy })))
+      .sort((a, b) => a.dx ** 2 + a.dy ** 2 - b.dx ** 2 - b.dy ** 2);
+    const offset = candidates.find(({ dx, dy }) => {
+      const left = anchorLeft + dx,
+        top = anchorTop + dy;
+      return (
+        left >= 35.99 &&
+        left <= width - 35.99 &&
+        top >= 43.99 &&
+        top <= height - 43.99 &&
+        pins.every((pin) => Math.hypot(pin.left - left, pin.top - top) >= 27.99)
+      );
+    }) ?? { dx: 0, dy: 0 };
+    pins.push({
+      ...point,
+      anchorLeft,
+      anchorTop,
+      left: anchorLeft + offset.dx,
+      top: anchorTop + offset.dy,
+    });
+  }
+  return {
+    center: {
+      longitude: x * 360 - 180,
+      latitude: (Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180) / Math.PI,
+      zoom,
+    },
+    pins,
+  };
 }

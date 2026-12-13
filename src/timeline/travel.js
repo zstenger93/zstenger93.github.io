@@ -91,11 +91,27 @@ const journeys = [
     summary: "Found my favorite winery supporting my type of humor: Wine not?",
   },
   {
-    id: "travel-middle-east",
+    id: "travel-jordan",
     year: 2019,
     date: "2019",
-    title: "Middle East backpacking",
-    summary: "Backpacking through Jordan, Israel and Egypt.",
+    title: "Jordan",
+    summary:
+      "Backpacking through Jordan, visiting Amman, Petra, Wadi Rum, Aqaba and the Dead Sea.",
+  },
+  {
+    id: "travel-israel",
+    year: 2019,
+    date: "2019",
+    title: "Israel",
+    summary: "Backpacking through Israel, visiting Eilat.",
+  },
+  {
+    id: "travel-egypt",
+    year: 2019,
+    date: "2019",
+    title: "Egypt",
+    summary:
+      "Backpacking through Egypt, visiting Cairo, Luxor, Abu Simbel, Nuweiba, Dahab, Hurghada and Aswan.",
   },
   {
     id: "travel-japan",

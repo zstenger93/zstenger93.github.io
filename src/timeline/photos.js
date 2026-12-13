@@ -421,4 +421,116 @@ export const commitPhotos = {
       caption: "PainCave · Performance and personal bests",
     },
   ],
+  "travel-croatia": {
+    src: "/images/travel/croatia-480.webp",
+    srcset:
+      "/images/travel/croatia-480.webp 480w, /images/travel/croatia-960.webp 960w, /images/travel/croatia-1440.webp 1440w",
+    avifSrcset:
+      "/images/travel/croatia-480.avif 480w, /images/travel/croatia-960.avif 960w, /images/travel/croatia-1440.avif 1440w",
+    width: 6000,
+    height: 4000,
+    alt: "A crowd gathered in a historic stone courtyard in Croatia, beneath arches and warm evening lights.",
+    caption: "Croatia · 2018",
+  },
+  "travel-egypt": {
+    src: "/images/travel/egypt-abu-simbel-480.webp",
+    srcset:
+      "/images/travel/egypt-abu-simbel-480.webp 480w, /images/travel/egypt-abu-simbel-960.webp 960w, /images/travel/egypt-abu-simbel-1440.webp 1440w",
+    avifSrcset:
+      "/images/travel/egypt-abu-simbel-480.avif 480w, /images/travel/egypt-abu-simbel-960.avif 960w, /images/travel/egypt-abu-simbel-1440.avif 1440w",
+    width: 4000,
+    height: 3000,
+    alt: "Zsolt jumping in front of the monumental rock-cut temple facade at Abu Simbel in Egypt.",
+    caption: "Abu Simbel · Egypt",
+  },
+  "travel-morocco-2019": {
+    src: "/images/travel/morocco-sahara-480.webp",
+    srcset:
+      "/images/travel/morocco-sahara-480.webp 480w, /images/travel/morocco-sahara-960.webp 960w, /images/travel/morocco-sahara-1440.webp 1440w",
+    avifSrcset:
+      "/images/travel/morocco-sahara-480.avif 480w, /images/travel/morocco-sahara-960.avif 960w, /images/travel/morocco-sahara-1440.avif 1440w",
+    width: 6000,
+    height: 4000,
+    alt: "Silhouettes of camels and travellers beneath a vivid red and blue sunset in the Sahara desert.",
+    caption: "Sahara · Morocco · 2019",
+  },
+  "travel-italy": {
+    src: "/images/travel/italy-lake-garda-480.webp",
+    srcset:
+      "/images/travel/italy-lake-garda-480.webp 480w, /images/travel/italy-lake-garda-960.webp 960w, /images/travel/italy-lake-garda-1440.webp 1440w",
+    avifSrcset:
+      "/images/travel/italy-lake-garda-480.avif 480w, /images/travel/italy-lake-garda-960.avif 960w, /images/travel/italy-lake-garda-1440.avif 1440w",
+    width: 4032,
+    height: 3024,
+    alt: "Lake Garda seen from a mountain viewpoint, with blue water and layered mountain ridges in the distance.",
+    caption: "Lake Garda · Italy",
+  },
+  "travel-jordan": [
+    {
+      src: "/images/travel/jordan-petra-480.webp",
+      srcset:
+        "/images/travel/jordan-petra-480.webp 480w, /images/travel/jordan-petra-960.webp 960w, /images/travel/jordan-petra-1440.webp 1440w",
+      avifSrcset:
+        "/images/travel/jordan-petra-480.avif 480w, /images/travel/jordan-petra-960.avif 960w, /images/travel/jordan-petra-1440.avif 1440w",
+      width: 6000,
+      height: 4000,
+      alt: "The carved sandstone facade of the Treasury at Petra framed by the surrounding rock in Jordan.",
+      caption: "Petra · Jordan",
+    },
+    {
+      src: "/images/travel/jordan-wadi-rum-480.webp",
+      srcset:
+        "/images/travel/jordan-wadi-rum-480.webp 480w, /images/travel/jordan-wadi-rum-960.webp 960w, /images/travel/jordan-wadi-rum-1440.webp 1440w",
+      avifSrcset:
+        "/images/travel/jordan-wadi-rum-480.avif 480w, /images/travel/jordan-wadi-rum-960.avif 960w, /images/travel/jordan-wadi-rum-1440.avif 1440w",
+      width: 4000,
+      height: 3000,
+      alt: "An outstretched arm with a compass tattoo above orange sand dunes and distant mountains in Wadi Rum.",
+      caption: "Wadi Rum · Jordan",
+    },
+  ],
+  "travel-morocco-2024": {
+    src: "/images/travel/morocco-second-visit-480.webp",
+    srcset:
+      "/images/travel/morocco-second-visit-480.webp 480w, /images/travel/morocco-second-visit-960.webp 960w, /images/travel/morocco-second-visit-1440.webp 1440w",
+    avifSrcset:
+      "/images/travel/morocco-second-visit-480.avif 480w, /images/travel/morocco-second-visit-960.avif 960w, /images/travel/morocco-second-visit-1440.avif 1440w",
+    width: 4456,
+    height: 6394,
+    alt: "A narrow lane between whitewashed buildings in Morocco, with a colourful mural and a hanging lantern.",
+    caption: "Morocco · 2024",
+  },
+  "travel-slovakia": {
+    src: "/images/travel/slovakia-480.webp",
+    srcset:
+      "/images/travel/slovakia-480.webp 480w, /images/travel/slovakia-960.webp 960w, /images/travel/slovakia-1440.webp 1440w",
+    avifSrcset:
+      "/images/travel/slovakia-480.avif 480w, /images/travel/slovakia-960.avif 960w, /images/travel/slovakia-1440.avif 1440w",
+    width: 4032,
+    height: 3024,
+    alt: "A glass of red wine on a wooden table beside candles and tasting glasses during a visit to Slovakia.",
+    caption: "Slovakia · 2019",
+  },
+  "travel-vatican": {
+    src: "/images/travel/vatican-480.webp",
+    srcset:
+      "/images/travel/vatican-480.webp 480w, /images/travel/vatican-960.webp 960w, /images/travel/vatican-1440.webp 1440w",
+    avifSrcset:
+      "/images/travel/vatican-480.avif 480w, /images/travel/vatican-960.avif 960w, /images/travel/vatican-1440.avif 1440w",
+    width: 4032,
+    height: 3024,
+    alt: "Saint Peter’s Basilica and the obelisk in Saint Peter’s Square beneath a blue sky with scattered clouds.",
+    caption: "Vatican City · 2026",
+  },
+  "travel-germany": {
+    src: "/images/travel/germany-wurzburg-480.webp",
+    srcset:
+      "/images/travel/germany-wurzburg-480.webp 480w, /images/travel/germany-wurzburg-960.webp 960w, /images/travel/germany-wurzburg-1440.webp 1440w",
+    avifSrcset:
+      "/images/travel/germany-wurzburg-480.avif 480w, /images/travel/germany-wurzburg-960.avif 960w, /images/travel/germany-wurzburg-1440.avif 1440w",
+    width: 2970,
+    height: 2164,
+    alt: "An ornate palace facade in Würzburg seen across a garden path, lawns and clipped trees beneath a cloudy sky.",
+    caption: "Würzburg · Germany",
+  },
 };
