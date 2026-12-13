@@ -44,6 +44,7 @@ test("all commits have details, while photos belong only to commits with supplie
     "travel-vatican",
     "trollinger-half",
     "trollinger-marathon",
+    "vulkan-engine",
     "wanderlustontheroad",
     "workshop-open",
   ]);

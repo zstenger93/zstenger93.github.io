@@ -533,4 +533,16 @@ export const commitPhotos = {
     alt: "An ornate palace facade in Würzburg seen across a garden path, lawns and clipped trees beneath a cloudy sky.",
     caption: "Würzburg · Germany",
   },
+  "vulkan-engine": {
+    src: "/images/projects/disenginerate-480.webp",
+    srcset:
+      "/images/projects/disenginerate-480.webp 480w, /images/projects/disenginerate-960.webp 960w, /images/projects/disenginerate-1024.webp 1024w",
+    avifSrcset:
+      "/images/projects/disenginerate-480.avif 480w, /images/projects/disenginerate-960.avif 960w, /images/projects/disenginerate-1024.avif 1024w",
+    width: 1024,
+    height: 1024,
+    alt: "Disenginerate artwork featuring a cube with red, green and blue transform arrows amid purple and cyan glitch effects.",
+    caption: "Disenginerate",
+    transparent: true,
+  },
 };

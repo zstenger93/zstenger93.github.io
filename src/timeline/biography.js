@@ -418,7 +418,7 @@ export const biographyCommits = [
     title: "Disenginerate",
     subject: "build: Disenginerate, a Vulkan engine",
     summary:
-      "A custom 3D game engine being continuously developed in C++ and Vulkan, with support for Windows, macOS and Linux.",
+      "An engine falling apart faster than you can fix it.\n\nA custom 3D game engine being continuously developed in C++ and Vulkan, with support for Windows, macOS and Linux.",
   },
   {
     id: "disenginerate-macos-build",
