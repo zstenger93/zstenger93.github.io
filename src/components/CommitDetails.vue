@@ -237,7 +237,7 @@ watch(() => props.commit.id, resetContent);
                 : "Language pack ready: 日本語"
             }}
           </p>
-          <p class="details-quip">// {{ branchQuips[commit.branch] }}</p>
+          <p class="details-quip">// {{ commit.quip ?? branchQuips[commit.branch] }}</p>
         </div>
       </div>
       <footer class="details-actions" aria-label="Commits on this branch">

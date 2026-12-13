@@ -433,6 +433,7 @@ export const commits = [
   },
   {
     id: "return-from-japan",
+    quip: "Checked out. Mentally still there.",
     branch: "life",
     x: 3470,
     year: 2021,
@@ -567,7 +568,7 @@ export const commits = [
     title: "Disenginerate",
     subject: "build: Disenginerate, a Vulkan engine",
     summary:
-      "Continuously developing Disenginerate since December 2024: a custom 3D game engine in C++ and Vulkan, with support for Windows, macOS and Linux.",
+      "A custom 3D game engine being continuously developed in C++ and Vulkan, with support for Windows, macOS and Linux.",
   },
   {
     id: "athlete-start",
@@ -585,6 +586,7 @@ export const commits = [
   },
   {
     id: "trollinger-marathon",
+    quip: "Training plan successfully bypassed.",
     branch: "athlete",
     x: 4780,
     year: 2025,
@@ -681,6 +683,7 @@ export const commits = [
   },
   {
     id: "ironman-thun",
+    quip: "Bragging rights: lifetime licence.",
     branch: "athlete",
     x: 5780,
     year: 2026,
@@ -704,6 +707,7 @@ export const commits = [
   },
   {
     id: "ebm-papst-half",
+    quip: "Rollback requested. Shins declined.",
     branch: "athlete",
     x: 6130,
     year: 2026,
@@ -776,6 +780,7 @@ export const commits = [
   },
   {
     id: "vulkan-from-scratch",
+    quip: "Several hundred lines later: a triangle.",
     branch: "software",
     x: 6100,
     year: 2026,
@@ -835,7 +840,7 @@ export const branchQuips = {
   workshop: "Local builds. Real sawdust.",
   education: "Dependencies installed. Updates ongoing.",
   photography: "Developed before I was a developer.",
-  travel: "Taking the scenic code path.",
+  travel: "Checked out. Mentally still there.",
   hospitality: "Handling requests before I handled HTTP.",
   teaching: "My first language server supported English.",
   software: "Turning coffee into merge requests.",

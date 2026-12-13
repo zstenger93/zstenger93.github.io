@@ -1394,7 +1394,7 @@ onBeforeUnmount(() => {
               :limit="3"
             />
             <p class="preview-summary">{{ activeCommit.summary }}</p>
-            <p class="commit-quip">// {{ branchQuips[activeCommit.branch] }}</p>
+            <p class="commit-quip">// {{ activeCommit.quip ?? branchQuips[activeCommit.branch] }}</p>
             <p
               v-if="activeCommit.id === 'japan'"
               class="language-pack"
