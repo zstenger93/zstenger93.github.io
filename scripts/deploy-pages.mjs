@@ -24,13 +24,19 @@ if (run("git", ["status", "--porcelain"], root, true)) {
   );
 }
 const destination = "https://github.com/zstenger93/zstenger93.github.io.git";
-const remote = "pages";
+const remote = "origin";
 if (!run("git", ["remote"], root, true).split("\n").includes(remote)) {
   run("git", ["remote", "add", remote, destination]);
 }
 if (run("git", ["remote", "get-url", remote], root, true) !== destination) {
   throw new Error(
-    "The pages remote must point to zstenger93/zstenger93.github.io. Refusing to publish elsewhere.",
+    "The origin remote must point to zstenger93/zstenger93.github.io. Refusing to publish elsewhere.",
+  );
+}
+const sourceBranch = "master";
+if (run("git", ["branch", "--show-current"], root, true) !== sourceBranch) {
+  throw new Error(
+    "Deploy from master after merging your changes so the source and published site stay together.",
   );
 }
 run("git", ["fetch", remote, "gh-pages"]);
@@ -42,6 +48,16 @@ const domain = spawnSync("git", ["show", `${remote}/gh-pages:CNAME`], {
 });
 const cname = domain.status === 0 ? domain.stdout.trim() : "";
 run("npm", ["run", "build", "--", "--base=/"]);
+// Publish the exact source revision before its built files, even when the build is unchanged.
+run("git", [
+  "-c",
+  "http.postBuffer=157286400",
+  "-c",
+  "http.version=HTTP/1.1",
+  "push",
+  remote,
+  `HEAD:${sourceBranch}`,
+]);
 const directory = await mkdtemp(join(tmpdir(), "portfolio-pages-"));
 let attached = false;
 try {
