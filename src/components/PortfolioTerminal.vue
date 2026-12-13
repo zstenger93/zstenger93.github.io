@@ -1,5 +1,5 @@
 <script setup>
-import { nextTick, onActivated, ref } from "vue";
+import { nextTick, onActivated, onDeactivated, onBeforeUnmount, ref } from "vue";
 import { completeCommand, executeCommand } from "../timeline/commands.js";
 
 const props = defineProps({ branch: { type: String, default: "all" } });
@@ -7,6 +7,29 @@ const emit = defineEmits(["close", "checkout", "navigate"]);
 const command = ref("");
 const input = ref(null);
 const transcript = ref(null);
+const viewportStyle = ref({});
+function fitViewport() {
+  const viewport = window.visualViewport;
+  const height = viewport?.height ?? window.innerHeight;
+  const keyboardInset = viewport
+    ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)
+    : 0;
+  viewportStyle.value = {
+    "--shell-viewport-height": `${height}px`,
+    "--shell-keyboard-inset": `${keyboardInset}px`,
+  };
+}
+function watchViewport() {
+  fitViewport();
+  window.addEventListener("resize", fitViewport);
+  window.visualViewport?.addEventListener("resize", fitViewport);
+  window.visualViewport?.addEventListener("scroll", fitViewport);
+}
+function unwatchViewport() {
+  window.removeEventListener("resize", fitViewport);
+  window.visualViewport?.removeEventListener("resize", fitViewport);
+  window.visualViewport?.removeEventListener("scroll", fitViewport);
+}
 const entries = ref([
   {
     lines: [
@@ -90,14 +113,18 @@ function selectEvent(id) {
   emit("close");
 }
 onActivated(() => {
-  input.value?.focus();
+  watchViewport();
+  input.value?.focus({ preventScroll: true });
   scrollOutput();
 });
+onDeactivated(unwatchViewport);
+onBeforeUnmount(unwatchViewport);
 </script>
 
 <template>
   <section
     class="command-terminal"
+    :style="viewportStyle"
     role="dialog"
     aria-modal="false"
     aria-labelledby="shell-title"
@@ -183,9 +210,9 @@ onActivated(() => {
   position: fixed;
   z-index: 25;
   right: clamp(12px, 3.2vw, 64px);
-  bottom: 20px;
+  bottom: calc(20px + var(--shell-keyboard-inset, 0px));
   width: min(660px, calc(100vw - 24px));
-  max-height: calc(100svh - 40px);
+  max-height: calc(var(--shell-viewport-height, 100dvh) - 40px);
   display: flex;
   flex-direction: column;
   border: 1px solid #536174;
@@ -199,6 +226,7 @@ onActivated(() => {
   font-family: var(--mono);
 }
 .shell-titlebar {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -232,8 +260,12 @@ h2 {
 }
 .shell-transcript {
   height: min(340px, 45svh);
-  min-height: 120px;
+  min-height: 0;
+  flex: 1 1 auto;
   overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
   padding: 17px 18px;
   scrollbar-width: thin;
   scrollbar-color: #47546a transparent;
@@ -267,6 +299,7 @@ h2 {
   color: #f2ad98;
 }
 .shell-form {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -297,6 +330,7 @@ input {
   padding: 5px 10px;
 }
 .shell-help {
+  flex: 0 0 auto;
   padding: 0 16px 11px;
   margin: 0;
   color: #8d9daf;
@@ -347,7 +381,9 @@ input {
 }
 @media (max-width: 700px) {
   .command-terminal {
-    bottom: 12px;
+    bottom: calc(12px + var(--shell-keyboard-inset, 0px));
+    height: min(640px, calc(var(--shell-viewport-height, 100dvh) - 24px));
+    max-height: calc(var(--shell-viewport-height, 100dvh) - 24px);
   }
   .shell-location {
     max-width: 110px;
@@ -356,7 +392,13 @@ input {
     text-overflow: ellipsis;
   }
   .shell-transcript {
-    height: 38svh;
+    height: auto;
+  }
+  input {
+    font-size: 16px;
+  }
+  .shell-output {
+    font-size: 12px;
   }
   .shell-help {
     font-size: 8px;

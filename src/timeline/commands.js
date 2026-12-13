@@ -1,17 +1,54 @@
 import { branches, commits } from "./data.js";
 
+const publicCommands = [
+  { command: "help", usage: "help", description: "List available commands." },
+  {
+    command: "git checkout",
+    usage: "git checkout <branch>",
+    description: "Navigate to a chapter (Tab completes names).",
+  },
+  { command: "git branch", usage: "git branch", description: "List branches." },
+  {
+    command: "git log",
+    usage: "git log [--oneline]",
+    description: "Browse clickable events on this branch.",
+  },
+  {
+    command: "git log --all",
+    usage: "git log --all",
+    description: "Browse events across every branch.",
+  },
+  {
+    command: "git status",
+    usage: "git status",
+    description: "Check the working tree.",
+  },
+  {
+    command: "uptime",
+    usage: "uptime",
+    description: "Time since the first commit in 1993.",
+  },
+  {
+    command: "git blame",
+    usage: "git blame",
+    description: "A brief accountability report.",
+  },
+  { command: "clear", usage: "clear", description: "Clear this terminal." },
+];
+const hiddenCommands = [
+  {
+    command: "man life",
+    description: "Read the manual nobody supplied at birth.",
+  },
+  { command: "sudo make coffee", description: "Escalate caffeine privileges." },
+  { command: "git push --force", description: "Attempt to override reality." },
+  { command: "git reset --hard", description: "Request a factory reset." },
+];
 export const COMMANDS = [
-  "help",
-  "git checkout",
-  "git branch",
-  "git log",
+  ...publicCommands.map(({ command }) => command),
   "git log --oneline",
-  "git status",
-  "uptime",
-  "git blame",
-  "clear",
-  "man life",
-  "sudo make coffee",
+  "cat .gitignore",
+  ...hiddenCommands.map(({ command }) => command),
 ];
 const aliases = {
   life: "life",
@@ -73,27 +110,28 @@ export function executeCommand(input, context = {}) {
     return {
       lines: [
         line("Available commands", "accent"),
-        line(
-          "git checkout <branch>   Navigate to a chapter (Tab completes names).",
+        ...publicCommands.map(({ usage, description }) =>
+          line(`${usage.padEnd(24)}${description}`),
         ),
-        line("git branch              List branches."),
-        line(
-          "git log [--oneline]      Browse clickable events on this branch.",
-        ),
-        line("git status              Check the working tree."),
-        line("uptime                  Time since the first commit in 1993."),
-        line("git blame               A brief accountability report."),
-        line("clear                   Clear this terminal."),
-        line(
-          "Some commands are .gitignored. Curiosity is a valid flag.",
-          "accent",
-        ),
+        line("Some commands are .gitignored. Try cat .gitignore.", "accent"),
         line(
           "↑ / ↓ history · Tab completion · Escape closes · Ctrl/Cmd+K toggles",
           "muted",
         ),
       ],
     };
+  if (["cat .gitignore", "cat ./.gitignore"].includes(lower)) {
+    return {
+      lines: [
+        line("# Commands omitted from the official documentation", "muted"),
+        ...hiddenCommands.flatMap(({ command, description }) => [
+          line(`# ${description}`, "muted"),
+          line(command, "accent"),
+        ]),
+        line("Security through obscurity. Defeated by reading.", "muted"),
+      ],
+    };
+  }
   if (lower === "man life") {
     return {
       lines: [
