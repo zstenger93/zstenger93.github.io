@@ -22,8 +22,10 @@ test("all commits have details, while photos belong only to commits with supplie
     "ironman-thun",
     "kraichgau-5150",
     "leanspace-hackathon",
+    "mapit",
     "national-competition",
     "nature-resort",
+    "paincave",
     "peace-house",
     "return-from-japan",
     "rome-marathon",
@@ -33,6 +35,7 @@ test("all commits have details, while photos belong only to commits with supplie
     "travel-slovenia",
     "trollinger-half",
     "trollinger-marathon",
+    "wanderlustontheroad",
     "workshop-open",
   ]);
   for (const commit of commits) {

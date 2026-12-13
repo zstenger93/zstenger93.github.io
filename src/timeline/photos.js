@@ -351,4 +351,74 @@ export const commitPhotos = {
     alt: "Zsolt wearing running gear and a face covering in a blue Strava graphic showing the route, distance and elevation.",
     caption: "Gaffenberglauf",
   },
+  mapit: [
+    {
+      src: "/images/software/mapit-city-coverage-480.webp",
+      srcset:
+        "/images/software/mapit-city-coverage-480.webp 480w, /images/software/mapit-city-coverage-960.webp 960w, /images/software/mapit-city-coverage-1440.webp 1440w",
+      avifSrcset:
+        "/images/software/mapit-city-coverage-480.avif 480w, /images/software/mapit-city-coverage-960.avif 960w, /images/software/mapit-city-coverage-1440.avif 1440w",
+      width: 3835,
+      height: 2233,
+      alt: "MapIT displaying color-coded GPS routes across Heilbronn with city coverage statistics in a side panel.",
+      caption: "MapIT · City coverage",
+    },
+    {
+      src: "/images/software/mapit-street-detail-480.webp",
+      srcset:
+        "/images/software/mapit-street-detail-480.webp 480w, /images/software/mapit-street-detail-960.webp 960w, /images/software/mapit-street-detail-1440.webp 1440w",
+      avifSrcset:
+        "/images/software/mapit-street-detail-480.avif 480w, /images/software/mapit-street-detail-960.avif 960w, /images/software/mapit-street-detail-1440.avif 1440w",
+      width: 3834,
+      height: 2228,
+      alt: "A closer MapIT view of Heilbronn streets and buildings with cycling routes and coverage statistics.",
+      caption: "MapIT · Street-level detail",
+    },
+  ],
+  wanderlustontheroad: {
+    src: "/images/software/wanderlust-homepage-480.webp",
+    srcset:
+      "/images/software/wanderlust-homepage-480.webp 480w, /images/software/wanderlust-homepage-960.webp 960w, /images/software/wanderlust-homepage-1440.webp 1440w",
+    avifSrcset:
+      "/images/software/wanderlust-homepage-480.avif 480w, /images/software/wanderlust-homepage-960.avif 960w, /images/software/wanderlust-homepage-1440.avif 1440w",
+    width: 3804,
+    height: 2224,
+    alt: "The Wanderlust on the Road photography homepage featuring a nighttime waterfront reflection in Hiroshima.",
+    caption: "Wanderlust on the Road · Photography portfolio",
+  },
+  paincave: [
+    {
+      src: "/images/software/paincave-overview-480.webp",
+      srcset:
+        "/images/software/paincave-overview-480.webp 480w, /images/software/paincave-overview-960.webp 960w, /images/software/paincave-overview-1440.webp 1440w",
+      avifSrcset:
+        "/images/software/paincave-overview-480.avif 480w, /images/software/paincave-overview-960.avif 960w, /images/software/paincave-overview-1440.avif 1440w",
+      width: 1440,
+      height: 1250,
+      alt: "PainCave training dashboard showing lifetime distance, activity time, elevation and totals for swimming, cycling and running.",
+      caption: "PainCave · Training overview",
+    },
+    {
+      src: "/images/software/paincave-training-spiral-480.webp",
+      srcset:
+        "/images/software/paincave-training-spiral-480.webp 480w, /images/software/paincave-training-spiral-960.webp 960w, /images/software/paincave-training-spiral-1232.webp 1232w",
+      avifSrcset:
+        "/images/software/paincave-training-spiral-480.avif 480w, /images/software/paincave-training-spiral-960.avif 960w, /images/software/paincave-training-spiral-1232.avif 1232w",
+      width: 1232,
+      height: 781,
+      alt: "PainCave training spiral visualizing daily training duration across years, with colors identifying different sports.",
+      caption: "PainCave · Training spiral",
+    },
+    {
+      src: "/images/software/paincave-performance-480.webp",
+      srcset:
+        "/images/software/paincave-performance-480.webp 480w, /images/software/paincave-performance-960.webp 960w, /images/software/paincave-performance-1440.webp 1440w",
+      avifSrcset:
+        "/images/software/paincave-performance-480.avif 480w, /images/software/paincave-performance-960.avif 960w, /images/software/paincave-performance-1440.avif 1440w",
+      width: 1440,
+      height: 1250,
+      alt: "PainCave performance dashboard comparing running personal bests and virtual and outdoor cycling records.",
+      caption: "PainCave · Performance and personal bests",
+    },
+  ],
 };

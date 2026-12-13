@@ -187,6 +187,14 @@ watch(() => props.commit.id, resetContent);
             {{ commit.introduction }}
           </p>
           <p class="preview-summary">{{ commit.summary }}</p>
+          <a
+            v-if="commit.website"
+            class="project-website"
+            :href="commit.website"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="`Visit ${commit.title} live site (opens in a new tab)`"
+          >Visit live site <span aria-hidden="true">↗</span></a>
           <section
             v-if="details.sections.length"
             class="details-stories"
@@ -464,6 +472,25 @@ watch(() => props.commit.id, resetContent);
   line-height: 1.7;
   margin: 0 0 24px;
   color: #c9d0d9;
+}
+.project-website {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 9px 13px;
+  border: 1px solid var(--branch-color);
+  border-radius: 6px;
+  color: var(--branch-color);
+  font: 13px/1.5 var(--mono);
+  text-decoration: none;
+}
+.project-website:hover {
+  background: #ffffff0a;
+}
+.project-website:focus-visible {
+  outline: 2px solid var(--branch-color);
+  outline-offset: 4px;
 }
 .details-stories {
   margin: 0 0 24px;

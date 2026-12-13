@@ -745,6 +745,7 @@ export const commits = [
   },
   {
     id: "wanderlustontheroad",
+    website: "https://zstenger93.github.io/wanderlustontheroad/",
     branch: "software",
     x: 5100,
     year: 2025,
@@ -756,6 +757,7 @@ export const commits = [
   },
   {
     id: "paincave",
+    website: "https://zstenger93.github.io/PainCave/",
     branch: "software",
     x: 5520,
     year: 2026,
@@ -769,6 +771,7 @@ export const commits = [
   },
   {
     id: "mapit",
+    website: "https://zstenger93.github.io/MapIT/",
     branch: "software",
     x: 5810,
     year: 2026,
