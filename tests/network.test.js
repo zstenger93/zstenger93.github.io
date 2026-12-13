@@ -146,3 +146,17 @@ test("small edits to the high-school position keep the fork and network valid", 
     );
   }
 });
+
+test("building carpentry joins the 2018 cabinetmaking role instead of ending in a loose rail", () => {
+  const node = network.nodes.get(network.commitNodes.get("pal-csaba"));
+  assert.equal(node.incoming.length, 2);
+  const history = ancestorsOf(network, "pal-csaba");
+  assert.ok(history.nodeIds.has(network.commitNodes.get("nagy-es-tarsai")));
+  assert.ok(history.nodeIds.has(network.commitNodes.get("buildingcarpentry")));
+  const incoming = node.incoming.map((id) => network.byEdge.get(id));
+  assert.ok(
+    incoming.some(
+      (edge) => edge.kind === "merge" && network.nodes.get(edge.from).branch === "buildingcarpenter",
+    ),
+  );
+});

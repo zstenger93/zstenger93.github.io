@@ -108,3 +108,58 @@
     gap: 7px;
   }
 }
+
+/* A fitted desktop graph uses horizontal caption space before another text row. */
+@media (min-width: 701px) {
+  .commit:not(.birth-commit) .commit-caption {
+    max-width: 260px;
+  }
+  .commit:not(.birth-commit) .commit-title {
+    white-space: normal;
+  }
+  .commit:not(.birth-commit) .commit-caption > .commit-date {
+    display: inline-block;
+    max-width: none;
+    white-space: nowrap;
+  }
+  .commit-caption .merge-label {
+    display: inline-block;
+    margin: 3px 0 0 8px;
+  }
+}
+.compact-graph-captions .commit:not(.birth-commit) .commit-caption {
+  max-width: none;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.compact-graph-captions .commit:not(.birth-commit) .commit-title {
+  display: inline;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.compact-graph-captions
+  .commit:not(.birth-commit)
+  .commit-caption
+  > .commit-date {
+  margin: 0 0 0 7px;
+  line-height: 1.2;
+}
+.compact-graph-captions .commit-caption .merge-label {
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+/* Explicit caption line breaks remain editorial choices at every viewport size. */
+.commit:not(.birth-commit) .caption-preserve-lines .commit-title {
+  display: block;
+  white-space: pre-line;
+}
+.compact-graph-captions
+  .commit:not(.birth-commit)
+  .caption-preserve-lines
+  .commit-title {
+  display: block;
+  white-space: pre-line;
+}

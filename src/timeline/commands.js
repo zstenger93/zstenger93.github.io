@@ -37,6 +37,11 @@ const publicCommands = [
 ];
 const hiddenCommands = [
   {
+    command: "three-body-problem",
+    description:
+      "Simulate three side projects competing for the same free time.",
+  },
+  {
     command: "man life",
     description: "Read the manual nobody supplied at birth.",
   },
@@ -47,10 +52,12 @@ const hiddenCommands = [
 export const COMMANDS = [
   ...publicCommands.map(({ command }) => command),
   "git log --oneline",
+  "git log --all --oneline",
   "cat .gitignore",
   ...hiddenCommands.map(({ command }) => command),
 ];
 const aliases = {
+  "cnc-machinist": "cnc",
   life: "life",
   master: "life",
   photography: "photography",
@@ -85,6 +92,13 @@ for (const branch of branches) aliases[branch.name] = branch.id;
 export const CHECKOUT_NAMES = [...branches.map((branch) => branch.name), "all"];
 const line = (text, tone = "normal") => ({ text, tone });
 
+// Stable display identifiers for this simulated history, not repository commit SHAs.
+export function storyHash(id) {
+  let value = 2166136261;
+  for (const char of id)
+    value = Math.imul(value ^ char.charCodeAt(0), 16777619);
+  return (value >>> 0).toString(16).padStart(8, "0").slice(0, 7);
+}
 export function uptime(now = new Date()) {
   const birth = Date.UTC(1993, 7, 14);
   if (now.getTime() < birth) return "Not pushed to life yet.";
@@ -105,6 +119,8 @@ export function executeCommand(input, context = {}) {
     .replace(/\s+/g, " ");
   const lower = command.toLowerCase();
   if (!command) return { lines: [] };
+  if (lower === "three-body-problem")
+    return { lines: [], action: { type: "projects" } };
   if (lower === "clear") return { lines: [], clear: true };
   if (lower === "help")
     return {
@@ -113,7 +129,7 @@ export function executeCommand(input, context = {}) {
         ...publicCommands.map(({ usage, description }) =>
           line(`${usage.padEnd(24)}${description}`),
         ),
-        line("Some commands are .gitignored. Try cat .gitignore.", "accent"),
+        line("Some commands are .gitignored.", "accent"),
         line(
           "↑ / ↓ history · Tab completion · Escape closes · Ctrl/Cmd+K toggles",
           "muted",
@@ -128,7 +144,10 @@ export function executeCommand(input, context = {}) {
           line(`# ${description}`, "muted"),
           line(command, "accent"),
         ]),
-        line("Congratulations. You’ve bypassed a security system consisting entirely of optimism.", "muted"),
+        line(
+          "Congratulations. You’ve bypassed a security system consisting entirely of optimism.",
+          "muted",
+        ),
       ],
     };
   }
@@ -224,11 +243,19 @@ export function executeCommand(input, context = {}) {
       ],
     };
   }
-  if (["git log", "git log --oneline", "git log --all"].includes(lower)) {
+  if (
+    [
+      "git log",
+      "git log --oneline",
+      "git log --all",
+      "git log --all --oneline",
+      "git log --oneline --all",
+    ].includes(lower)
+  ) {
     const events = commits
       .filter(
         (commit) =>
-          lower === "git log --all" ||
+          lower.split(" ").includes("--all") ||
           !context.branch ||
           context.branch === "all" ||
           commit.branch === context.branch,
@@ -239,7 +266,8 @@ export function executeCommand(input, context = {}) {
       lines: [
         line(`${events.length} commits · select an event to explore`, "accent"),
       ],
-      events,
+      events: events.map((event) => ({ ...event, hash: storyHash(event.id) })),
+      format: lower.includes("--oneline") ? "oneline" : "expanded",
     };
   }
   return {

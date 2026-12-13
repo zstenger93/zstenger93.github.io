@@ -321,6 +321,7 @@ function captionStyle(commit) {
         <span
           v-if="commit.showLabel !== false"
           class="commit-caption"
+          :class="{ 'caption-preserve-lines': commit.label?.includes('\n') }"
           :style="captionStyle(commit)"
         ><span v-if="commit.id === 'hello-world'" class="birth-year">1993</span><span class="commit-title">{{ commit.label || commit.title }}</span><span class="commit-date">{{ commit.date }}</span><span v-if="commit.tag === 'HEAD'" class="head-tag">HEAD</span><span v-else-if="commit.merges" class="merge-label">merge commit</span></span>
       </button>

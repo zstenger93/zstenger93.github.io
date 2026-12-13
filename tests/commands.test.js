@@ -104,3 +104,16 @@ test("canonical hyphenated branches work in checkout, completion and branch list
     "git checkout english-teacher",
   );
 });
+
+test("oneline logs use stable short identifiers and retain normal log scope", () => {
+  const normal = executeCommand("git log", { branch: "software" });
+  const compact = executeCommand("git log --oneline", { branch: "software" });
+  assert.equal(normal.format, "expanded");
+  assert.equal(compact.format, "oneline");
+  assert.deepEqual(compact.events.map(event => event.id), normal.events.map(event => event.id));
+  assert.ok(compact.events.every(event => /^[a-f0-9]{7}$/.test(event.hash)));
+  assert.equal(new Set(compact.events.map(event => event.hash)).size, compact.events.length);
+  const all = executeCommand("git log --all --oneline", { branch: "software" });
+  assert.ok(all.events.length > compact.events.length);
+  assert.deepEqual(executeCommand("git log --oneline --all").events, all.events);
+});

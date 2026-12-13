@@ -16,7 +16,7 @@ import {
   years,
 } from "../src/timeline/data.js";
 import {
-  DARK_HANDOFF_DURATION,
+  GRAPH_OVERLAP_DURATION,
   LAYOUT_DURATION,
   TERMINAL_COMMAND,
   TERMINAL_DURATION,
@@ -31,7 +31,7 @@ test("timeline begins in 1993 and keeps distinct life, craft, school, work, and 
   assert.equal(commits[0].branch, "life");
   assert.equal(commits[0].title, "git pushed to the life branch");
   assert.equal(commits[0].subject, "git pushed to the life branch");
-  assert.equal(branches.length, 12);
+  assert.equal(branches.length, 13);
   assert.equal(new Set(branches.map(({ id }) => id)).size, branches.length);
   assert.equal(new Set(commits.map(({ id }) => id)).size, commits.length);
 });
@@ -143,7 +143,7 @@ test("terminal holds longer, the graph draws for six seconds, and layout has a s
   assert.ok(TERMINAL_OUTPUT.at(-1).at < TERMINAL_DURATION - 1000);
   assert.ok(INTRO_DURATION >= 5000);
   assert.ok(revealAt(GRAPH_END) > 5000);
-  assert.ok(DARK_HANDOFF_DURATION > 0 && LAYOUT_DURATION >= 1000);
+  assert.ok(GRAPH_OVERLAP_DURATION >= 1000 && LAYOUT_DURATION >= 1000);
 });
 
 test("professional branches stop with the actual roles and workshop is cabinetmaking", () => {
@@ -155,9 +155,14 @@ test("professional branches stop with the actual roles and workshop is cabinetma
   assert.match(commitById("own-workshop").summary, /cabinetmaker/);
   assert.equal(
     branchSegments(branchById("buildingcarpenter")).at(-1).end,
-    commitById("buildingcarpentry-end").x,
+    merges.find((merge) => merge.id === "buildingcarpenter-cabinetmaker").x1,
   );
-  assert.equal(commitById("buildingcarpentry-end").date, "2018");
+  assert.ok(commitById("pal-csaba").merges.includes("buildingcarpenter"));
+  assert.equal(
+    merges.find((merge) => merge.id === "buildingcarpenter-cabinetmaker").x2,
+    commitById("pal-csaba").x,
+  );
+  assert.ok(!commits.some((commit) => commit.id === "buildingcarpentry-end"));
   assert.equal(
     branchSegments(branchById("cabinetmaker")).at(-1).end,
     merges.find((merge) => merge.id === "cabinetmaker-workshop").x1,

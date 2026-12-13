@@ -1,6 +1,7 @@
 <script setup>
+import ThreeProjectProblem from "./ThreeProjectProblem.vue";
 import CloseIcon from "./CloseIcon.vue";
-import { nextTick, onActivated, onDeactivated, onBeforeUnmount, ref } from "vue";
+import { computed, nextTick, onActivated, onDeactivated, onBeforeUnmount, ref } from "vue";
 import { completeCommand, executeCommand } from "../timeline/commands.js";
 
 const props = defineProps({ branch: { type: String, default: "all" } });
@@ -38,6 +39,7 @@ const entries = ref([
     ],
   },
 ]);
+const hasProjects = computed(() => entries.value.some(entry => entry.action?.type === "projects"));
 const history = ref([]);
 let historyIndex = 0;
 let draft = "";
@@ -65,8 +67,16 @@ function submit() {
     ].slice(-80);
   if (result.action?.type === "checkout")
     emit("checkout", result.action.branch);
-  scrollOutput();
-  input.value?.focus();
+  if (result.action?.type === "projects") {
+    nextTick(() => {
+      const entry = transcript.value?.lastElementChild;
+      if (entry) transcript.value.scrollTop = entry.offsetTop - transcript.value.offsetTop;
+      entry?.querySelector(".project-controls button")?.focus({ preventScroll: true });
+    });
+  } else {
+    scrollOutput();
+    input.value?.focus();
+  }
 }
 function inputKey(event) {
   if (event.key === "Escape") {
@@ -125,6 +135,7 @@ onBeforeUnmount(unwatchViewport);
 <template>
   <section
     class="command-terminal"
+    :class="{ 'has-projects': hasProjects }"
     :style="viewportStyle"
     role="dialog"
     aria-modal="false"
@@ -169,12 +180,18 @@ onBeforeUnmount(unwatchViewport);
         >
           {{ line.text }}
         </p>
-        <ul v-if="entry.events" class="shell-events">
+        <ThreeProjectProblem v-if="entry.action?.type === 'projects'" />
+        <ul v-if="entry.events" class="shell-events" :class="{ 'shell-oneline': entry.format === 'oneline' }">
           <li v-for="event in entry.events" :key="event.id">
-            <button type="button" @click="selectEvent(event.id)">
-              <span>{{ event.date }}</span><strong>{{
-                event.title.replaceAll("\n", " ")
-              }}</strong><small>{{ event.subject }}</small>
+            <button type="button" :title="`${event.date} · ${event.subject}`" @click="selectEvent(event.id)">
+              <template v-if="entry.format === 'oneline'">
+                <code class="shell-hash">{{ event.hash }}</code><span class="shell-subject">{{ event.subject }}</span>
+              </template>
+              <template v-else>
+                <span>{{ event.date }}</span><strong>{{
+                  event.title.replaceAll("\n", " ")
+                }}</strong><small>{{ event.subject }}</small>
+              </template>
             </button>
           </li>
         </ul>
@@ -275,6 +292,9 @@ h2 {
   scrollbar-width: thin;
   scrollbar-color: #47546a transparent;
 }
+.has-projects .shell-transcript {
+  height: min(590px, 68svh);
+}
 .shell-entry + .shell-entry {
   margin-top: 15px;
 }
@@ -374,6 +394,9 @@ input {
   color: #9fbdaf;
   font-size: 10px;
 }
+.shell-oneline button { display: flex; align-items: baseline; gap: 12px; padding-block: 4px; min-width: 0; }
+.shell-hash { flex: 0 0 auto; color: #e6b564; font: 11px var(--mono); }
+.shell-oneline .shell-subject { flex: 1; min-width: 0; color: #d3dce8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
 @keyframes shell-enter {
   from {
     opacity: 0;

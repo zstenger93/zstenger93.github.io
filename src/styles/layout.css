@@ -66,7 +66,7 @@ h1 {
   min-height: 0;
 }
 .graph-scroll {
-  inset: 34px 0 0;
+  inset: 0;
   overflow: auto;
   overscroll-behavior: contain;
 }

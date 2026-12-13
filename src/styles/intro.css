@@ -9,13 +9,14 @@
   margin: 0;
   padding: 28px;
   border: 0;
-  background: #101216;
+  background: transparent;
+  overflow: hidden;
   color: var(--text);
   opacity: 1;
-  transition: opacity 0.5s ease;
+  transition: opacity 1.2s ease;
 }
 .terminal-intro::backdrop {
-  background: #101216;
+  background: transparent;
 }
 .terminal-intro[open] {
   display: grid;
@@ -25,6 +26,8 @@
   opacity: 0;
 }
 .terminal-scene {
+  position: relative;
+  z-index: 1;
   width: min(680px, 100%);
 }
 .terminal-kicker {

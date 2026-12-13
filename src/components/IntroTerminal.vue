@@ -21,7 +21,7 @@ onMounted(() => dialog.value?.showModal());
   <dialog
     ref="dialog"
     class="terminal-intro"
-    :class="{ 'terminal-leaving': terminalElapsed >= TERMINAL_DURATION - 500 }"
+    :class="{ 'terminal-leaving': terminalElapsed >= TERMINAL_DURATION - 1200 }"
     aria-labelledby="terminal-title"
     @cancel.prevent="emit('skip')"
   >

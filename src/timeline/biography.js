@@ -9,7 +9,7 @@ export const biographyCommits = [
     label: "git pushed to\nthe life branch",
     subject: "git pushed to the life branch",
     summary:
-      "My very first 'Hello, world'. Born in Hungary on a beautiful Saturday. Thankfully missed the Friday afternoon push by a few hours. Since then, every year I become a little harder to explain on a single-page CV.",
+      "My very first 'Hello, world'. Born in Hungary on a beautiful Saturday. Thankfully missed the Friday afternoon push by a few hours.\n\nSince then, every year I become a little harder to explain on a single-page CV.",
     tag: "origin",
     below: true,
   },
@@ -104,6 +104,30 @@ export const biographyCommits = [
     below: true,
   },
   {
+    id: "cnc-start",
+    branch: "cnc",
+    year: 2016,
+    date: "Sept 2016",
+    title: "Learn CNC machining",
+    label: "CNC machining",
+    subject: "learn: begin CNC-machinist training",
+    summary:
+      "Starting a CNC-machinist course in September 2016, adding a different kind of precision work to my woodworking background.",
+  },
+  {
+    id: "cnc-stash",
+    branch: "cnc",
+    year: 2017,
+    date: "2017",
+    title: "git stash",
+    subject: 'git stash push -m "CNC machinist"',
+    summary:
+      "Giving CNC machining a try, then leaving the course in 2017. It turned out not to be my cup of tea, so I stashed the chapter before completing the qualification.",
+    tag: "stash",
+    quip: "404: interest not found. Stashed before I became a bored operator.",
+    below: true,
+  },
+  {
     id: "burjan-butor",
     branch: "cabinetmaker",
     year: 2015,
@@ -138,6 +162,7 @@ export const biographyCommits = [
   },
   {
     id: "pal-csaba",
+    merges: ["buildingcarpenter"],
     branch: "cabinetmaker",
     year: 2018,
     date: "2018–2019",
@@ -148,19 +173,8 @@ export const biographyCommits = [
     below: true,
   },
   {
-    id: "buildingcarpentry-end",
-    branch: "buildingcarpenter",
-    year: 2018,
-    date: "2018",
-    title: "Break",
-    subject: "work: finish building carpentry",
-    summary:
-      "My last building-carpentry role, at Nagy és Társai, ends in 2018.",
-    tag: "chapter complete",
-    below: true,
-  },
-  {
     id: "workshop-pause",
+    labelPlacement: "above",
     branch: "workshop",
     year: 2020,
     date: "Feb 2020",
@@ -171,13 +185,14 @@ export const biographyCommits = [
   },
   {
     id: "japan",
+    labelPlacement: "above-right",
     branch: "life",
     year: 2020,
     date: "Feb 2020",
     title: "Move to Japan",
     subject: "life: move to Japan",
     summary:
-      "Moving to Japan in February 2020. Living in different places across the country, from Tokyo to the remote Shimohatanokawa village in the mountains. One of my favorite countries to photograph.",
+      "Moving to Japan in February 2020. Living in different places across the country, from Tokyo to the remote Shimohatanokawa village in the mountains.\n\nOne of my favorite countries to photograph.",
     tag: "merge",
     merges: ["photography", "workshop"],
   },
@@ -367,7 +382,7 @@ export const biographyCommits = [
     title: "Schwarz IT",
     subject: "work: join Schwarz IT",
     summary:
-      "Starting with conversational AI, monitoring and logging during my internship, then developing dashboards and API endpoints around MongoDB data from chat and voice agents. The work supports internal & international teams and the business departments of Lidl and Kaufland, using Grafana and Next.js and maintaining the tools we create.",
+      "Starting with conversational AI, monitoring and logging during my internship, then developing dashboards and API endpoints around MongoDB data from chat and voice agents.\n\nThe work supports internal & international teams and the business departments of Lidl and Kaufland, using Grafana and Next.js and maintaining the tools we create.",
     below: true,
   },
   {
@@ -401,7 +416,7 @@ export const biographyCommits = [
     title: "An athletic chapter begins",
     subject: "git switch -c amateur-athlete",
     summary:
-      "The most unexpected happened, which I realized only by chance. Over the winter, my asthma symptoms disappeared and I found I could run without problems. Naturally, I responded by signing up for a marathon. \\_0_/",
+      "The most unexpected happened, which I realized only by chance. Over the winter, my asthma symptoms disappeared and I found I could run without problems.\n\nNaturally, I responded by signing up for a marathon. \\_0_/",
     tag: "branch point",
     forks: ["athlete"],
     showLabel: false,
@@ -438,7 +453,7 @@ export const biographyCommits = [
     title: "Ironman 70.3\nErkner",
     subject: "race: Ironman 70.3 Erkner",
     summary:
-      "My first triathlon. Apparently starting with a 70.3 seemed reasonable. Rain. Wind. Cold. But there was a man on a mission.",
+      "My first triathlon. Apparently starting with a 70.3 seemed reasonable.\n\nRain. Wind. Cold. But there was a man on a mission.",
     tag: "triathlon",
     below: true,
   },
@@ -472,7 +487,7 @@ export const biographyCommits = [
     title: "Rome Marathon",
     subject: "npm run marathon",
     summary:
-      "Third marathon: 3:21:00. Nutrition and pacing came together perfectly. An unnecessarily exhausting way to sightsee Rome.",
+      "Third marathon: 3:21:00. Nutrition and pacing came together perfectly.\n\nAn unnecessarily exhausting way to sightsee Rome.",
     tag: "marathon",
     below: true,
   },
@@ -496,7 +511,7 @@ export const biographyCommits = [
     title: "Ironman 5150 Kraichgau",
     subject: "race: Ironman 5150 Kraichgau",
     summary:
-      "2:42:34. First Olympic distance triathlon. Training went perfectly. A start delayed by over an hour because of a storm, followed by some questionable decisions on my part, put the ~2:20 target out of reach. Still a great experience and a lot of fun though.",
+      "2:42:34. First Olympic distance triathlon. Training went perfectly.\n\nA start delayed by over an hour because of a storm, followed by some questionable decisions on my part, put the ~2:20 target out of reach. Still a great experience and a lot of fun though.",
     tag: "triathlon",
     showLabel: false,
   },
@@ -517,7 +532,7 @@ export const biographyCommits = [
     title: "Ironman\nThun",
     subject: "feat: A lifetime of bragging rights",
     summary:
-      "Standing that day at the start line was a special moment. The weather and my nutrition decisions weren't in my favor, but I persisted and crossed that damn finish line! A beautiful environment to race in, or shall I say, painfully beautiful?",
+      "Standing that day at the start line was a special moment. The weather and my nutrition decisions weren't in my favor, but I persisted and crossed that damn finish line!\n\nA beautiful environment to race in, or shall I say, painfully beautiful?",
     tag: "triathlon",
   },
   {
@@ -528,7 +543,7 @@ export const biographyCommits = [
     title: "Ironman 70.3\nLeipzig",
     subject: "race: Ironman 70.3 Leipzig",
     summary:
-      "5:17:06. At this point I start to think wind hates me. Despite that, I managed to pull off a 34 min PB compared to last year's 70.3 at Erkner. Sub 5 is loading! :D",
+      "5:17:06. At this point I start to think wind hates me. Despite that, I managed to pull off a 34 min PB compared to last year's 70.3 at Erkner.\n\nSub 5 is loading! :D",
     tag: "triathlon",
     below: true,
   },
@@ -541,7 +556,7 @@ export const biographyCommits = [
     title: "ebm-papst Half Marathon",
     subject: "error: git push --force",
     summary:
-      "Actual elevation here is double what's on the site, but I went with my pace plan anyway, which turned out to be a bad idea. My shins were badly overloaded and the insufficient recovery period after Leipzig didn't help much either. That said, it resulted in four weeks with almost no running.",
+      "Actual elevation here is double what's on the site, but I went with my pace plan anyway, which turned out to be a bad idea. My shins were badly overloaded and the insufficient recovery period after Leipzig didn't help much either.\n\nThat said, it resulted in four weeks with almost no running.",
     tag: "half marathon",
     showLabel: false,
   },
@@ -565,7 +580,7 @@ export const biographyCommits = [
     title: "Heartbeat Ultra",
     subject: "feat: keep-alive, keep-running",
     summary:
-      "A 6.2 km loop. Nineteen times. 117 km, supporting children born with half a heart. What started as “at least 60 km” became a shoe change, prolonged negotiations with myself, and a final lap without a working headlamp. My stopping point apparently needed external supervision.",
+      "A 6.2 km loop. Nineteen times. 117 km, supporting children born with half a heart.\n\nWhat started as “at least 60 km” became a shoe change, prolonged negotiations with myself, and a final lap without a working headlamp.\n\nMy stopping point apparently needed external supervision.",
     tag: "ultra",
   },
   {
@@ -577,7 +592,7 @@ export const biographyCommits = [
     title: "wanderlustontheroad",
     subject: "build: a home for photography",
     summary:
-      "My photography portfolio. Updates pending a small administrative task involving tens of thousands of photographs.",
+      "My photography portfolio.\n\nUpdates pending a small administrative task involving tens of thousands of photographs.",
     tag: "personal project",
   },
   {
@@ -614,7 +629,7 @@ export const biographyCommits = [
     title: "vulkan-from-scratch",
     subject: "learn: Vulkan from scratch",
     summary:
-      "A walkthrough of building a basic renderer in C++ and Vulkan, from initial setup to loading and rotating a textured model. I wrote the guide I wished I’d had when starting out, for fellow adventurous souls who’d like their GPU to draw something before they lose their minds.",
+      "A walkthrough of building a basic renderer in C++ and Vulkan, from initial setup to loading and rotating a textured model.\n\nI wrote the guide I wished I’d had when starting out, for fellow adventurous souls who’d like their GPU to draw something before they lose their minds.",
     tag: "tutorial",
     merges: ["disenginerate"],
   },
@@ -627,7 +642,7 @@ export const biographyCommits = [
     label: "Portfolio",
     subject: "build: a life in branches",
     summary:
-      "A personal portfolio presented as an interactive Git history, with branching chapters, a terminal, and animated race routes. Apparently even the portfolio needed its own commit.",
+      "A personal portfolio presented as an interactive Git history, with branching chapters, a terminal, and animated race routes.\n\nApparently even the portfolio needed its own commit.",
     quip: "We have Git at home. Git at home:",
     tag: "personal project",
     below: true,
@@ -641,7 +656,7 @@ export const biographyCommits = [
     label: "age++;\nwisdom still compiling…",
     subject: "chore: increment age, compile wisdom",
     summary:
-      "Some people leave a legacy. I’m building furniture, writing code, and giving the funeral slideshow editor reasons to charge overtime.",
+      "Some people leave a legacy.\n\nI’m building furniture, writing code, and giving the funeral slideshow editor reasons to charge overtime.",
     tag: "HEAD",
     merges: ["athlete", "photography", "travel", "software", "disenginerate"],
   },
@@ -653,6 +668,7 @@ export const branchQuips = {
   cabinetmaker: "Measure twice. Commit once.",
   workshop: "Local builds. Real sawdust.",
   education: "Dependencies installed. Updates ongoing.",
+  cnc: "Precision work. Unfinished business.",
   photography: "Developed before I was a developer.",
   travel: "Checked out. Mentally still there.",
   hospitality: "Handling requests before I handled HTTP.",

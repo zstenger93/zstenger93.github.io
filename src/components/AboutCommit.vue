@@ -67,27 +67,26 @@ const portrait = {
               <span class="about-diff-sign" aria-hidden="true">+</span>
               <p>
                 I learn by making things, getting stuck, and becoming
-                disproportionately invested in understanding why.
-                Sometimes that involves a debugger, sometimes a chisel.
-                Both have heard language I wouldn’t put on a portfolio.
+                disproportionately invested in understanding why. Sometimes that
+                involves a debugger, sometimes a chisel. Both have heard
+                language I wouldn’t put on a portfolio.
               </p>
             </div>
             <div class="about-message-line">
               <span class="about-diff-sign" aria-hidden="true">+</span>
               <p>
-                I appreciate careful work, honest feedback,
-                and people who can say ‘I don’t know.’
-                Especially when we can follow it with ‘let’s find out.’
-                I'm patient with difficult problems.
-                Less so with my own excuses for avoiding them.
+                I appreciate careful work, honest feedback, and people who can
+                say ‘I don’t know.’ Especially when we can follow it with ‘let’s
+                find out.’ I'm patient with difficult problems. Less so with my
+                own excuses for avoiding them.
               </p>
             </div>
             <div class="about-message-line">
               <span class="about-diff-sign" aria-hidden="true">+</span>
               <p>
-                The connection between all of this? Curiosity, mostly.
-                Followed by “how hard can it be?” and a growing collection 
-                of very specific answers.
+                The connection between all of this? Curiosity, mostly. Followed
+                by “how hard can it be?” and a growing collection of very
+                specific answers.
               </p>
             </div>
           </div>
@@ -117,6 +116,15 @@ const portrait = {
               color="neutral"
               :link="{
                 href: 'https://github.com/zstenger93',
+                target: '_blank',
+              }"
+            />
+            <OnyxButton
+              label="Strava"
+              mode="outline"
+              color="neutral"
+              :link="{
+                href: 'https://www.strava.com/athletes/168714238',
                 target: '_blank',
               }"
             />

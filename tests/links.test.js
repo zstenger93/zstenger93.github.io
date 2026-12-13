@@ -32,3 +32,10 @@ test("links to consolidated pause entries resolve to the retained event", () => 
     "cabinetmaking-end",
   );
 });
+
+test("the old building-carpentry endpoint link opens its cabinetmaking merge", () => {
+  assert.equal(
+    linkedCommit("https://portfolio.example/?commit=buildingcarpentry-end").id,
+    "pal-csaba",
+  );
+});

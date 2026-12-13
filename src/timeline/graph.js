@@ -4,7 +4,7 @@ import { commitPositions } from "./positions.js";
 // This is a chapter-spaced chronology: the busy months in Japan have more room.
 export const GRAPH_WIDTH = 7250;
 export const GRAPH_END = 6750;
-export const GRAPH_HEIGHT = 1360;
+export const GRAPH_HEIGHT = 1200;
 export const INTRO_DURATION = 6400;
 export const NATURAL_GRAPH_WIDTH = 4200;
 
@@ -16,7 +16,14 @@ export const branches = [
     color: "#e68e70",
     y: 140,
     start: 260,
-    segments: [{ start: 260, join: 380, end: 2100, parent: "life" }],
+    segments: [
+      {
+        start: 260,
+        join: 380,
+        end: commitPositions["pal-csaba"] - 140,
+        parent: "life",
+      },
+    ],
   },
   {
     id: "cabinetmaker",
@@ -52,6 +59,21 @@ export const branches = [
         start: 1010,
         join: commitPositions["high-school"],
         end: 1270,
+        parent: "life",
+      },
+    ],
+  },
+  {
+    id: "cnc",
+    name: "cnc",
+    color: "#a9b9cf",
+    y: 905,
+    start: 1430,
+    segments: [
+      {
+        start: 1430,
+        join: commitPositions["cnc-start"],
+        end: commitPositions["cnc-stash"],
         parent: "life",
       },
     ],
@@ -99,7 +121,7 @@ export const branches = [
     id: "teaching",
     name: "english-teacher",
     color: "#d5a4ec",
-    y: 1020,
+    y: 980,
     start: 2890,
     segments: [{ start: 2890, join: 3000, end: 3100, parent: "hospitality" }],
   },
@@ -107,7 +129,7 @@ export const branches = [
     id: "software",
     name: "software-developer",
     color: "#7faafa",
-    y: 1135,
+    y: 980,
     start: 3800,
     segments: [{ start: 3800, join: 3900, end: 6340, parent: "life" }],
   },
@@ -115,7 +137,7 @@ export const branches = [
     id: "disenginerate",
     name: "disenginerate",
     color: "#70c3f5",
-    y: 1020,
+    y: 870,
     start: 4490,
     segments: [
       {
@@ -180,6 +202,13 @@ export function branchPath(branch) {
 // A merge joins the target at x2. Its source ends at x1 unless continuing is true.
 // Continuing pursuits rebranch from a later merge, as photography does in Japan.
 export const merges = [
+  {
+    id: "buildingcarpenter-cabinetmaker",
+    from: "buildingcarpenter",
+    to: "cabinetmaker",
+    x1: commitPositions["pal-csaba"] - 140,
+    x2: commitPositions["pal-csaba"],
+  },
   {
     id: "travel-photography",
     from: "travel",

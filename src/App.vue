@@ -28,13 +28,13 @@ import {
   GRAPH_END,
   NATURAL_GRAPH_WIDTH,
   GRAPH_WIDTH,
-  INTRO_DURATION,
   years,
 } from "./timeline/data.js";
 
 import { INTRO_STORAGE_KEY } from "./timeline/intro.js";
 import { useIntro } from "./timeline/useIntro.js";
 import { useCommitSelection } from "./timeline/useCommitSelection.js";
+import IntroBackdrop from "./components/IntroBackdrop.vue";
 import IntroTerminal from "./components/IntroTerminal.vue";
 
 const panel = ref(null);
@@ -98,6 +98,7 @@ const reducedMotion = ref(false);
 const {
   terminalVisible,
   terminalElapsed,
+  introElapsed,
   progress,
   playing,
   introPhase,
@@ -151,10 +152,10 @@ const {
   },
 });
 const graphWidth = computed(
-  () => Math.max(viewWidth.value, NATURAL_GRAPH_WIDTH) * zoom.value,
+  () => Math.max(viewWidth.value, smallScreen.value ? NATURAL_GRAPH_WIDTH : 5800 * Math.max(1, 450 / Math.max(1, viewHeight.value))) * zoom.value,
 );
 const graphHeight = computed(
-  () => Math.max(viewHeight.value, 720) * zoom.value,
+  () => smallScreen.value ? Math.max(viewHeight.value, 720) * zoom.value : viewHeight.value,
 );
 const visibleCount = computed(
   () => commits.filter((commit) => branchVisible(commit.branch)).length,
@@ -619,6 +620,7 @@ onBeforeUnmount(() => {
       @click="completeIntro"
     />
   </div>
+  <IntroBackdrop v-if="playing && (terminalVisible || progress < 0.3)" :elapsed="introElapsed" />
   <IntroTerminal
     v-if="terminalVisible"
     :terminal-elapsed="terminalElapsed"
@@ -626,6 +628,7 @@ onBeforeUnmount(() => {
   />
   <div
     class="portfolio-shell"
+    :class="{ 'compact-graph-captions': !smallScreen && viewHeight < 650 }"
     :data-intro-phase="introPhase"
     @pointerdown.capture="pointerIntent"
     @keydown.capture="keyboardIntent"
@@ -866,16 +869,6 @@ onBeforeUnmount(() => {
             :interactive="layoutVisible"
             @select="openCommit"
           />
-          <div
-            v-show="timelineView === 'graph'"
-            class="graph-hint intro-chrome"
-            style="--reveal-order: 2"
-          >
-            <span v-if="playing" class="intro-status"><span class="record-dot"></span> Unfolding the story
-              <span class="intro-seconds">{{ ((progress * INTRO_DURATION) / 1000).toFixed(1) }} /
-                6.4s</span></span><span v-else><span class="desktop-hint">Scroll to explore <span class="hint-separator">·</span> Click
-              to stay a while</span><span class="mobile-hint">Swipe to explore · Tap a commit</span></span>
-          </div>
           <div
             ref="viewport"
             :inert="!layoutVisible || timelineView !== 'graph'"

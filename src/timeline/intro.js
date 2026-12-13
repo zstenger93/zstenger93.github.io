@@ -2,7 +2,7 @@
 import { commits } from "./data.js";
 
 export const TERMINAL_DURATION = 5900;
-export const DARK_HANDOFF_DURATION = 250;
+export const GRAPH_OVERLAP_DURATION = 1200;
 export const LAYOUT_DURATION = 1700;
 export const INTRO_STORAGE_KEY = "zsolt-life-intro-v3";
 export const TERMINAL_COMMAND = "git push origin life";

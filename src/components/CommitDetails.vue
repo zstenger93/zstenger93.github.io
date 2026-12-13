@@ -21,6 +21,7 @@ const props = defineProps({
   languageInstalling: Boolean,
 });
 const emit = defineEmits(["close", "navigate"]);
+const summaryParagraphs = computed(() => props.commit.summary.split(/\n\s*\n/));
 const technologies = computed(() => technologiesFor(props.commit));
 const root = ref(null);
 const copyNotice = ref("");
@@ -228,7 +229,9 @@ watch(() => props.commit.id, resetContent);
           <p v-if="commit.introduction" class="story-tools">
             {{ commit.introduction }}
           </p>
-          <p class="preview-summary">{{ commit.summary }}</p>
+          <div class="preview-summary">
+            <p v-for="(paragraph, index) in summaryParagraphs" :key="index">{{ paragraph }}</p>
+          </div>
           <a
             v-if="commit.website"
             class="project-website"
@@ -558,6 +561,8 @@ watch(() => props.commit.id, resetContent);
   margin: 0 0 24px;
   color: #c9d0d9;
 }
+.commit-details .preview-summary p { margin: 0; }
+.commit-details .preview-summary p + p { margin-top: 14px; }
 .project-website {
   display: inline-flex;
   align-items: center;

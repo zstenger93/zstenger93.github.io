@@ -112,6 +112,18 @@ export function placeLabels(items, segments, nodes, width, height) {
     let best,
       bestCost = Infinity;
     const groups = [];
+    if (item.placement === "above-right") {
+      for (const distance of [12, 22, 36, 54, 78, 108])
+        groups.push([
+          {
+            left: anchor.x + 12,
+            top: anchor.y - h - distance,
+            width: w,
+            height: h,
+            positionCost: distance + 2,
+          },
+        ]);
+    }
     if (item.placement === "right")
       groups.push([
         {
@@ -126,13 +138,13 @@ export function placeLabels(items, segments, nodes, width, height) {
       groups.push([
         {
           left: anchor.x - w / 2,
-          top: anchor.y - h - 12,
+          top: anchor.y - h - 10,
           width: w,
           height: h,
           positionCost: 12,
         },
       ]);
-    for (const distance of [12, 22, 36, 54, 78, 108]) {
+    for (const distance of [10, 12, 22, 36, 54, 78, 108]) {
       const candidates = [];
       for (const side of [preferred, -preferred]) {
         for (const dx of [

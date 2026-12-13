@@ -273,7 +273,7 @@ test("workshop filters expose both periods; selected Japan roles and all seven r
     ).toHaveText(race.date);
     await page.locator(`[data-commit="${race.id}"]`).click();
     await expect(page.locator(".preview-date")).toHaveText(race.date);
-    await expect(page.locator(".preview-summary")).toHaveText(race.summary);
+    await expect(page.locator(".preview-summary")).toHaveText(race.summary, { useInnerText: true });
     await page.getByRole("button", { name: "Close commit details" }).click();
   }
   await page.screenshot({
@@ -513,6 +513,7 @@ test("captions avoid actual branch and merge strokes across desktop, mobile and 
   await page.goto("/");
   for (const size of [
     { width: 1440, height: 1000 },
+    { width: 1366, height: 768 },
     { width: 390, height: 844 },
   ]) {
     await page.setViewportSize(size);
@@ -568,7 +569,7 @@ test("captions avoid actual branch and merge strokes across desktop, mobile and 
               }
               return [...new Set(conflicts)];
             }),
-          { timeout: 8000 },
+          { timeout: 8000, message: `${size.width}x${size.height} at ${zoom}` },
         )
         .toEqual([]);
     }

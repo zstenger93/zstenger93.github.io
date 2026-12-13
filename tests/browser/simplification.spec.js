@@ -61,6 +61,7 @@ test("desktop has one branch control, all branches fit, and previews are concise
     .click();
   await expect(page.locator("#commit-details .preview-summary")).toHaveText(
     commit.summary,
+    { useInnerText: true },
   );
   await expect(page.locator("#commit-details .details-quip")).toBeVisible();
   await legend.locator('[data-branch="software"]').click();

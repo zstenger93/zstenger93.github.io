@@ -56,11 +56,15 @@ The former React application, Tailwind configuration, icon collections, and 3D s
 - `src/timeline/technologies.js`: explicit project stacks (`projectStacks`), spoken languages, curated About technologies, and project technologies. Reorder `aboutTechnologyOrder` arrays to arrange the About badges, move names between arrays to change their group, or reorder the object keys to arrange groups. The About list displays exactly the configured names, independently of project stacks; project-card badges continue to follow the project descriptions.
 - `src/components/AboutCommit.vue`: biography, portrait, and About presentation.
 
+Use `\n\n` inside a commit summary to separate paragraphs at changes of thought. Full cards render them as spaced paragraphs; hover previews remain a concise single teaser. Keep short descriptions together and preserve bullet-list structure.
+
 Keep commit IDs stable: share links use `?commit=<id>`, preserve browser Back/Forward navigation, and open the selected commit without replaying the introduction. Existing legacy ID aliases are handled by `src/timeline/links.js`.
 
 The 2023 hackathon season has separate Porsche, Audi, and Leanspace commits. Audi retains its presentation and logistics photos; Leanspace has the team photo. The old `?commit=hackathons` link opens Porsche. Disenginerate branches upward from `software-developer` in December 2024 and joins the current life HEAD; future engine milestones can be added to that branch.
 
 Personally written descriptions should be preserved when importing older material. New facts should come from supplied biography or project details; year-only dates should not imply a month or completion status.
+
+The short `cnc` branch records training from September 2016 to an unspecified point in 2017. Its `git stash` endpoint represents leaving the course, not completing a qualification.
 
 ## Images
 
@@ -86,6 +90,10 @@ node scripts/prepare-race-photos.mjs /path/to/originals
 The script expects `763740853.JPG`, `profpic.jpg`, and `hbf.jpeg`. It preserves other commit-photo entries. WebP uses quality 92 with high-quality chroma resampling; AVIF uses quality 80, 10-bit color, and 4:4:4 sampling. Normalize camera orientation before dropping orientation metadata. Some HEIC and newer JPEG sources require the native macOS decoder.
 
 ## Interaction and animation
+
+The terminal backdrop morphs native SVG wood grain into circuit traces and mint branches using `src/timeline/introBackdrop.js` and the existing intro clock. The terminal and graph reveals overlap by 1.2 seconds with no black pause; sampled timeline geometry supplies the final shapes. It adds no media downloads. Strava is linked from About.
+
+Unknown page URLs use the standalone `404.html` / `src/components/DetachedHead.vue` entry. Vite development and preview return HTTP 404; static hosting should serve the generated `dist/404.html` as its custom error document. The return link follows the configured Vite base path.
 
 The first visit in a browser tab plays a terminal `git push`, followed by a chronological graph reveal and traced dividers with staggered controls. Replay and skip are available; reduced-motion preferences immediately show the completed page.
 
@@ -150,3 +158,11 @@ The preparation helper preserves route bends and elevation changes while reducin
 ```sh
 node scripts/prepare-thun-route.mjs /path/to/GPX YYYY-MM-DD
 ```
+
+The terminal command `three-body-problem` starts Disenginerate and PainCave as a balanced two-body orbit. Add MapIT as the third project to disturb it. Drag or use arrow keys on a focused project, pause/resume, or reset. `projectGravity.js` uses velocity Verlet integration with small time steps and softened Newtonian gravity. There are no boundary forces; the camera fits the bodies and recent trails. It starts paused with reduced motion, and stops its animation while the terminal is closed. It is discoverable through `cat .gitignore`.
+
+Desktop graph height follows the available viewport at every horizontal zoom level. Lower branches use vacant earlier lanes, and short screens receive more horizontal spacing for readable captions. Branch labels grow from 11px to 13px with the available desktop width and wrap rather than shrink below 11px. The exploration hint has been removed.
+
+`git log --oneline` renders one clickable hash-and-subject row per event. Its stable seven-character identifiers come from story IDs, not repository commit SHAs. `git log --all --oneline` combines compact output with all-branch scope. Explicit newlines in commit labels are preserved at all sizes; Japan and the workshop pause have preferred caption placements.
+
+The building-carpenter branch joins `pal-csaba` on cabinetmaker in 2018, carrying the earlier trade into the furniture-making work. Its separate Break endpoint has been removed; old `?commit=buildingcarpentry-end` links resolve to `pal-csaba`.
