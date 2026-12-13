@@ -55,7 +55,20 @@ try {
     if (changed.status !== 1)
       throw new Error("Could not inspect the prepared deployment.");
     run("git", ["commit", "-m", `Deploy portfolio ${revision}`], directory);
-    run("git", ["push", "origin", "HEAD:gh-pages"], directory);
+    // Buffer the upload instead of relying on chunked HTTP, which this connection rejects.
+    run(
+      "git",
+      [
+        "-c",
+        "http.postBuffer=157286400",
+        "-c",
+        "http.version=HTTP/1.1",
+        "push",
+        "origin",
+        "HEAD:gh-pages",
+      ],
+      directory,
+    );
     console.log(
       `Published ${revision} to ${cname ? `https://${cname}/` : "https://zstenger93.github.io/portfolio_website/"}. GitHub Pages will deploy the branch.`,
     );
