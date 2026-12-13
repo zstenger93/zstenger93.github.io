@@ -8,6 +8,7 @@ A Vue 3 portfolio built around a personal Git graph, using Onyx's dark design sy
 npm ci
 npm run dev
 npm run lint
+npm run validate:content
 npm run build
 npm run preview
 ```
@@ -42,8 +43,11 @@ The former React application, Tailwind configuration, icon collections, and 3D s
 
 ## Editing content
 
-- `src/timeline/data.js`: branch names, commit titles, dates, summaries, coordinates, and merge connections. Coordinates give busy chapters more room; they do not represent a linear time scale.
-- `src/timeline/travel.js`: travel events. Quiet commits remain selectable even when their graph labels are hidden.
+- `src/timeline/biography.js`: commit titles, dates, summaries, links, and individual or branch comments.
+- `src/timeline/positions.js`: horizontal positions for every biography and travel commit. Coordinates give busy chapters more room; they do not represent a linear time scale.
+- `src/timeline/graph.js`: branch definitions, year markers, merge connections, dimensions, and SVG path helpers.
+- `src/timeline/data.js`: combines content and positions and exposes the public timeline API.
+- `src/timeline/travel.js`: travel text and dates. Quiet commits remain selectable even when their graph labels are hidden.
 - `src/timeline/stories.js`: longer project and experience sections inside commit cards.
 - `src/timeline/photos.js`: image sources, responsive variants, dimensions, alt text, and captions. An ordered array creates a manual gallery; a single object displays one photo.
 - `src/timeline/technologies.js`: spoken languages, curated About technologies, and project technologies. Reorder `aboutTechnologyOrder` arrays to arrange the About badges, move names between arrays to change their group, or reorder the object keys to arrange groups. The About list displays exactly the configured names, independently of project stacks; project-card badges continue to follow the project descriptions.
@@ -112,3 +116,5 @@ Use `node scripts/prepare-media.mjs /path/to/manifest.json` to add or refresh ph
 ```
 
 Reuse an image's existing `name` and `folder` to refresh it in place. A new name appends an image to that commit's gallery. Refreshing a race photo preserves its certificate and gallery order. Images retain their framing, are never enlarged, have metadata stripped, and are exported as responsive WebP and AVIF within the transfer budgets. The photos manifest is replaced only after every requested conversion succeeds. The older `prepare-race-photos.mjs` command remains a compatibility entry point for the original three race photos.
+
+`npm run validate:content` checks duplicate IDs, missing branches and positions, merge targets, orphaned stories/photos, responsive image metadata, and referenced image files. Production builds run it automatically.

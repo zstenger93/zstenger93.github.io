@@ -2,7 +2,6 @@
 const journeys = [
   {
     id: "first-travels",
-    x: 1110,
     year: 2013,
     date: "2013",
     title: "Greece",
@@ -10,7 +9,6 @@ const journeys = [
   },
   {
     id: "travel-spain",
-    x: 1170,
     year: 2014,
     date: "2014",
     title: "Spain",
@@ -18,7 +16,6 @@ const journeys = [
   },
   {
     id: "travel-andorra",
-    x: 1210,
     year: 2014,
     date: "2014",
     title: "Andorra",
@@ -26,7 +23,6 @@ const journeys = [
   },
   {
     id: "travel-monaco",
-    x: 1250,
     year: 2014,
     date: "2014",
     title: "Monaco",
@@ -34,7 +30,6 @@ const journeys = [
   },
   {
     id: "travel-austria",
-    x: 1400,
     year: 2015,
     date: "2015",
     title: "Austria",
@@ -42,7 +37,6 @@ const journeys = [
   },
   {
     id: "travel-germany",
-    x: 1510,
     year: 2016,
     date: "2016",
     title: "Germany",
@@ -50,7 +44,6 @@ const journeys = [
   },
   {
     id: "travel-italy",
-    x: 1680,
     year: 2017,
     date: "2017",
     title: "Italy",
@@ -58,7 +51,6 @@ const journeys = [
   },
   {
     id: "travel-croatia",
-    x: 1970,
     year: 2018,
     date: "2018",
     title: "Croatia",
@@ -66,7 +58,6 @@ const journeys = [
   },
   {
     id: "travel-slovenia",
-    x: 2020,
     year: 2018,
     date: "2018",
     title: "Slovenia",
@@ -74,7 +65,6 @@ const journeys = [
   },
   {
     id: "travel-norway",
-    x: 2070,
     year: 2018,
     date: "2018",
     title: "Norway",
@@ -82,7 +72,6 @@ const journeys = [
   },
   {
     id: "travel-morocco-2019",
-    x: 2170,
     year: 2019,
     date: "2019",
     title: "Morocco",
@@ -90,7 +79,6 @@ const journeys = [
   },
   {
     id: "travel-slovakia",
-    x: 2210,
     year: 2019,
     date: "2019",
     title: "Slovakia",
@@ -98,7 +86,6 @@ const journeys = [
   },
   {
     id: "travel-middle-east",
-    x: 2245,
     year: 2019,
     date: "2019",
     title: "Middle East backpacking",
@@ -106,7 +93,6 @@ const journeys = [
   },
   {
     id: "travel-japan",
-    x: 2790,
     year: 2020,
     date: "2020–2021",
     title: "Japan",
@@ -115,7 +101,6 @@ const journeys = [
   },
   {
     id: "travel-morocco-2024",
-    x: 4360,
     year: 2024,
     date: "2024",
     title: "Morocco",
@@ -123,7 +108,6 @@ const journeys = [
   },
   {
     id: "travel-portugal",
-    x: 4430,
     year: 2024,
     date: "2024",
     title: "Portugal",
@@ -131,7 +115,6 @@ const journeys = [
   },
   {
     id: "travel-france",
-    x: 4500,
     year: 2024,
     date: "2024",
     title: "France",
@@ -139,7 +122,6 @@ const journeys = [
   },
   {
     id: "travel-hungary-2025",
-    x: 5320,
     year: 2025,
     date: "October 2025",
     title: "Hungary",
@@ -147,7 +129,6 @@ const journeys = [
   },
   {
     id: "travel-vatican",
-    x: 5520,
     year: 2026,
     date: "2026",
     title: "Vatican City",
@@ -155,7 +136,6 @@ const journeys = [
   },
   {
     id: "travel-switzerland",
-    x: 5800,
     year: 2026,
     date: "2026",
     title: "Switzerland",
@@ -163,7 +143,6 @@ const journeys = [
   },
   {
     id: "travel-france-2026",
-    x: 5900,
     year: 2026,
     date: "2026",
     title: "France",

@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
+    "build": "npm run validate:content && vite build",
     "lint": "eslint src scripts tests vite.config.js playwright.config.js --ext .js,.mjs,.vue --max-warnings 0",
     "test": "node --test tests/*.test.js",
     "preview": "vite preview --host 127.0.0.1",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "validate:content": "node scripts/validate-content.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
