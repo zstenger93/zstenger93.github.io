@@ -742,6 +742,7 @@ onBeforeUnmount(() => {
             <span>zsolt <span class="repo-divider">/</span>
               <strong>life</strong></span>
             <span class="master-badge">master</span>
+            <span class="repository-version">v2.0</span>
           </div>
           <div
             class="timeline-view-switch"

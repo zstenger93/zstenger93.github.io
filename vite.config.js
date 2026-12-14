@@ -5,18 +5,26 @@ import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 const root = fileURLToPath(new URL(".", import.meta.url));
 function detachedHeadFallback() {
+  const redirectCard = (req, res, base) => {
+    const url = new URL(req.url, "http://localhost");
+    if (req.method !== "GET" || url.pathname !== `${base}card`) return false;
+    res.writeHead(308, { Location: `${base}card/${url.search}` });
+    res.end();
+    return true;
+  };
   const unknownPage = (req, base) => {
     const path = new URL(req.url, "http://localhost").pathname;
     return (
       req.method === "GET" &&
       req.headers.accept?.includes("text/html") &&
-      ![base, `${base}index.html`, `${base}404.html`].includes(path)
+      ![base, `${base}index.html`, `${base}404.html`, `${base}card/`, `${base}card/index.html`].includes(path)
     );
   };
   return {
     name: "detached-head-fallback",
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
+        if (redirectCard(req, res, server.config.base)) return;
         if (!unknownPage(req, server.config.base)) return next();
         try {
           const html = await server.transformIndexHtml(
@@ -33,6 +41,7 @@ function detachedHeadFallback() {
     },
     configurePreviewServer(server) {
       server.middlewares.use(async (req, res, next) => {
+        if (redirectCard(req, res, server.config.base)) return;
         if (!unknownPage(req, server.config.base)) return next();
         try {
           const html = await readFile(
@@ -57,6 +66,7 @@ export default defineConfig({
       input: {
         main: resolve(root, "index.html"),
         notFound: resolve(root, "404.html"),
+        card: resolve(root, "card/index.html"),
       },
     },
   },

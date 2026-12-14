@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" style="color-scheme: dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#00090c" />
+    <meta name="description" content="Zsolt Stenger’s portfolio QR card." />
+    <link rel="canonical" href="https://zstenger93.github.io/card/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zsolt Stenger" />
+    <meta property="og:title" content="Zsolt Stenger — Portfolio Card" />
+    <meta property="og:description" content="A few different lives. All of them mine." />
+    <meta property="og:url" content="https://zstenger93.github.io/card/" />
+    <meta property="og:image" content="https://zstenger93.github.io/social-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zsolt Stenger — Life in branches. A few different lives. All of them mine. A colourful Git graph on a dark background." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Zsolt Stenger — Portfolio Card" />
+    <meta name="twitter:description" content="A few different lives. All of them mine." />
+    <meta name="twitter:image" content="https://zstenger93.github.io/social-preview.png" />
+    <meta name="twitter:image:alt" content="Zsolt Stenger — Life in branches. A few different lives. All of them mine. A colourful Git graph on a dark background." />
+    <meta name="robots" content="noindex" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Portfolio Card" />
+    <link rel="manifest" href="./manifest.webmanifest?v=2" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
+    <title>Zsolt Stenger — Portfolio Card</title>
+    <style>
+      html, body {
+        width: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #00090c;
+      }
+      body {
+        position: relative;
+        height: 100vh;
+        height: 100dvh;
+      }
+      img {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+      @media (min-aspect-ratio: 11/20) {
+        img {
+          object-fit: contain;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <img src="./card.png" width="1179" height="2556" fetchpriority="high"
+      alt="Zsolt Stenger’s portfolio card, with a scannable QR code." />
+    <script>
+      if ("serviceWorker" in navigator) {
+        let controlled = Boolean(navigator.serviceWorker.controller);
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (controlled) location.reload();
+          controlled = true;
+        });
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js", {
+            scope: "./",
+            updateViaCache: "none",
+          }).catch((error) => console.warn("Could not cache the portfolio card.", error));
+        });
+      }
+    </script>
+  </body>
+</html>
