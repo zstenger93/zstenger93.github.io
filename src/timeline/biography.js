@@ -64,7 +64,7 @@ export const biographyCommits = [
     date: "July 2012",
     title: "Driving licence",
     subject: "feat: unlock vehicular side quests",
-    summary: "Got my driving licence.",
+    summary: "Got my driving licence. From now on I might be dangerous towards more entities than myself.",
     quip: "The government assessed my judgement and gave it more horsepower.",
     tag: "milestone",
     below: true,
