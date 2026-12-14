@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "portfolio-qr-card-";
-const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
 const RESOURCES = [
   "./",
   "./index.html",
