@@ -536,13 +536,12 @@ export const commitPhotos = {
   "vulkan-engine": {
     src: "/images/projects/disenginerate-480.webp",
     srcset:
-      "/images/projects/disenginerate-480.webp 480w, /images/projects/disenginerate-960.webp 960w, /images/projects/disenginerate-1024.webp 1024w",
+      "/images/projects/disenginerate-480.webp 480w, /images/projects/disenginerate-960.webp 960w, /images/projects/disenginerate-1440.webp 1440w",
     avifSrcset:
-      "/images/projects/disenginerate-480.avif 480w, /images/projects/disenginerate-960.avif 960w, /images/projects/disenginerate-1024.avif 1024w",
-    width: 1024,
-    height: 1024,
-    alt: "Disenginerate artwork featuring a cube with red, green and blue transform arrows amid purple and cyan glitch effects.",
+      "/images/projects/disenginerate-480.avif 480w, /images/projects/disenginerate-960.avif 960w, /images/projects/disenginerate-1440.avif 1440w",
+    width: 2172,
+    height: 724,
+    alt: "Disenginerate banner with a white wireframe title and a cube breaking apart into red glitch effects on a black background.",
     caption: "Disenginerate",
-    transparent: true,
   },
 };

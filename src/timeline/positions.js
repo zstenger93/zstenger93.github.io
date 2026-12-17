@@ -60,7 +60,7 @@ export const commitPositions = {
   "disenginerate-windows-build": 4820,
   "disenginerate-first-ui": 5000,
   "disenginerate-model-types": 5195,
-  "disenginerate-setup-script": 6160,
+  "disenginerate-setup-script": 5950,
   "disenginerate-complex-demos": 6310,
   "athlete-start": 4650,
   "trollinger-marathon": 4780,
