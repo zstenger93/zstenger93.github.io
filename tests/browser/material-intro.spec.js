@@ -3,7 +3,9 @@ import { expect, test } from "@playwright/test";
 test("material intro morphs within the existing terminal duration", async ({
   page,
 }) => {
-  await page.clock.install();
+  // Screenshot and rendering time must not advance the intro between checks.
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-01-01T00:00:01Z"));
   await page.goto("/");
   const material = page.locator(".intro-material");
   await page.clock.runFor(700);

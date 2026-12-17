@@ -524,8 +524,9 @@ function measurePanel() {
     [".timeline-navigation", "top"],
   ].flatMap(([selector, edge]) => {
     const node = panel.value.querySelector(selector);
+    // Measure layout positions, excluding the intro's temporary translation.
     return node?.getClientRects().length
-      ? [node.getBoundingClientRect()[edge] - bounds.top]
+      ? [node.offsetTop + (edge === "bottom" ? node.offsetHeight : 0)]
       : [];
   });
 }
