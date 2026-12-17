@@ -13,6 +13,7 @@
     "validate:content": "node scripts/validate-content.mjs",
     "build:pages": "npm run build -- --base=/",
     "deploy": "node scripts/deploy-pages.mjs",
+    "publish": "node scripts/publish.mjs",
     "test:pages": "playwright test --config playwright.pages.config.js"
   },
   "dependencies": {

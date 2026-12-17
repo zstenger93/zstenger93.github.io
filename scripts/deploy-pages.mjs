@@ -33,6 +33,13 @@ if (run("git", ["remote", "get-url", remote], root, true) !== destination) {
     "The origin remote must point to zstenger93/zstenger93.github.io. Refusing to publish elsewhere.",
   );
 }
+const mirror = "legacy";
+const mirrorDestination = "https://github.com/zstenger93/portfolio_website.git";
+if (run("git", ["remote", "get-url", mirror], root, true) !== mirrorDestination) {
+  throw new Error(
+    "The legacy remote must point to zstenger93/portfolio_website. Refusing to publish elsewhere.",
+  );
+}
 const sourceBranch = "master";
 if (run("git", ["branch", "--show-current"], root, true) !== sourceBranch) {
   throw new Error(
@@ -49,15 +56,17 @@ const domain = spawnSync("git", ["show", `${remote}/gh-pages:CNAME`], {
 const cname = domain.status === 0 ? domain.stdout.trim() : "";
 run("npm", ["run", "build", "--", "--base=/"]);
 // Publish the exact source revision before its built files, even when the build is unchanged.
-run("git", [
-  "-c",
-  "http.postBuffer=157286400",
-  "-c",
-  "http.version=HTTP/1.1",
-  "push",
-  remote,
-  `HEAD:${sourceBranch}`,
-]);
+for (const sourceRemote of [remote, mirror]) {
+  run("git", [
+    "-c",
+    "http.postBuffer=157286400",
+    "-c",
+    "http.version=HTTP/1.1",
+    "push",
+    sourceRemote,
+    `HEAD:${sourceBranch}`,
+  ]);
+}
 const directory = await mkdtemp(join(tmpdir(), "portfolio-pages-"));
 let attached = false;
 try {
