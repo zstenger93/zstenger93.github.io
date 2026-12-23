@@ -491,6 +491,18 @@ export const biographyCommits = [
     showLabel: false,
   },
   {
+    id: "deadbeats-eternal-disappointment",
+    branch: "disenginerate",
+    year: 2026,
+    date: "Dec 2026",
+    title: "Deadbeats: Eternal Disappointment",
+    subject: "feat: build the first game with Disenginerate",
+    summary:
+      "Deadbeats: Eternal Disappointment — the first game made with Disenginerate.",
+    tag: "milestone",
+    showLabel: true,
+  },
+  {
     id: "athlete-start",
     branch: "life",
     year: 2025,

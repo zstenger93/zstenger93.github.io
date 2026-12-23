@@ -62,6 +62,7 @@ export const commitPositions = {
   "disenginerate-model-types": 5195,
   "disenginerate-setup-script": 5950,
   "disenginerate-complex-demos": 6310,
+  "deadbeats-eternal-disappointment": 6340,
   "athlete-start": 4650,
   "trollinger-marathon": 4780,
   "metzinger-half": 4890,
