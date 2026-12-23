@@ -144,7 +144,7 @@ export function placeLabels(items, segments, nodes, width, height) {
           positionCost: 12,
         },
       ]);
-    for (const distance of [10, 12, 22, 36, 54, 78, 108]) {
+    for (const distance of [10, 12, 16, 22, 28, 36, 44, 54, 66, 78, 92, 108]) {
       const candidates = [];
       for (const side of [preferred, -preferred]) {
         for (const dx of [
@@ -152,12 +152,17 @@ export function placeLabels(items, segments, nodes, width, height) {
           10,
           -w,
           -w - 10,
+          -w / 2,
           28,
           -w - 28,
           68,
           -w - 68,
           120,
           -w - 120,
+          160,
+          -w - 160,
+          200,
+          -w - 200,
         ]) {
           candidates.push({
             left: anchor.x + dx,
