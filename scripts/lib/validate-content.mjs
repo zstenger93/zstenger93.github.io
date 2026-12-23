@@ -5,6 +5,7 @@ export function validateContent(
     merges,
     stories,
     photos,
+    videos = {},
     positions,
     places = {},
     races = {},
@@ -69,6 +70,7 @@ export function validateContent(
   for (const [label, entries] of [
     ["Story", stories],
     ["Photo", photos],
+    ["Video", videos],
     ["Position", positions],
     ["Place", places],
     ["Race", races],
@@ -112,6 +114,14 @@ export function validateContent(
           !assetExists(src)
         )
           errors.push(`${id}: missing or invalid image '${src}'`);
+    }
+  }
+  for (const [id, items] of Object.entries(videos)) {
+    for (const video of items) {
+      if (!video.alt || !(video.width > 0) || !(video.height > 0))
+        errors.push(`${id}: missing video description or dimensions`);
+      if (!video.src?.startsWith("/videos/") || video.src.includes("..") || !assetExists(video.src))
+        errors.push(`${id}: missing or invalid video '${video.src}'`);
     }
   }
   return errors;

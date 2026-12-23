@@ -101,8 +101,10 @@ const content = ref(null);
 const branch = computed(() => branchById(props.commit.branch));
 const details = computed(() => detailsFor(props.commit));
 const photoIndex = ref(0);
+const media = computed(() => [...details.value.photos, ...details.value.videos]);
+const galleryLabel = computed(() => details.value.videos.length ? "media" : "photos");
 const photo = computed(() => {
-  const selected = details.value.photos[photoIndex.value];
+  const selected = media.value[photoIndex.value];
   return selected ? { ...selected, src: assetURL(selected.src), srcset: assetSrcset(selected.srcset), avifSrcset: assetSrcset(selected.avifSrcset) } : null;
 });
 const branchHistory = computed(() =>
@@ -183,10 +185,24 @@ watch(() => props.commit.id, resetContent);
           class="details-photo"
           :class="{
             'photo-cutout': photo.transparent,
-            'photo-gallery': details.photos.length > 1,
+            'photo-gallery': media.length > 1,
           }"
         >
-          <picture :key="photo.src">
+          <video
+            v-if="photo.type === 'video'"
+            :key="photo.src"
+            :src="photo.src"
+            :width="photo.width"
+            :height="photo.height"
+            :aria-label="photo.alt"
+            controls
+            playsinline
+            preload="metadata"
+          >
+            Your browser does not support video playback.
+            <a :href="photo.src">Download {{ photo.caption }}</a>
+          </video>
+          <picture v-else :key="photo.src">
             <source
               v-if="photo.avifSrcset"
               type="image/avif"
@@ -205,23 +221,23 @@ watch(() => props.commit.id, resetContent);
             />
           </picture>
           <nav
-            v-if="details.photos.length > 1"
+            v-if="media.length > 1"
             class="photo-navigation"
-            aria-label="Commit photos"
+            :aria-label="`Commit ${galleryLabel}`"
           >
             <button
               type="button"
-              aria-label="Previous photo"
+              :aria-label="details.videos.length ? 'Previous media' : 'Previous photo'"
               :disabled="photoIndex === 0"
               @click="photoIndex--"
             >
               ←
             </button>
-            <span role="status">{{ photoIndex + 1 }} / {{ details.photos.length }}</span>
+            <span role="status">{{ photoIndex + 1 }} / {{ media.length }}</span>
             <button
               type="button"
-              aria-label="Next photo"
-              :disabled="photoIndex === details.photos.length - 1"
+              :aria-label="details.videos.length ? 'Next media' : 'Next photo'"
+              :disabled="photoIndex === media.length - 1"
               @click="photoIndex++"
             >
               →
@@ -502,6 +518,15 @@ watch(() => props.commit.id, resetContent);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.details-photo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 40dvh;
+  aspect-ratio: 16 / 9;
+  background: #080b10;
+  border-radius: 9px;
 }
 .details-photo img {
   display: block;

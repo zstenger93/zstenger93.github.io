@@ -1,5 +1,6 @@
 import { stories } from "./stories.js";
 import { commitPhotos } from "./photos.js";
+import { commitVideos } from "./videos.js";
 import { placeFor } from "./places.js";
 import { races } from "./races.js";
 
@@ -23,6 +24,7 @@ export function detailsFor(commit) {
     facts.push({ label: "Location", value: location.label, location });
   return {
     photos: [commitPhotos[commit.id] ?? []].flat(),
+    videos: commitVideos[commit.id] ?? [],
     sections: stories[commit.id] ?? [],
     facts,
   };

@@ -6,8 +6,9 @@ import { commitPhotos as photos } from "../src/timeline/photos.js";
 import { validateContent } from "./lib/validate-content.mjs";
 import { commitPlaces as places } from "../src/timeline/places.js";
 import { races } from "../src/timeline/races.js";
+import { commitVideos as videos } from "../src/timeline/videos.js";
 const errors = validateContent(
-  { branches, commits, merges, stories, photos, positions, places, races },
+  { branches, commits, merges, stories, photos, videos, positions, places, races },
   (src) => existsSync(new URL(`../public${src}`, import.meta.url)),
 );
 if (errors.length) {
