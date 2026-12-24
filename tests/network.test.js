@@ -88,7 +88,7 @@ test("the final developing commit is a terminal merge with no outgoing tail", ()
 test("the athlete fork is an inspectable life commit with two chronological children", () => {
   const node = network.nodes.get(network.commitNodes.get("athlete-start"));
   assert.equal(node.branch, "life");
-  assert.equal(node.x, 4650);
+  assert.equal(node.x, 4840);
   assert.equal(node.incoming.length, 1);
   assert.equal(node.outgoing.length, 2);
   assert.ok(

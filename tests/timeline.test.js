@@ -328,3 +328,22 @@ test("branch names use Git-style slugs and the requested captions and France vis
     commitById("travel-france-2026").x > commitById("travel-switzerland").x,
   );
 });
+
+test("commits with a known month appear in date order across every branch", () => {
+  const months = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
+  // Ranges sort by their start; "Early" and "Late" order commits sharing a month.
+  const when = ({ date }) => {
+    const [start] = date.split(/[–-]/);
+    const name = start.match(/\b(Jan|Feb|Mar|March|Apr|Spring|May|June|July|Aug|Sept|Oct|October|Nov|Dec)\b/)?.[0];
+    if (!name) return null;
+    const month = name === "Spring" ? 3 : months.indexOf(name.slice(0, 3).toLowerCase());
+    const year = Number((start.match(/\d{4}/) ?? date.match(/\d{4}/))[0]);
+    return year * 12 + month + (date.startsWith("Early") ? -0.3 : date.startsWith("Late") ? 0.3 : 0);
+  };
+  const dated = commits.filter((commit) => when(commit) !== null);
+  for (let i = 1; i < dated.length; i++)
+    assert.ok(
+      when(dated[i]) >= when(dated[i - 1]) || dated[i].x === dated[i - 1].x,
+      `${dated[i - 1].id} (${dated[i - 1].date}) is left of ${dated[i].id} (${dated[i].date})`,
+    );
+});

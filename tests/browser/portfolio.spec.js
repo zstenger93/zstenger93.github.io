@@ -1273,8 +1273,10 @@ test("the final caption sits beside HEAD inside its own gutter at every zoom", a
 test("the title resolves a brief conflict, respects its cooldown and stays static with reduced motion", async ({
   page,
 }) => {
-  await page.clock.install();
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
   await page.goto("/?commit=ironman-thun");
+  // Paused, so a slow screenshot cannot run the animation timers out.
+  await page.clock.pauseAt(new Date("2026-01-01T00:01:00Z"));
   const title = page.locator(".conflict-title");
   const bounds = await title.boundingBox();
   await title.hover();

@@ -2,8 +2,10 @@ import { commitPositions } from "./positions.js";
 
 // Branch topology and presentation geometry. Biography wording lives in biography.js.
 // This is a chapter-spaced chronology: the busy months in Japan have more room.
-export const GRAPH_WIDTH = 7250;
-export const GRAPH_END = 6750;
+export const GRAPH_WIDTH = 7630;
+export const GRAPH_END = 7130;
+// Where the living branches start curving into HEAD.
+const FINAL_MERGE = 6760;
 export const GRAPH_HEIGHT = 1200;
 export const INTRO_DURATION = 6400;
 export const NATURAL_GRAPH_WIDTH = 4200;
@@ -83,8 +85,15 @@ export const branches = [
     name: "amateur-athlete",
     color: "#85d6b3",
     y: 445,
-    start: 4650,
-    segments: [{ start: 4650, join: 4760, end: 6340, parent: "life" }],
+    start: commitPositions["athlete-start"],
+    segments: [
+      {
+        start: commitPositions["athlete-start"],
+        join: commitPositions["athlete-start"] + 100,
+        end: FINAL_MERGE,
+        parent: "life",
+      },
+    ],
   },
   {
     id: "photography",
@@ -94,7 +103,7 @@ export const branches = [
     start: 1730,
     segments: [
       { start: 1730, join: 1840, end: 2220, parent: "life" },
-      { start: 2360, join: 2480, end: 6340, parent: "life" },
+      { start: 2360, join: 2480, end: FINAL_MERGE, parent: "life" },
     ],
   },
 
@@ -106,7 +115,7 @@ export const branches = [
     start: 1010,
     segments: [
       { start: 1010, join: 1110, end: 1730, parent: "life" },
-      { start: 1840, join: 1960, end: 6340, parent: "photography" },
+      { start: 1840, join: 1960, end: FINAL_MERGE, parent: "photography" },
     ],
   },
   {
@@ -131,7 +140,7 @@ export const branches = [
     color: "#7faafa",
     y: 980,
     start: 3800,
-    segments: [{ start: 3800, join: 3900, end: 6340, parent: "life" }],
+    segments: [{ start: 3800, join: 3900, end: FINAL_MERGE, parent: "life" }],
   },
   {
     id: "disenginerate",
@@ -143,7 +152,7 @@ export const branches = [
       {
         start: 4490,
         join: commitPositions["vulkan-engine"] - 20,
-        end: 6340,
+        end: FINAL_MERGE,
         parent: "software",
       },
     ],
@@ -249,27 +258,27 @@ export const merges = [
     x2: commitPositions["vulkan-from-scratch"],
     continuing: true,
   },
-  { id: "athlete-life", from: "athlete", to: "life", x1: 6340, x2: GRAPH_END },
+  { id: "athlete-life", from: "athlete", to: "life", x1: FINAL_MERGE, x2: GRAPH_END },
   {
     id: "photography-head",
     from: "photography",
     to: "life",
-    x1: 6340,
+    x1: FINAL_MERGE,
     x2: GRAPH_END,
   },
-  { id: "travel-head", from: "travel", to: "life", x1: 6340, x2: GRAPH_END },
+  { id: "travel-head", from: "travel", to: "life", x1: FINAL_MERGE, x2: GRAPH_END },
   {
     id: "disenginerate-head",
     from: "disenginerate",
     to: "life",
-    x1: 6340,
+    x1: FINAL_MERGE,
     x2: GRAPH_END,
   },
   {
     id: "software-head",
     from: "software",
     to: "life",
-    x1: 6340,
+    x1: FINAL_MERGE,
     x2: GRAPH_END,
   },
 ];

@@ -19,7 +19,7 @@ test("personal projects show their supplied stacks and the portfolio has its own
         "A life in branches",
       );
       await expect(page.locator("#commit-details .preview-date")).toHaveText(
-        "Dec 2026",
+        "Early Dec 2026",
       );
       await expect(page.locator("#commit-details .details-quip")).toContainText(
         "We have Git at home. Git at home:",
