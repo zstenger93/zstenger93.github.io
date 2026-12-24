@@ -11,6 +11,19 @@ const cabinetmakerWork = [
 ];
 
 export const stories = {
+  "deadbeats-eternal-disappointment": [
+    {
+      title: "It started with a skeleton and a cocktail",
+      tools: "Disenginerate · C++ · Vulkan · Blender · Python",
+      prose: true,
+      points: [
+        "All I wanted was to animate a skeleton holding a cocktail. Then he needed somewhere to walk, so he got a beach. A beach with nothing to do is just a holiday, so along came enemies, pickups and a boss called The Mortgage.",
+        "From there, scope did what scope does: eight more playable characters, six more maps, and enemies made of the things that follow you around. Mondays, deadlines, the inbox, back pain.",
+        "The models are built in Blender, and the voices and music by local AI models.",
+        "It was also the engine’s first real exam. Making a game finds the problems demos politely ignore: controls, exporting, a screen full of enemies, and everything you swore you would fix later.",
+      ],
+    },
+  ],
   "heartbeat-ultra": [
     {
       title: "How 60 became 117",

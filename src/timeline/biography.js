@@ -499,9 +499,10 @@ export const biographyCommits = [
     label: "Deadbeats:\nEternal Disappointment",
     below: true,
     labelPriority: 7,
-    subject: "feat: build the first game with Disenginerate",
+    subject: "feat: give the engine a game and death a sequel",
+    quip: "Built an entire game engine just to throw a flip-flop at a mortgage.",
     summary:
-      "Deadbeats: Eternal Disappointment — the first game made with Disenginerate.",
+      "Deadbeats: Eternal Disappointment, the first game made with Disenginerate.\n\nAn action roguelite set in an absurd afterlife: nine deadbeats, seven maps, seven bosses, and a horde of life’s problems that did not die when you did.\n\nDeath is not the end. It’s barely a break.",
     tag: "milestone",
     showLabel: true,
   },
