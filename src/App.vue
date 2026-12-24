@@ -154,7 +154,7 @@ const graphWidth = computed(
   () => Math.max(viewWidth.value, smallScreen.value ? NATURAL_GRAPH_WIDTH : 5800 * Math.max(1, 450 / Math.max(1, viewHeight.value))) * zoom.value,
 );
 const graphHeight = computed(
-  () => smallScreen.value ? Math.max(viewHeight.value, 720) * zoom.value : viewHeight.value,
+  () => smallScreen.value ? Math.max(viewHeight.value, 720) * zoom.value : Math.max(viewHeight.value, 650),
 );
 const visibleCount = computed(
   () => commits.filter((commit) => branchVisible(commit.branch)).length,
@@ -280,14 +280,14 @@ function scheduleLabels() {
           height: caption.offsetHeight,
           below: commit.below || commit.branch === "athlete",
           placement: commit.tag === "HEAD" ? "right" : commit.labelPlacement,
-          priority:
+          priority: commit.labelPriority ?? (
             commit.tag === "HEAD"
               ? 11
               : commit.tag === "origin"
                 ? 10
                 : commit.branch === "life"
                   ? 8
-                  : 5,
+                  : 5),
         };
       })
       .filter(Boolean);

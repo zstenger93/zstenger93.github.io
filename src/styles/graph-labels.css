@@ -152,6 +152,16 @@
 }
 
 /* Explicit caption line breaks remain editorial choices at every viewport size. */
+.commit .commit-button[data-commit="deadbeats-eternal-disappointment"] .commit-caption .commit-title {
+  font-size: 13px;
+  line-height: 1.2;
+}
+.commit .commit-button[data-commit="deadbeats-eternal-disappointment"] .commit-caption > .commit-date {
+  display: block;
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.2;
+}
 .commit:not(.birth-commit) .caption-preserve-lines .commit-title {
   display: block;
   white-space: pre-line;
