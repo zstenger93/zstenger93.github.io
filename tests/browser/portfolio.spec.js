@@ -24,7 +24,7 @@ test("terminal holds, graph draws on a bare background, then surrounding layout 
     "git push origin life",
   );
   await expect(page.locator(".terminal-success")).toContainText("life -> life");
-  await page.waitForTimeout(1400);
+  await page.waitForTimeout(500);
   await expect(terminal).toBeVisible();
   await expect(terminal).toHaveCount(0, { timeout: 5000 });
   await expect(shell).toHaveAttribute("data-intro-phase", "graph");
@@ -953,7 +953,7 @@ test("matching commits expose the old project and work descriptions in readable 
   await expect(panel.locator(".technology-badges").first()).toContainText(
     "SDLImGuiAssimp",
   );
-  await expect(panel.locator(".story-section")).toContainText("demo");
+  await expect(panel.locator(".story-section")).toContainText("roguelite");
   await page.goto("/?commit=schwarz-it");
   await expect(panel.locator(".story-section")).toHaveCount(2);
   await expect(panel.locator(".story-section").first()).toContainText(

@@ -5,6 +5,7 @@ import {
   GRAPH_OVERLAP_DURATION,
   LAYOUT_DURATION,
   INTRO_STORAGE_KEY,
+  INTRO_SPEED,
 } from "./intro.js";
 
 // Own the playback clock; the page supplies only the actions that affect its viewport.
@@ -47,7 +48,7 @@ export function useIntro({ reducedMotion, onReplay, onStart, onProgress }) {
     terminalVisible.value = true;
     const start = performance.now();
     const tick = (now) => {
-      const elapsed = now - start;
+      const elapsed = (now - start) * INTRO_SPEED;
       introElapsed.value = elapsed;
       if (elapsed < TERMINAL_DURATION) {
         terminalElapsed.value = elapsed;
@@ -64,7 +65,8 @@ export function useIntro({ reducedMotion, onReplay, onStart, onProgress }) {
           ? "graph"
           : "layout";
       if (!terminalVisible.value) onProgress(progress.value);
-      if (graphElapsed < INTRO_DURATION + LAYOUT_DURATION)
+      // The closing layout assembly is CSS-timed, so it keeps its real duration.
+      if (graphElapsed < INTRO_DURATION + LAYOUT_DURATION * INTRO_SPEED)
         frame = requestAnimationFrame(tick);
       else completeIntro();
     };

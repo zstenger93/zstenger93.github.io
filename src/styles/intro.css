@@ -1,4 +1,4 @@
-/* The terminal is the prologue; the full 6.4-second graph reveal follows it. */
+/* The terminal is the prologue; the graph reveal follows it. */
 .terminal-intro {
   position: fixed;
   inset: 0;
@@ -13,7 +13,7 @@
   overflow: hidden;
   color: var(--text);
   opacity: 1;
-  transition: opacity 1.2s ease;
+  transition: opacity 0.6s ease;
 }
 .terminal-intro::backdrop {
   background: transparent;

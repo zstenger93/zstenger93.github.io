@@ -113,7 +113,7 @@ test("previous portfolio stories map to real commits and preserve distinct proje
     commits.find((commit) => commit.id === "vulkan-engine"),
   );
   assert.match(engine.sections[0].tools, /SDL.*ImGui.*Assimp/);
-  assert.match(engine.sections[0].points.join(" "), /demo/);
+  assert.match(engine.sections[0].points.join(" "), /roguelite/);
   assert.deepEqual(
     stories["schwarz-it"].map((section) => section.date),
     ["June–November 2024", "December 2024 – June 2025"],

@@ -36,6 +36,10 @@ import { useCommitSelection } from "./timeline/useCommitSelection.js";
 import IntroBackdrop from "./components/IntroBackdrop.vue";
 import IntroTerminal from "./components/IntroTerminal.vue";
 
+const commitYears = commits.map((commit) => commit.year);
+const firstYear = Math.min(...commitYears);
+const lastYear = Math.max(...commitYears);
+
 const panel = ref(null);
 const panelSize = ref({ width: 1200, height: 600 });
 const panelDividers = ref([]);
@@ -502,8 +506,9 @@ function motionChanged(event) {
   reducedMotion.value = event.matches;
   if (event.matches) completeIntro();
 }
-function openAbout() {
-  previousFocus = document.activeElement;
+function openAbout(event) {
+  // Safari does not focus a clicked button, so take the opener from the event.
+  previousFocus = event?.currentTarget ?? document.activeElement;
   aboutOpen.value = true;
   nextTick(() => document.getElementById("about-dialog")?.showModal());
 }
@@ -859,7 +864,7 @@ onBeforeUnmount(() => {
             :class="{ 'graph-inactive': timelineView !== 'graph' }"
             role="region"
             tabindex="0"
-            aria-label="Life graph, 1993 to 2026. Scroll in either direction or use the arrow keys."
+            :aria-label="`Life graph, ${firstYear} to ${lastYear}. Scroll in either direction or use the arrow keys.`"
             :aria-busy="playing"
             @scroll.passive="onScroll"
             @keydown="onGraphKey"
@@ -972,7 +977,7 @@ onBeforeUnmount(() => {
             {{ filter === "all" ? `${branches.length} branches` : branchById(filter).name }}
             <span class="status-divider">/</span> one life</span>
           <span class="footer-timeline">{{ timelineView === "log" ? "Newest first" : "Chapter-spaced timeline" }}
-            <span class="status-divider">·</span> 1993–2026</span>
+            <span class="status-divider">·</span> {{ firstYear }}–{{ lastYear }}</span>
         </div>
       </footer>
     </main>

@@ -133,10 +133,11 @@ const portrait = {
           </div>
         </div>
         <figure class="about-portrait">
+          <!-- sizes and srcset before src, or Safari downloads two sizes. -->
           <img
-            :src="portrait.src"
-            :srcset="portrait.srcset"
             sizes="(max-width: 700px) 260px, 340px"
+            :srcset="portrait.srcset"
+            :src="portrait.src"
             width="1024"
             height="1536"
             alt="Zsolt smiling after Heartbeat Ultra, wearing his orange neck warmer and medal, with mint pixel fragments dissolving around the edges."

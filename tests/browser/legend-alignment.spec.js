@@ -2,7 +2,9 @@ import { expect, test } from "@playwright/test";
 
 test("branch row separators align after the first intro without an interaction", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.clock.install();
+  // Paused, so a loaded machine cannot run the intro past the next check.
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-01-01T00:00:01Z"));
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator(".panel-drawing path")).toHaveCount(3);

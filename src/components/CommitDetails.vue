@@ -191,7 +191,7 @@ watch(() => props.commit.id, resetContent);
           <video
             v-if="photo.type === 'video'"
             :key="photo.src"
-            :src="photo.src"
+            :src="`${photo.src}#t=0.1`"
             :width="photo.width"
             :height="photo.height"
             :aria-label="photo.alt"
@@ -209,15 +209,16 @@ watch(() => props.commit.id, resetContent);
               :srcset="photo.avifSrcset"
               sizes="(max-width: 700px) calc(100vw - 42px), 396px"
             />
+            <!-- Order matters: Safari fetches src early unless lazy, sizes and srcset are set first. -->
             <img
-              :src="photo.src"
-              :srcset="photo.srcset"
+              loading="lazy"
+              decoding="async"
               sizes="(max-width: 700px) calc(100vw - 42px), 396px"
+              :srcset="photo.srcset"
+              :src="photo.src"
               :width="photo.width"
               :height="photo.height"
               :alt="photo.alt"
-              loading="lazy"
-              decoding="async"
             />
           </picture>
           <nav

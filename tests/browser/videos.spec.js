@@ -24,13 +24,13 @@ for (const width of [1440, 390]) {
     });
     await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(0);
     await card.getByRole("button", { name: "Next media" }).click();
-    await expect(video).toHaveAttribute("src", /house\.mp4$/);
+    await expect(video).toHaveAttribute("src", /house\.mp4#t=0\.1$/);
     await expect.poll(() => page.evaluate(() => window.previousDemoVideo.paused)).toBe(true);
     await expect.poll(() => video.evaluate((v) => v.readyState)).toBeGreaterThanOrEqual(1);
     await video.evaluate((v) => v.play());
     await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(0);
     await card.getByRole("button", { name: "Previous media" }).click();
-    await expect(video).toHaveAttribute("src", /valley\.mp4$/);
+    await expect(video).toHaveAttribute("src", /valley\.mp4#t=0\.1$/);
     expect(await video.evaluate((v) => v.paused)).toBe(true);
   });
 }

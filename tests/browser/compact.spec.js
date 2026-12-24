@@ -169,13 +169,17 @@ test("the phone intro draws history from the origin and finishes at the newest c
   await page.setViewportSize({ width: 390, height: 844 });
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  // Paused, so a loaded machine cannot run the intro past the next check.
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-01-01T00:00:01Z"));
   await page.goto("/");
   await expect(
     page.getByRole("dialog", { name: "Pushing a life in branches" }),
   ).toBeVisible();
+  await page.clock.runFor(4000);
   await expect(
     page.getByRole("dialog", { name: "Pushing a life in branches" }),
-  ).toHaveCount(0, { timeout: 8500 });
+  ).toHaveCount(0);
   await expect(page.locator(".portfolio-shell")).toHaveAttribute(
     "data-intro-phase",
     "graph",
@@ -185,6 +189,7 @@ test("the phone intro draws history from the origin and finishes at the newest c
     .poll(() => page.locator(".compact-log").evaluate((node) => node.scrollTop))
     .toBeGreaterThan(1000);
   await page.screenshot({ path: "/private/tmp/portfolio-compact-intro.png" });
+  await page.clock.runFor(4500);
   await expect(page.locator(".portfolio-shell")).toHaveAttribute(
     "data-intro-phase",
     "ready",

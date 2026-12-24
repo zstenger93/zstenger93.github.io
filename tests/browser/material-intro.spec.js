@@ -1,4 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { INTRO_SPEED } from "../../src/timeline/intro.js";
+
+// Times below are on the intro's own 1x timeline.
+const run = (page, ms) => page.clock.runFor(Math.round(ms / INTRO_SPEED));
 
 test("material intro morphs within the existing terminal duration", async ({
   page,
@@ -8,11 +12,11 @@ test("material intro morphs within the existing terminal duration", async ({
   await page.clock.pauseAt(new Date("2026-01-01T00:00:01Z"));
   await page.goto("/");
   const material = page.locator(".intro-material");
-  await page.clock.runFor(700);
+  await run(page, 700);
   await expect(material).toHaveAttribute("data-material-phase", "wood");
   const grain = await material.locator("path").first().getAttribute("d");
   await page.screenshot({ path: "/private/tmp/portfolio-material-wood.png" });
-  await page.clock.runFor(1900);
+  await run(page, 1900);
   await expect(material).toHaveAttribute("data-material-phase", "circuit");
   expect(await material.locator("path").first().getAttribute("d")).not.toBe(
     grain,
@@ -20,12 +24,12 @@ test("material intro morphs within the existing terminal duration", async ({
   await page.screenshot({
     path: "/private/tmp/portfolio-material-circuit.png",
   });
-  await page.clock.runFor(2500);
+  await run(page, 2500);
   await expect(material).toHaveAttribute("data-material-phase", "branches");
   await page.screenshot({
     path: "/private/tmp/portfolio-material-branches.png",
   });
-  await page.clock.runFor(650);
+  await run(page, 650);
   const handoffError = await page.evaluate(() => {
     const materialPath = document.querySelector(".intro-material path");
     const numbers = materialPath
@@ -42,9 +46,9 @@ test("material intro morphs within the existing terminal duration", async ({
   await page.screenshot({
     path: "/private/tmp/portfolio-material-handoff.png",
   });
-  await page.clock.runFor(350);
+  await run(page, 350);
   await expect(material).toBeVisible();
-  await page.clock.runFor(600);
+  await run(page, 600);
   await expect(material).toHaveCount(0);
 });
 
@@ -190,19 +194,21 @@ test("phone material follows vertical grain into the compact log rails", async (
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.clock.install();
+  // Paused, so a loaded machine cannot run the intro past the next check.
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-01-01T00:00:01Z"));
   await page.goto("/");
   const material = page.locator(".intro-material");
   await expect(material).toHaveAttribute("data-material-layout", "vertical");
-  await page.clock.runFor(700);
+  await run(page, 700);
   const coordinates = await material.locator(":scope > g > path").first().getAttribute("d");
   const numbers = coordinates.match(/-?\d+(?:\.\d+)?/g).map(Number);
   expect(Math.abs(numbers.at(-1) - numbers[1])).toBeGreaterThan(800);
   expect(Math.abs(numbers.at(-2) - numbers[0])).toBeLessThan(30);
   await page.screenshot({ path: "/private/tmp/portfolio-phone-vertical-wood.png" });
-  await page.clock.runFor(2000);
+  await run(page, 2000);
   await page.screenshot({ path: "/private/tmp/portfolio-phone-vertical-circuit.png" });
-  await page.clock.runFor(3000);
+  await run(page, 3000);
   const railX = await material.locator(":scope > g > path").evaluateAll(paths => Math.max(...paths.flatMap(path => path.getAttribute('d').match(/-?\d+(?:\.\d+)?/g).map(Number).filter((_, i) => i % 2 === 0))));
   expect(railX).toBeLessThan(195);
   await page.screenshot({ path: "/private/tmp/portfolio-phone-vertical-handoff.png" });

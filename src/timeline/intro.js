@@ -1,6 +1,9 @@
 // A cinematic, local introduction. No Git commands are actually executed.
 import { commits } from "./data.js";
 
+// Playback rate of the terminal and graph reveal; their timings below are at 1x.
+// 1.76 makes the whole intro, closing layout assembly included, last 8 seconds.
+export const INTRO_SPEED = 1.76;
 export const TERMINAL_DURATION = 5900;
 export const GRAPH_OVERLAP_DURATION = 1200;
 export const LAYOUT_DURATION = 1700;

@@ -124,7 +124,7 @@ export const biographyCommits = [
     label: "CNC machining",
     subject: "learn: begin CNC-machinist training",
     summary:
-      "Starting a CNC-machinist course  adding a different kind of precision work to my woodworking background.",
+      "Starting a CNC-machinist course. Adding a different kind of precision work to my woodworking background.",
   },
   {
     id: "cnc-stash",
@@ -158,7 +158,7 @@ export const biographyCommits = [
     title: "Nagy és Társai",
     subject: "work: Nagy és Társai",
     summary:
-      "Working as a building carpenter, mainly crafting unique and personalized windows, doors at Nagy és Társai Faipari Kereskedelmi és Szolgáltató Kft. from 2017 to 2018.",
+      "Working as a building carpenter, mainly crafting unique and personalized windows and doors at Nagy és Társai Faipari Kereskedelmi és Szolgáltató Kft. from 2017 to 2018.",
   },
   {
     id: "photography",
@@ -258,7 +258,7 @@ export const biographyCommits = [
     title: "English teacher",
     subject: "work: The English Club",
     summary:
-      "Teaching English at The English Club ザ　イングリッシュクラブ which gave a very unique way to experience the local culture.",
+      "Teaching English at The English Club ザ　イングリッシュクラブ, which gave a very unique way to experience the local culture.",
   },
   {
     id: "evergreen-hostel",
@@ -395,7 +395,7 @@ export const biographyCommits = [
     title: "Schwarz IT",
     subject: "work: join Schwarz IT",
     summary:
-      "Starting with conversational AI, monitoring and logging during my internship, then developing dashboards and API endpoints around MongoDB data from chat and voice agents.\n\nThe work supports internal & international teams and the business departments of Lidl and Kaufland, using Grafana and Next.js and maintaining the tools we create.",
+      "Started with conversational AI, monitoring and logging during my internship, then developed dashboards and API endpoints around MongoDB data from chat and voice agents.\n\nMy work supported internal & international teams and the business departments of Lidl and Kaufland. I used Grafana and Next.js, and maintained what I created.",
     below: true,
   },
   {
@@ -419,7 +419,7 @@ export const biographyCommits = [
     title: "Disenginerate",
     subject: "build: Disenginerate, a Vulkan engine",
     summary:
-      "An engine falling apart faster than you can fix it.\n\nA custom 3D game engine being continuously developed in C++ and Vulkan, with support for Windows, macOS and Linux.",
+      "A custom 3D game engine being continuously developed in C++ and Vulkan, with support for Windows, macOS and Linux.",
   },
   {
     id: "disenginerate-macos-build",
@@ -574,7 +574,7 @@ export const biographyCommits = [
     date: "Feb 2026",
     title: "Hockenheimring HOKA Secret Event",
     subject: "race: a secret at Hockenheimring",
-    summary: "A fun race organized by HOKA and Absolute Run",
+    summary: "A fun race organized by HOKA and Absolute Run.",
     tag: "race",
     showLabel: false,
   },
