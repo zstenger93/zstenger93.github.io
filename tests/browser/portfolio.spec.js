@@ -508,6 +508,22 @@ test("minor races are accessible dots with previews, but no graph captions", asy
   await page.screenshot({ path: "/private/tmp/portfolio-athlete-quiet.png" });
 });
 
+test("Deadbeats starts at its marker like the other left-aligned captions", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const node = page.locator('[data-commit="deadbeats-eternal-disappointment"]');
+  for (const [width, height] of [[1440, 900], [1512, 982], [1366, 768], [1728, 1117]]) {
+    await page.setViewportSize({ width, height });
+    await expect(node.locator(".commit-title")).toHaveCSS("text-align", "left");
+    await expect.poll(() => node.evaluate((button) => {
+      const dot = button.querySelector(".commit-dot").getBoundingClientRect();
+      const title = button.querySelector(".commit-title").getBoundingClientRect();
+      return Math.abs(title.left - dot.left - dot.width / 2);
+    })).toBeLessThan(1);
+  }
+});
+
 test("captions avoid actual branch and merge strokes across desktop, mobile and zoom", async ({
   page,
 }) => {

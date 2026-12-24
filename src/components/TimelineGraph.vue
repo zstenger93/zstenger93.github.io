@@ -69,7 +69,7 @@ function captionStyle(commit) {
       "px",
     bottom: "auto",
     right: "auto",
-    textAlign: commit.labelPlacement === "below" ? "center" : "left",
+    textAlign: "left",
   };
 }
 </script>

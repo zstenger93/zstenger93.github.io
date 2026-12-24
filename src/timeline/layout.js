@@ -112,16 +112,6 @@ export function placeLabels(items, segments, nodes, width, height) {
     let best,
       bestCost = Infinity;
     const groups = [];
-    if (item.placement === "below")
-      groups.push([
-        {
-          left: anchor.x - w / 2,
-          top: anchor.y + 10,
-          width: w,
-          height: h,
-          positionCost: 10,
-        },
-      ]);
     if (item.placement === "above-right") {
       for (const distance of [12, 22, 36, 54, 78, 108])
         groups.push([

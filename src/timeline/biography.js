@@ -497,7 +497,7 @@ export const biographyCommits = [
     date: "Dec 2026",
     title: "Deadbeats: Eternal Disappointment",
     label: "Deadbeats:\nEternal Disappointment",
-    labelPlacement: "below",
+    below: true,
     labelPriority: 7,
     subject: "feat: build the first game with Disenginerate",
     summary:
