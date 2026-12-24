@@ -8,7 +8,6 @@ import {
   ref,
   watch,
 } from "vue";
-import { OnyxButton } from "sit-onyx";
 import PortfolioTerminal from "./components/PortfolioTerminal.vue";
 import CommitDetails from "./components/CommitDetails.vue";
 import ConflictTitle from "./components/ConflictTitle.vue";
@@ -154,7 +153,7 @@ const graphWidth = computed(
   () => Math.max(viewWidth.value, smallScreen.value ? NATURAL_GRAPH_WIDTH : 5800 * Math.max(1, 450 / Math.max(1, viewHeight.value))) * zoom.value,
 );
 const graphHeight = computed(
-  () => smallScreen.value ? Math.max(viewHeight.value, 720) * zoom.value : Math.max(viewHeight.value, 650),
+  () => smallScreen.value ? Math.max(viewHeight.value, 720) * zoom.value : viewHeight.value,
 );
 const visibleCount = computed(
   () => commits.filter((commit) => branchVisible(commit.branch)).length,
@@ -611,12 +610,9 @@ onBeforeUnmount(() => {
         ? "Bringing it all together"
         : "Drawing a life in branches"
     }}</span>
-    <OnyxButton
-      label="Skip intro"
-      mode="plain"
-      color="neutral"
-      @click="completeIntro"
-    />
+    <button type="button" class="button button-plain" @click="completeIntro">
+      Skip intro
+    </button>
   </div>
   <IntroBackdrop v-if="playing && (terminalVisible || progress < 0.3)" :elapsed="introElapsed" :orientation="timelineView === 'log' ? 'vertical' : 'horizontal'" />
   <IntroTerminal
@@ -633,31 +629,42 @@ onBeforeUnmount(() => {
   >
     <a class="skip-link" href="#life-graph">Skip to life graph</a>
     <header class="site-header intro-chrome" style="--reveal-order: 2">
-      <a
-        class="wordmark"
-        href="#"
-        aria-label="Zsolt Stenger, return to timeline beginning"
-        @click.prevent="resetView"
-      >
-        <svg
-          class="brand-symbol"
-          width="27"
-          height="30"
-          viewBox="0 0 27 30"
-          aria-hidden="true"
-        >
-          <path
-            d="M7 24V6m0 14c0-11 13-4 13-14"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-          />
-          <circle cx="7" cy="6" r="3" />
-          <circle cx="7" cy="24" r="3" />
-          <circle cx="20" cy="6" r="3" />
-        </svg>
-        <span>Zsolt Stenger<span class="wordmark-period">.</span></span>
-      </a>
+      <div class="brand">
+        <div class="wordmark">
+          <button
+            type="button"
+            class="brand-replay"
+            aria-label="Replay intro"
+            title="Replay intro"
+            @click="playIntro"
+          >
+            <svg
+              class="brand-symbol"
+              width="27"
+              height="30"
+              viewBox="0 0 27 30"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 24V6m0 14c0-11 13-4 13-14"
+                pathLength="1"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              />
+              <circle cx="7" cy="6" r="3" />
+              <circle cx="7" cy="24" r="3" />
+              <circle cx="20" cy="6" r="3" />
+            </svg>
+          </button>
+          <a
+            href="#"
+            aria-label="Zsolt Stenger, return to timeline beginning"
+            @click.prevent="resetView"
+          >Zsolt Stenger<span class="wordmark-period">.</span></a>
+        </div>
+        <p class="eyebrow">A PERSONAL COMMIT HISTORY</p>
+      </div>
       <nav aria-label="Main navigation" class="main-navigation">
         <button
           type="button"
@@ -669,43 +676,33 @@ onBeforeUnmount(() => {
         >
           &gt;_
         </button>
-        <a class="active" href="#life-graph" aria-current="page">Life graph</a>
         <button type="button" @click="openAbout">About me</button>
         <a
+          class="social-link"
           href="https://github.com/zstenger93"
           target="_blank"
           rel="noopener noreferrer"
-        >GitHub <span aria-hidden="true">↗</span></a>
+        >
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27s-1.36.09-2 .27c-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+          </svg>
+          <span class="social-name">GitHub</span> <span class="social-arrow" aria-hidden="true">↗</span>
+        </a>
         <a
-          class="contact-link"
+          class="social-link contact-link"
           href="https://www.linkedin.com/in/zstenger/"
           target="_blank"
           rel="noopener noreferrer"
-        >Let’s connect <span aria-hidden="true">↗</span></a>
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+          </svg>
+          <span class="social-name">Let’s connect</span> <span class="social-arrow" aria-hidden="true">↗</span>
+        </a>
       </nav>
     </header>
 
     <main>
-      <section
-        class="introduction intro-chrome"
-        style="--reveal-order: 3"
-        aria-labelledby="page-title"
-      >
-        <div>
-          <div class="eyebrow">
-            <span class="tiny-branch" aria-hidden="true">⌘</span> A PERSONAL
-            COMMIT HISTORY
-          </div>
-          <ConflictTitle :reduced-motion="reducedMotion" />
-        </div>
-        <div class="intro-note">
-          <span class="note-line" aria-hidden="true"></span>
-          <p>
-            Made by hand. Built with code.<br /><span>And everything in between.</span>
-          </p>
-        </div>
-      </section>
-
       <section
         id="life-graph"
         ref="panel"
@@ -728,6 +725,7 @@ onBeforeUnmount(() => {
           />
         </svg>
         <div class="graph-toolbar intro-chrome" style="--reveal-order: 0">
+          <ConflictTitle :reduced-motion="reducedMotion" />
           <div class="repository-label">
             <svg width="17" height="19" viewBox="0 0 17 19" aria-hidden="true">
               <path
@@ -745,6 +743,9 @@ onBeforeUnmount(() => {
             <span class="master-badge">master</span>
             <span class="repository-version">v2.0</span>
           </div>
+          <p class="intro-note">
+            Made by hand. Built with code.<br /><span>And everything in between.</span>
+          </p>
           <div
             class="timeline-view-switch"
             role="group"
@@ -765,8 +766,8 @@ onBeforeUnmount(() => {
               Graph
             </button>
           </div>
-          <div class="toolbar-actions">
-            <div v-if="smallScreen" class="select-control">
+          <div v-if="smallScreen" class="toolbar-actions">
+            <div class="select-control">
               <label class="sr-only" for="branch-filter">Filter branches</label><select
                 id="branch-filter"
                 :value="filter"
@@ -782,7 +783,7 @@ onBeforeUnmount(() => {
                 </option>
               </select><span aria-hidden="true">⌄</span>
             </div>
-            <div v-if="smallScreen" class="select-control year-select">
+            <div class="select-control year-select">
               <label class="sr-only" for="year-jump">Jump to year</label><select id="year-jump" v-model="jumpYear" @change="jumpToYear">
                 <option value="">Year</option>
                 <option
@@ -794,23 +795,6 @@ onBeforeUnmount(() => {
                 </option>
               </select><span aria-hidden="true">⌄</span>
             </div>
-            <OnyxButton
-              v-if="playing"
-              :inert="true"
-              label="Skip intro"
-              mode="plain"
-              color="neutral"
-              density="compact"
-              @click="completeIntro"
-            />
-            <OnyxButton
-              v-else
-              label="Replay intro"
-              mode="plain"
-              color="neutral"
-              density="compact"
-              @click="playIntro"
-            />
           </div>
         </div>
 

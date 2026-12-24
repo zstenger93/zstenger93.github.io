@@ -29,13 +29,6 @@ body,
 main {
   min-height: 0;
 }
-.introduction {
-  flex-shrink: 0;
-  padding: 18px 0;
-}
-h1 {
-  font-size: clamp(29px, 2.8vw, 40px);
-}
 .graph-panel {
   position: relative;
   min-height: 0;
@@ -44,6 +37,9 @@ h1 {
 }
 .graph-toolbar {
   flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-block: 10px;
   border-bottom-color: transparent;
 }
 .graph-legend {
@@ -219,6 +215,17 @@ h1 {
     0 0 2px color-mix(in srgb, currentColor, transparent 80%)
   );
 }
+@media (min-width: 1101px) {
+  .graph-toolbar .timeline-view-switch {
+    margin-left: 0;
+  }
+}
+@media (max-width: 1100px) {
+  .eyebrow,
+  .intro-note {
+    display: none;
+  }
+}
 @media (max-width: 1050px) {
   .site-footer {
     gap: 12px;
@@ -237,15 +244,8 @@ h1 {
   .main-navigation > button {
     padding-block: 19px;
   }
-  .introduction {
-    padding: 13px 1px 14px;
-  }
-  .introduction .eyebrow,
-  .introduction > div > p {
-    display: none;
-  }
   h1 {
-    margin: 2px 0 3px;
+    flex-basis: 100%;
     font-size: 29px;
   }
   .graph-toolbar {
@@ -295,17 +295,9 @@ h1 {
     flex-basis: 52px;
     min-height: 52px;
   }
-  .introduction {
-    padding-block: 9px;
-  }
-  .introduction .eyebrow,
-  .introduction > div > p,
-  .intro-note {
-    display: none;
-  }
-  h1 {
-    font-size: 27px;
-    margin-block: 2px;
+  .graph-toolbar {
+    min-height: 0;
+    padding-block: 5px;
   }
   .site-footer {
     padding-block: 5px;

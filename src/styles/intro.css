@@ -170,7 +170,7 @@
   height: 1px;
   background: #46505e;
 }
-.terminal-bottom .onyx-button {
+.terminal-bottom .button {
   font-family: var(--mono);
 }
 @keyframes terminal-blink {

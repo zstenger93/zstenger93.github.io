@@ -1,6 +1,5 @@
 <script setup>
 import { computed, ref, onMounted } from "vue";
-import { OnyxButton } from "sit-onyx";
 import {
   TERMINAL_DURATION,
   TERMINAL_OUTPUT,
@@ -64,12 +63,9 @@ onMounted(() => dialog.value?.showModal());
         ></div>
       </div>
       <div class="terminal-bottom">
-        <span>1993 <span class="terminal-year-line"></span> the beginning</span><OnyxButton
-          label="Skip introduction"
-          mode="plain"
-          color="neutral"
-          @click="emit('skip')"
-        />
+        <span>1993 <span class="terminal-year-line"></span> the beginning</span><button type="button" class="button button-plain" @click="emit('skip')">
+          Skip introduction
+        </button>
       </div>
     </div>
   </dialog>

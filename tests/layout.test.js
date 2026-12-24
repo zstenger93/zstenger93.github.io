@@ -88,3 +88,23 @@ test("a preferred endpoint caption stays beside its node and falls back when spa
   assert.ok(constrained.left + constrained.width <= 842);
   assert.equal(constrained.clear, true);
 });
+
+test("crowded dots keep captions that read as their own", () => {
+  // The hackathon cluster: four dots on one rail, captions far wider than the gaps.
+  const items = [
+    [308, 111], [348, 82], [388, 121], [500, 198],
+  ].map(([x, width], index) => ({ id: index, anchor: { x, y: 200 }, width, height: 16 }));
+  const dots = items.map((item) => item.anchor);
+  const rails = [{ a: { x: 0, y: 200 }, b: { x: 900, y: 200 } }];
+  const layouts = placeLabels(items, rails, dots, 900, 400);
+  const reach = (box, dot) =>
+    Math.hypot(
+      Math.max(box.left - dot.x, 0, dot.x - box.left - box.width),
+      Math.max(box.top - dot.y, 0, dot.y - box.top - box.height),
+    );
+  for (const item of items) {
+    const box = layouts[item.id];
+    assert.equal(box.clear, true);
+    for (const dot of dots) assert.ok(reach(box, dot) >= reach(box, item.anchor) - 1);
+  }
+});

@@ -19,8 +19,6 @@
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/manrope": "^5.3.2",
-    "@sit-onyx/icons": "^1.13.0",
-    "sit-onyx": "^1.22.0",
     "vue": "^3.5.0"
   },
   "devDependencies": {

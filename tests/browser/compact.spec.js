@@ -1,5 +1,8 @@
 import { selectBranch, navigateToYear } from "./navigation.js";
 import { expect, test } from "@playwright/test";
+import { commits } from "../../src/timeline/data.js";
+
+const onBranch = (id) => commits.filter((commit) => commit.branch === id).length;
 
 test("phones default to compact history, preserve topology, fold years and remember the graph option", async ({
   page,
@@ -76,10 +79,12 @@ test("compact selection supports shared details, Back/Forward, year jumps, filte
   await expect(page.locator("#commit-details")).toBeVisible();
   await page.getByRole("button", { name: "Close commit details" }).click();
   await selectBranch(page, "software");
-  await expect(log.locator(".log-row")).toHaveCount(10);
-  await expect(log.locator(".technology-badges").first()).toContainText("C++");
+  await expect(log.locator(".log-row")).toHaveCount(onBranch("software"));
+  await expect(
+    log.locator('[data-log-commit="vulkan-from-scratch"] .technology-badges'),
+  ).toContainText("C++");
   await selectBranch(page, "disenginerate");
-  await expect(log.locator(".log-row")).toHaveCount(1);
+  await expect(log.locator(".log-row")).toHaveCount(onBranch("disenginerate"));
   await expect(log.locator(".technology-badges").first()).toContainText(
     "Vulkan",
   );

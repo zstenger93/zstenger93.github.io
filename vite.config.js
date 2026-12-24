@@ -3,6 +3,8 @@ import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
+import { staticLog } from "./scripts/lib/static-log.mjs";
+import { commits } from "./src/timeline/data.js";
 const root = fileURLToPath(new URL(".", import.meta.url));
 function detachedHeadFallback() {
   const redirectCard = (req, res, base) => {
@@ -58,9 +60,18 @@ function detachedHeadFallback() {
     },
   };
 }
+function staticLogFallback() {
+  return {
+    name: "static-log-fallback",
+    transformIndexHtml(html, { filename }) {
+      if (filename !== resolve(root, "index.html")) return;
+      return [{ tag: "noscript", children: staticLog(commits), injectTo: "body" }];
+    },
+  };
+}
 export default defineConfig({
   appType: "mpa",
-  plugins: [vue(), detachedHeadFallback()],
+  plugins: [vue(), staticLogFallback(), detachedHeadFallback()],
   build: {
     rollupOptions: {
       input: {

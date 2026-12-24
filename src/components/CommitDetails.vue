@@ -258,8 +258,8 @@ watch(() => props.commit.id, resetContent);
             :href="commit.website"
             target="_blank"
             rel="noopener noreferrer"
-            :aria-label="`Visit ${commit.title} live site (opens in a new tab)`"
-          >Visit live site <span aria-hidden="true">↗</span></a>
+            :aria-label="`${commit.linkLabel ?? 'Visit live site'}: ${commit.title} (opens in a new tab)`"
+          >{{ commit.linkLabel ?? "Visit live site" }} <span aria-hidden="true">↗</span></a>
           <section
             v-if="details.sections.length"
             class="details-stories"
@@ -379,8 +379,6 @@ watch(() => props.commit.id, resetContent);
 
 <style scoped>
 .commit-details {
-  --onyx-font-family-h: var(--sans);
-  --onyx-font-family-paragraph: var(--sans);
   font-family: var(--sans);
   position: absolute;
   inset: 0 0 0 auto;

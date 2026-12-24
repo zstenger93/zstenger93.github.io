@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.use({ hasTouch: true });
-async function setup(page, reducedMotion) {
+async function setup(page, reducedMotion, beforeOpen) {
   await page.emulateMedia({ reducedMotion });
   await page.route("https://tile.openstreetmap.org/**", (route) =>
     route.fulfill({
@@ -10,6 +10,7 @@ async function setup(page, reducedMotion) {
     }),
   );
   await page.goto("/?commit=ironman-thun");
+  await beforeOpen?.();
   await page.locator(".route-toggle").click();
   await expect(page.locator(".route-trace")).toHaveCount(3);
 }
@@ -17,8 +18,11 @@ async function setup(page, reducedMotion) {
 test("Thun captions appear when each leg reaches its annotated distance and replay resets them", async ({
   page,
 }) => {
-  await page.clock.install();
-  await setup(page, "no-preference");
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+  // Paused, so the route only advances through runFor and load speed cannot matter.
+  await setup(page, "no-preference", () =>
+    page.clock.pauseAt(new Date("2026-01-01T00:01:00Z")),
+  );
   const caption = page.locator(".annotation-caption");
   await expect(page.locator(".map-annotation")).toHaveCount(0);
   await page.clock.runFor(300);
@@ -87,7 +91,7 @@ test("Heartbeat expands the personal account and places Coke and headlamp notes 
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 667 });
-  await page.clock.install();
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.route("https://tile.openstreetmap.org/**", (route) =>
     route.fulfill({
@@ -108,13 +112,15 @@ test("Heartbeat expands the personal account and places Coke and headlamp notes 
   await expect(page.locator(".details-quip")).toContainText(
     "The headlamp knew when to quit. I didn’t.",
   );
+  await page.clock.pauseAt(new Date("2026-01-01T00:01:00Z"));
   await page.locator(".route-toggle").click();
   await expect(page.locator(".route-trace")).toHaveCount(1);
   const caption = page.locator(".annotation-caption");
+  await page.clock.runFor(300);
   await expect(caption).toContainText(
     "6 am. Frozen track. Excellent life choices.",
   );
-  await page.clock.runFor(12200);
+  await page.clock.runFor(11900);
   await expect(page.locator(".lap-counter")).toContainText("Lap 16 / 19");
   await expect(caption).toContainText(
     "Running on Coke, hopes, and dreams. Mostly Coke.",

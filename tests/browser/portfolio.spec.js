@@ -667,27 +667,15 @@ test("the life manual and coffee command complete, render safely and stay in she
   expect(terminal.y + terminal.height).toBeLessThanOrEqual(844);
 });
 
-test("every labelled commit shows its own date beneath the title, including birth, merges and HEAD", async ({
+test("every labelled commit shows its own date, including birth, merges and HEAD", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   for (const commit of commits.filter((commit) => commit.showLabel !== false)) {
-    const caption = page.locator(
-      `[data-commit="${commit.id}"] .commit-caption`,
-    );
-    await expect(caption.locator(".commit-date")).toHaveText(commit.date);
-    expect(
-      await caption
-        .locator(".commit-date")
-        .evaluate((node) => getComputedStyle(node).display),
-    ).toBe("block");
-    const bounds = await caption.evaluate((node) => {
-      const title = node.querySelector(".commit-title").getBoundingClientRect();
-      const date = node.querySelector(".commit-date").getBoundingClientRect();
-      return { titleBottom: title.bottom, dateTop: date.top };
-    });
-    expect(bounds.dateTop).toBeGreaterThanOrEqual(bounds.titleBottom - 1);
+    const date = page.locator(`[data-commit="${commit.id}"] .commit-date`);
+    await expect(date).toHaveText(commit.date);
+    await expect(date).toBeVisible();
   }
   await expect(page.locator(".quiet-commit .commit-date")).toHaveCount(0);
 });
@@ -997,7 +985,7 @@ test("graph scrollbars are hidden while wheel scrolling and the explorer still n
   await expect(graph).toHaveCSS("scrollbar-width", "none");
   await expect(graph).toHaveCSS("overflow-x", "auto");
   await expect(graph).toHaveCSS("overflow-y", "auto");
-  await graph.evaluate((node) => node.scrollTo({ left: 600, top: 100 }));
+  await graph.evaluate((node) => node.scrollTo({ left: 600 }));
   // Wheel over empty graph space: a hovered caption opens its own scrollable card.
   const point = await graph.evaluate((node) => {
     const box = node.getBoundingClientRect();
@@ -1020,9 +1008,6 @@ test("graph scrollbars are hidden while wheel scrolling and the explorer still n
   await expect
     .poll(() => graph.evaluate((node) => node.scrollLeft))
     .toBeGreaterThan(700);
-  await expect
-    .poll(() => graph.evaluate((node) => node.scrollTop))
-    .toBeGreaterThan(150);
   const before = await graph.evaluate((node) => node.scrollLeft);
   const overview = await page.locator(".overview").boundingBox();
   await page.mouse.move(

@@ -187,6 +187,7 @@ export const biographyCommits = [
   {
     id: "workshop-pause",
     labelPlacement: "above",
+    labelPriority: 6,
     branch: "workshop",
     year: 2020,
     date: "Feb 2020",
@@ -733,6 +734,8 @@ export const biographyCommits = [
   },
   {
     id: "portfolio-website",
+    website: "https://github.com/zstenger93/zstenger93.github.io",
+    linkLabel: "View source",
     branch: "software",
     year: 2026,
     date: "Dec 2026",

@@ -4,7 +4,6 @@ import CloseIcon from "./CloseIcon.vue";
 import { spokenLanguages, technologyGroups } from "../timeline/technologies.js";
 import TechnologyBadges from "./TechnologyBadges.vue";
 const stackGroups = technologyGroups();
-import { OnyxButton } from "sit-onyx";
 const emit = defineEmits(["close"]);
 const portrait = {
   src: assetURL("/images/about/heartbeat-glitch-warm-480.webp"),
@@ -113,33 +112,24 @@ const portrait = {
             </div>
           </section>
           <div class="about-commit-links">
-            <OnyxButton
-              label="GitHub"
-              mode="outline"
-              color="neutral"
-              :link="{
-                href: 'https://github.com/zstenger93',
-                target: '_blank',
-              }"
-            />
-            <OnyxButton
-              label="Strava"
-              mode="outline"
-              color="neutral"
-              :link="{
-                href: 'https://www.strava.com/athletes/168714238',
-                target: '_blank',
-              }"
-            />
-            <OnyxButton
-              label="Connect on LinkedIn"
-              mode="outline"
-              color="neutral"
-              :link="{
-                href: 'https://www.linkedin.com/in/zstenger/',
-                target: '_blank',
-              }"
-            />
+            <a
+              class="button"
+              href="https://github.com/zstenger93"
+              target="_blank"
+              rel="noopener noreferrer"
+            >GitHub</a>
+            <a
+              class="button"
+              href="https://www.strava.com/athletes/168714238"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Strava</a>
+            <a
+              class="button"
+              href="https://www.linkedin.com/in/zstenger/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Connect on LinkedIn</a>
           </div>
         </div>
         <figure class="about-portrait">
@@ -168,8 +158,6 @@ const portrait = {
 
 <style scoped>
 .about-commit {
-  --onyx-font-family-paragraph: var(--sans);
-  --onyx-font-family-h: var(--sans);
   font-family: var(--sans);
   width: min(940px, calc(100% - 40px));
   max-width: none;

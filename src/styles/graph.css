@@ -84,10 +84,6 @@
   width: 127px;
 }
 
-.toolbar-actions .onyx-button {
-  font-family: inherit;
-  font-size: 12px;
-}
 .graph-legend {
   display: flex;
   flex-wrap: wrap;
@@ -633,12 +629,6 @@
   }
 }
 @media (min-height: 900px) and (min-width: 1000px) {
-  .site-header {
-    min-height: 88px;
-  }
-  .introduction {
-    padding: 36px 0;
-  }
   .graph-stage {
     min-height: 440px;
   }
@@ -657,9 +647,6 @@
   }
   .graph-legend button {
     font-size: 10px;
-  }
-  .intro-note {
-    display: none;
   }
 }
 @media (max-width: 700px) {
@@ -685,28 +672,26 @@
   .main-navigation > button {
     padding: 25px 0;
   }
-  .main-navigation > a[href*="github"],
-  .contact-link {
+  .main-navigation > .social-link {
+    display: flex;
+    justify-content: center;
+    min-width: 24px;
+  }
+  .social-link svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  .social-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .social-arrow {
     display: none;
-  }
-  .main-navigation .active::after {
-    bottom: 13px;
-  }
-  .introduction {
-    padding: 28px 2px;
-  }
-  .eyebrow {
-    font-size: 9px;
-    letter-spacing: 1.4px;
-  }
-  h1 {
-    font-size: 36px;
-    letter-spacing: -1.8px;
-    margin-top: 11px;
-  }
-  .introduction > div > p {
-    max-width: 290px;
-    font-size: 13px;
   }
   .graph-panel {
     border-radius: 0;
@@ -736,11 +721,6 @@
   }
   .year-select {
     flex: 0.9;
-  }
-  .toolbar-actions .onyx-button {
-    font-size: 10px;
-    min-width: 0;
-    padding-inline: 7px;
   }
   .graph-legend {
     padding: 14px;

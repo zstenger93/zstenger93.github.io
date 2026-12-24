@@ -38,6 +38,24 @@ export function lineIntersectsRect(segment, rect, padding = 0) {
   return true;
 }
 
+function reach(rect, point) {
+  return Math.hypot(
+    Math.max(rect.left - point.x, 0, point.x - rect.left - rect.width),
+    Math.max(rect.top - point.y, 0, point.y - rect.top - rect.height),
+  );
+}
+
+// The dotted line back to the dot, only for captions that had to move away.
+function leaderTo(anchor, rect) {
+  const end = {
+    x: Math.max(rect.left, Math.min(anchor.x, rect.left + rect.width)),
+    y: Math.max(rect.top, Math.min(anchor.y, rect.top + rect.height)),
+  };
+  return Math.hypot(end.x - anchor.x, end.y - anchor.y) > 25
+    ? { a: anchor, b: end }
+    : null;
+}
+
 export function sampleRails(edges, scaleX, scaleY) {
   const segments = [];
   for (const edge of edges) {
@@ -99,14 +117,33 @@ function railIndex(segments) {
   };
 }
 
+// Greedy placement lets early captions box in later ones, so retry with the
+// losers placed first and keep the cheapest attempt.
 export function placeLabels(items, segments, nodes, width, height) {
-  const query = railIndex(segments),
-    placed = [],
-    layouts = {};
-  const ordered = [...items].sort(
+  const query = railIndex(segments);
+  let order = [...items].sort(
     (a, b) => (b.priority ?? 0) - (a.priority ?? 0) || a.anchor.x - b.anchor.x,
   );
-  for (const item of ordered) {
+  let best;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const result = placeInOrder(order, query, nodes, width, height);
+    if (!best || result.total < best.total) best = result;
+    if (!result.losers.size) break;
+    order = [
+      ...order.filter((item) => result.losers.has(item)),
+      ...order.filter((item) => !result.losers.has(item)),
+    ];
+  }
+  return best.layouts;
+}
+
+function placeInOrder(order, query, nodes, width, height) {
+  const placed = [],
+    leaders = [],
+    layouts = {},
+    losers = new Set();
+  let total = 0;
+  for (const item of order) {
     const { anchor, width: w, height: h } = item;
     const preferred = item.below ? 1 : -1;
     let best,
@@ -178,6 +215,8 @@ export function placeLabels(items, segments, nodes, width, height) {
     }
     for (const candidates of groups) {
       for (const { positionCost, ...rect } of candidates) {
+        // Penalties only add, so this candidate cannot win.
+        if (positionCost >= bestCost) continue;
         if (
           rect.left < 8 ||
           rect.left + w > width - 8 ||
@@ -198,10 +237,26 @@ export function placeLabels(items, segments, nodes, width, height) {
             node.y >= rect.top - 8 &&
             node.y <= rect.top + h + 8,
         ).length;
+        // A label reads as the nearest dot's; a tie goes to the dot where the text starts.
+        const own = reach(rect, anchor);
+        const misread = nodes.some((node) => {
+          const distance = reach(rect, node);
+          return (
+            distance < own - 1 ||
+            (distance < own + 1 &&
+              Math.abs(node.x - rect.left) < Math.abs(anchor.x - rect.left) - 1)
+          );
+        });
+        const stem = leaderTo(anchor, rect);
+        const crossed =
+          (stem && placed.some((other) => lineIntersectsRect(stem, other, 2))) ||
+          leaders.some((leader) => lineIntersectsRect(leader, rect, 2));
         const cost =
           textHits * 100000 +
           nodeHits * 100000 +
           railHits * 10000 +
+          (misread ? 2000 : 0) +
+          (crossed ? 1500 : 0) +
           positionCost;
         if (cost < bestCost) {
           best = rect;
@@ -218,17 +273,14 @@ export function placeLabels(items, segments, nodes, width, height) {
         width: w,
         height: h,
       };
-    const endpoint = {
-      x: Math.max(best.left, Math.min(anchor.x, best.left + w)),
-      y: Math.max(best.top, Math.min(anchor.y, best.top + h)),
-    };
-    const distance = Math.hypot(endpoint.x - anchor.x, endpoint.y - anchor.y);
-    const leader =
-      distance > 25
-        ? `M ${anchor.x} ${anchor.y} L ${endpoint.x} ${endpoint.y}`
-        : null;
+    if (bestCost >= 1000) losers.add(item);
+    // Anything touching a rail, dot or caption outweighs every soft penalty combined.
+    total += bestCost < 10000 ? bestCost : 1e9;
+    const stem = leaderTo(anchor, best);
+    const leader = stem && `M ${anchor.x} ${anchor.y} L ${stem.b.x} ${stem.b.y}`;
     layouts[item.id] = { ...best, leader, clear: bestCost < 1000 };
     placed.push(best);
+    if (stem) leaders.push(stem);
   }
-  return layouts;
+  return { layouts, losers, total };
 }
