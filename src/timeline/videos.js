@@ -3,7 +3,7 @@ export const commitVideos = {
   "deadbeats-eternal-disappointment": [
     {
       type: "video",
-      src: "/videos/disenginerate/deadbeats-trailer-v3.mp4",
+      src: "/videos/disenginerate/deadbeats-trailer-v6.mp4",
       width: 1280,
       height: 720,
       alt: "Deadbeats: Eternal Disappointment game trailer",
