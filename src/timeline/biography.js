@@ -402,7 +402,7 @@ export const biographyCommits = [
     id: "disenginerate-start",
     branch: "software",
     year: 2024,
-    date: "Early Nov 2024",
+    date: "Nov 2024",
     title: "Disenginerate branches out",
     subject: "git switch -c disenginerate",
     summary:
@@ -415,7 +415,7 @@ export const biographyCommits = [
     id: "vulkan-engine",
     branch: "disenginerate",
     year: 2024,
-    date: "Early Nov 2024",
+    date: "Nov 2024",
     title: "Disenginerate",
     subject: "build: Disenginerate, a Vulkan engine",
     summary:
@@ -425,7 +425,7 @@ export const biographyCommits = [
     id: "disenginerate-macos-build",
     branch: "disenginerate",
     year: 2025,
-    date: "Late Jan 2025",
+    date: "Jan 2025",
     title: "First macOS build",
     subject: "build: compile and run on macOS",
     summary:
@@ -471,7 +471,7 @@ export const biographyCommits = [
     id: "disenginerate-setup-script",
     branch: "disenginerate",
     year: 2026,
-    date: "Early Oct 2026",
+    date: "Oct 2026",
     title: "One-script setup",
     subject: "build: make a clean clone runnable",
     summary:
@@ -495,7 +495,7 @@ export const biographyCommits = [
     id: "deadbeats-eternal-disappointment",
     branch: "disenginerate",
     year: 2026,
-    date: "Late Dec 2026",
+    date: "Dec 2026",
     title: "Deadbeats: Eternal Disappointment",
     label: "Deadbeats:\nEternal Disappointment",
     below: true,
@@ -748,7 +748,7 @@ export const biographyCommits = [
     linkLabel: "View source",
     branch: "software",
     year: 2026,
-    date: "Early Dec 2026",
+    date: "Dec 2026",
     title: "A life in branches",
     label: "Portfolio",
     subject: "build: a life in branches",
