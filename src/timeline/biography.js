@@ -733,6 +733,16 @@ export const biographyCommits = [
     merges: ["disenginerate"],
   },
   {
+    id: "german-b1",
+    branch: "life",
+    year: 2026,
+    date: "Dec 2026",
+    title: "German B1",
+    subject: "feat: add German (B1) language support",
+    summary: "Completed German B1.",
+    tag: "milestone",
+  },
+  {
     id: "portfolio-website",
     website: "https://github.com/zstenger93/zstenger93.github.io",
     linkLabel: "View source",
