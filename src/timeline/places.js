@@ -115,6 +115,7 @@ export const commitPlaces = {
   paincave: matrix,
   mapit: matrix,
   "vulkan-from-scratch": matrix,
+  phock: matrix,
   "portfolio-website": matrix,
   "first-travels": {
     label: "Nei Pori · Skiathos · Mount Olympus, Greece",

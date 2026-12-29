@@ -733,6 +733,18 @@ export const biographyCommits = [
     merges: ["disenginerate"],
   },
   {
+    id: "phock",
+    branch: "software",
+    year: 2026,
+    date: "Dec 2026",
+    title: "Phock",
+    subject: "build: give an unused phone a new job",
+    summary:
+      "A desktop companion that turns an unused Android phone into a programmable control deck and live monitoring screen for Mac, Windows and Linux, over the local network.",
+    quip: "Because why the Phock not?",
+    tag: "personal project",
+  },
+  {
     id: "german-b1",
     branch: "life",
     year: 2026,

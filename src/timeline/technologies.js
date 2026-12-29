@@ -42,6 +42,7 @@ const projectStacks = {
   mapit: ["Python", "JavaScript", "CSS"],
   paincave: ["Python", "Vue.js", "TypeScript", "CSS"],
   wanderlustontheroad: ["Vue.js", "TypeScript", "JavaScript", "CSS"],
+  phock: ["Rust", "Kotlin", "Tauri"],
   "portfolio-website": ["Vue.js", "JavaScript", "CSS", "SVG"],
   "vulkan-from-scratch": ["C++", "Vulkan"],
 };
